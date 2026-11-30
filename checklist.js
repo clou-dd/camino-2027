@@ -39,8 +39,7 @@
     source = 'Raw 보조 조회'; lastRead = Date.now(); return state;
   }
   function syncedMessage() {
-    return '동기화 완료 · v' + base.revision + ' · ' + source +
-      (source === 'GitHub API' ? '' : ' (최신 반영 지연 가능)');
+    return source === 'GitHub API' ? '동기화 완료' : '동기화 완료 · 최신 반영 지연 가능';
   }
   let base = null, online = false, busy = false;
   function valid(s) {
@@ -57,7 +56,7 @@
   function render() {
     const changed = changes();
     progress.textContent = base ? '승인 완료 ' + ids.filter(id => base.items[id].checked).length + '/' + ids.length +
-      (changed.length ? ' · 변경 요청 ' + changed.length + '건' : '') + ' · v' + base.revision : '공용 상태 미확인';
+      (changed.length ? ' · 변경 요청 ' + changed.length + '건' : '') : '공용 상태 미확인';
     ids.forEach(id => { boxes[id].disabled = !online || busy; });
     submit.disabled = !online || busy || changed.length === 0;
     refresh.disabled = busy;
@@ -116,7 +115,7 @@
       if (!valid(s) || s.revision < base.revision) throw new Error('Invalid or stale state');
       if (s.revision === base.revision) {
         online = true;
-        if (manual) status.textContent = '아직 공용 상태에 반영되지 않은 변경이 있습니다. · v' + base.revision + ' · ' + source;
+        if (manual) status.textContent = '아직 공용 상태에 반영되지 않은 변경이 있습니다.';
         return;
       }
       const pending = changes().map(id => ({id, checked: boxes[id].checked, version: base.items[id].version}));
