@@ -8,7 +8,40 @@
   const status = document.getElementById('check-status');
   const progress = document.getElementById('check-progress');
   const raw = 'https://raw.githubusercontent.com/clou-dd/camino-2027/main/checklist.json';
+  const api = 'https://api.github.com/repos/clou-dd/camino-2027/contents/checklist.json?ref=main';
   const cacheKey = 'camino-2027-approved-v1';
+  let source = '캐시';
+  let apiRetryAt = 0;
+  let lastRead = 0;
+  async function readState() {
+    if (Date.now() >= apiRetryAt) {
+      try {
+        const r = await fetch(api + '&_=' + Date.now(), {cache:'no-store', credentials:'omit'});
+        if (!r.ok) {
+          if (r.status === 403 || r.status === 429) {
+            const reset = Number(r.headers.get('x-ratelimit-reset') || 0) * 1000;
+            apiRetryAt = Math.max(Date.now() + 60000, reset + 1000);
+          }
+          throw new Error('API HTTP ' + r.status);
+        }
+        const file = await r.json();
+        if (file.encoding !== 'base64' || typeof file.content !== 'string') throw new Error('Invalid API content');
+        const bytes = Uint8Array.from(atob(file.content.replace(/\s/g,'')), c => c.charCodeAt(0));
+        const state = JSON.parse(new TextDecoder().decode(bytes));
+        if (!valid(state) || (base && state.revision < base.revision)) throw new Error('Invalid or stale API state');
+        source = 'GitHub API'; lastRead = Date.now(); return state;
+      } catch (_) { /* Fall back to the public raw file when the API is unavailable. */ }
+    }
+    const r = await fetch(raw + '?t=' + Date.now(), {cache:'no-store', credentials:'omit'});
+    if (!r.ok) throw new Error('Raw HTTP ' + r.status);
+    const state = await r.json();
+    if (!valid(state) || (base && state.revision < base.revision)) throw new Error('Invalid or stale raw state');
+    source = 'Raw 보조 조회'; lastRead = Date.now(); return state;
+  }
+  function syncedMessage() {
+    return '동기화 완료 · v' + base.revision + ' · ' + source +
+      (source === 'GitHub API' ? '' : ' (최신 반영 지연 가능)');
+  }
   let base = null, online = false, busy = false;
   function valid(s) {
     return s && s.schema === 1 && Number.isSafeInteger(s.revision) && s.revision >= 0 &&
@@ -24,7 +57,7 @@
   function render() {
     const changed = changes();
     progress.textContent = base ? '승인 완료 ' + ids.filter(id => base.items[id].checked).length + '/' + ids.length +
-      (changed.length ? ' · 변경 요청 ' + changed.length + '건' : '') : '공용 상태 미확인';
+      (changed.length ? ' · 변경 요청 ' + changed.length + '건' : '') + ' · v' + base.revision : '공용 상태 미확인';
     ids.forEach(id => { boxes[id].disabled = !online || busy; });
     submit.disabled = !online || busy || changed.length === 0;
     refresh.disabled = busy;
@@ -42,13 +75,10 @@
     busy = true; render();
     status.textContent = '공용 체크 상태를 확인하고 있습니다.';
     try {
-      const url = raw + '?t=' + Date.now();
-      const response = await fetch(url, {cache:'no-store', credentials:'omit'});
-      if (!response.ok) throw new Error('HTTP ' + response.status);
-      const s = await response.json();
+      const s = await readState();
       if (!valid(s) || (base && s.revision < base.revision)) throw new Error('Invalid or stale state');
       adopt(s); online = true;
-      status.textContent = '동기화 완료 · 승인된 상태입니다.';
+      status.textContent = syncedMessage();
     } catch (_) {
       online = false;
       if (!base) {
@@ -78,34 +108,34 @@
   });
   // If the owner approved our draft, recognize it without erasing unsent edits.
   async function checkApproval(manual = false) {
-    if ((!manual && document.hidden) || busy) return;
+    if ((!manual && (document.hidden || Date.now() - lastRead < 5000)) || busy) return;
     if (!changes().length) { await sync(false); return; }
     busy = true; render();
     try {
-      const r = await fetch(raw + '?t=' + Date.now(), {cache:'no-store', credentials:'omit'});
-      if (!r.ok) throw new Error('HTTP ' + r.status);
-      const s = await r.json();
+      const s = await readState();
       if (!valid(s) || s.revision < base.revision) throw new Error('Invalid or stale state');
       if (s.revision === base.revision) {
         online = true;
-        if (manual) status.textContent = '아직 공용 상태에 반영되지 않은 변경이 있습니다.';
+        if (manual) status.textContent = '아직 공용 상태에 반영되지 않은 변경이 있습니다. · v' + base.revision + ' · ' + source;
         return;
       }
       const pending = changes().map(id => ({id, checked: boxes[id].checked, version: base.items[id].version}));
       if (pending.some(p => s.items[p.id].version !== p.version && s.items[p.id].checked !== p.checked)) {
         status.textContent = '공용 상태가 바뀌었습니다. 동기화 후 변경 항목을 다시 확인해 주세요.';
         online = false;
-        if (manual && window.confirm('다른 변경이 먼저 승인되었습니다. 공용 상태를 다시 불러올까요?')) { adopt(s); online = true; status.textContent = '동기화 완료 · 승인된 상태입니다.'; }
+        if (manual && window.confirm('다른 변경이 먼저 승인되었습니다. 공용 상태를 다시 불러올까요?')) { adopt(s); online = true; status.textContent = syncedMessage(); }
         return;
       }
       adopt(s);
       pending.forEach(p => { if (s.items[p.id].version === p.version) boxes[p.id].checked = p.checked; });
       online = true; render();
-      status.textContent = changes().length ? '공용 상태 갱신 · 아직 반영되지 않은 변경이 있습니다.' : '동기화 완료 · 승인된 상태입니다.';
+      status.textContent = changes().length ? '공용 상태 갱신 · 아직 반영되지 않은 변경이 있습니다.' : syncedMessage();
     } catch (_) {
       if (manual) status.textContent = '동기화에 실패했습니다. 인터넷 연결 후 다시 시도해 주세요.';
     } finally { busy = false; render(); }
   }
+  try { const cached = JSON.parse(localStorage.getItem(cacheKey)); if (valid(cached)) adopt(cached); } catch (_) {}
+  window.addEventListener('focus', () => checkApproval());
   render(); sync(false);
-  window.setInterval(() => checkApproval(), 15000);
+  window.setInterval(() => checkApproval(), 90000);
 })();
