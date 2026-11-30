@@ -59,7 +59,7 @@
     } finally { busy = false; render(); }
   }
   ids.forEach(id => boxes[id].addEventListener('change', render));
-  refresh.addEventListener('click', () => sync(true));
+  refresh.addEventListener('click', () => checkApproval(true));
   submit.addEventListener('click', () => {
     const changed = changes();
     if (!online || !changed.length) return;
@@ -72,30 +72,40 @@
     const a = document.createElement('a');
     a.href = url; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.click();
   });
-  window.addEventListener('pageshow', () => { if (!changes().length) sync(false); });
+  window.addEventListener('pageshow', () => checkApproval());
   document.addEventListener('visibilitychange', () => {
-    if (!document.hidden && !changes().length) sync(false);
+    if (!document.hidden) checkApproval();
   });
   // If the owner approved our draft, recognize it without erasing unsent edits.
-  async function checkApproval() {
-    if (document.hidden || busy) return;
+  async function checkApproval(manual = false) {
+    if ((!manual && document.hidden) || busy) return;
     if (!changes().length) { await sync(false); return; }
+    busy = true; render();
     try {
       const r = await fetch(raw + '?t=' + Date.now(), {cache:'no-store', credentials:'omit'});
-      if (!r.ok) return;
+      if (!r.ok) throw new Error('HTTP ' + r.status);
       const s = await r.json();
-      if (!valid(s) || s.revision <= base.revision) return;
+      if (!valid(s) || s.revision < base.revision) throw new Error('Invalid or stale state');
+      if (s.revision === base.revision) {
+        online = true;
+        if (manual) status.textContent = '아직 공용 상태에 반영되지 않은 변경이 있습니다.';
+        return;
+      }
       const pending = changes().map(id => ({id, checked: boxes[id].checked, version: base.items[id].version}));
       if (pending.some(p => s.items[p.id].version !== p.version && s.items[p.id].checked !== p.checked)) {
         status.textContent = '공용 상태가 바뀌었습니다. 동기화 후 변경 항목을 다시 확인해 주세요.';
-        online = false; render(); return;
+        online = false;
+        if (manual && window.confirm('다른 변경이 먼저 승인되었습니다. 공용 상태를 다시 불러올까요?')) { adopt(s); online = true; status.textContent = '동기화 완료 · 승인된 상태입니다.'; }
+        return;
       }
       adopt(s);
       pending.forEach(p => { if (s.items[p.id].version === p.version) boxes[p.id].checked = p.checked; });
       online = true; render();
       status.textContent = changes().length ? '공용 상태 갱신 · 아직 반영되지 않은 변경이 있습니다.' : '동기화 완료 · 승인된 상태입니다.';
-    } catch (_) {}
+    } catch (_) {
+      if (manual) status.textContent = '동기화에 실패했습니다. 인터넷 연결 후 다시 시도해 주세요.';
+    } finally { busy = false; render(); }
   }
   render(); sync(false);
-  window.setInterval(checkApproval, 60000);
+  window.setInterval(() => checkApproval(), 15000);
 })();
