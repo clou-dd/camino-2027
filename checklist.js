@@ -1,0 +1,101 @@
+(function () {
+  'use strict';
+  const labels = {"c0":"왕복 항공권과 10개 숙소 예약 확인","c1":"기차 2구간 예매","c2":"버스 왕복 예매 및 연결시간 점검","c3":"Correos 캐리어 발송·보관·월요일 수령 확인","c4":"순례자 여권 각 1부 확보 계획","c5":"숙소 결제 카드 및 무료 취소 기한 확인","c6":"장거리 걷기 연습, 신발·양말·배낭 점검","c7":"우비·물집 보호용품·자외선 차단제·물병 준비","c8":"여행자보험, eSIM, 오프라인 지도","c9":"귀국편 시각·터미널 및 공항 셔틀 예약"};
+  const ids = Object.keys(labels);
+  const boxes = Object.fromEntries(ids.map(id => [id, document.getElementById(id)]));
+  const submit = document.getElementById('check-submit');
+  const refresh = document.getElementById('check-refresh');
+  const status = document.getElementById('check-status');
+  const progress = document.getElementById('check-progress');
+  const raw = 'https://raw.githubusercontent.com/clou-dd/camino-2027/main/checklist.json';
+  const cacheKey = 'camino-2027-approved-v1';
+  let base = null, online = false, busy = false;
+  function valid(s) {
+    return s && s.schema === 1 && Number.isSafeInteger(s.revision) && s.revision >= 0 &&
+      s.items && Object.keys(s.items).length === ids.length && ids.every(id => {
+        const x = s.items[id];
+        return x && typeof x.checked === 'boolean' && Number.isSafeInteger(x.version) &&
+          x.version >= 0 && x.version <= s.revision;
+      });
+  }
+  function changes() {
+    return base ? ids.filter(id => boxes[id].checked !== base.items[id].checked) : [];
+  }
+  function render() {
+    const changed = changes();
+    progress.textContent = base ? '승인 완료 ' + ids.filter(id => base.items[id].checked).length + '/' + ids.length +
+      (changed.length ? ' · 변경 요청 ' + changed.length + '건' : '') : '공용 상태 미확인';
+    ids.forEach(id => { boxes[id].disabled = !online || busy; });
+    submit.disabled = !online || busy || changed.length === 0;
+    refresh.disabled = busy;
+  }
+  function adopt(s) {
+    base = s;
+    ids.forEach(id => { boxes[id].checked = s.items[id].checked; });
+    try { localStorage.setItem(cacheKey, JSON.stringify(s)); } catch (_) {}
+  }
+  async function sync(manual) {
+    if (busy) return;
+    if (changes().length) {
+      if (!manual || !window.confirm('아직 제출하지 않은 변경을 지우고 공용 상태를 다시 불러올까요?')) return;
+    }
+    busy = true; render();
+    status.textContent = '공용 체크 상태를 확인하고 있습니다.';
+    try {
+      const url = raw + '?t=' + Date.now();
+      const response = await fetch(url, {cache:'no-store', credentials:'omit'});
+      if (!response.ok) throw new Error('HTTP ' + response.status);
+      const s = await response.json();
+      if (!valid(s) || (base && s.revision < base.revision)) throw new Error('Invalid or stale state');
+      adopt(s); online = true;
+      status.textContent = '동기화 완료 · 승인된 상태입니다.';
+    } catch (_) {
+      online = false;
+      if (!base) {
+        try { const s = JSON.parse(localStorage.getItem(cacheKey)); if (valid(s)) adopt(s); } catch (_) {}
+      }
+      status.textContent = base ? '연결 실패 · 마지막 확인 상태입니다. 다시 동기화해 주세요.' :
+        '공용 상태를 불러오지 못했습니다. 인터넷 연결 후 동기화해 주세요.';
+    } finally { busy = false; render(); }
+  }
+  ids.forEach(id => boxes[id].addEventListener('change', render));
+  refresh.addEventListener('click', () => sync(true));
+  submit.addEventListener('click', () => {
+    const changed = changes();
+    if (!online || !changed.length) return;
+    const body = 'CAMINO-CHECKLIST-V1\n' + changed.map(id =>
+      '- [' + (boxes[id].checked ? 'x' : ' ') + '] ' + id + ' | ' + base.items[id].version + ' | ' + labels[id]
+    ).join('\n');
+    const url = 'https://github.com/clou-dd/camino-2027/issues/new?title=' +
+      encodeURIComponent("여행 준비 체크리스트 반영 요청") + '&body=' + encodeURIComponent(body);
+    status.textContent = 'GitHub에서 이슈를 제출해 주세요. 승인 전에는 공용 상태가 바뀌지 않습니다.';
+    const a = document.createElement('a');
+    a.href = url; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.click();
+  });
+  window.addEventListener('pageshow', () => { if (!changes().length) sync(false); });
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden && !changes().length) sync(false);
+  });
+  // If the owner approved our draft, recognize it without erasing unsent edits.
+  async function checkApproval() {
+    if (document.hidden || busy) return;
+    if (!changes().length) { await sync(false); return; }
+    try {
+      const r = await fetch(raw + '?t=' + Date.now(), {cache:'no-store', credentials:'omit'});
+      if (!r.ok) return;
+      const s = await r.json();
+      if (!valid(s) || s.revision <= base.revision) return;
+      const pending = changes().map(id => ({id, checked: boxes[id].checked, version: base.items[id].version}));
+      if (pending.some(p => s.items[p.id].version !== p.version && s.items[p.id].checked !== p.checked)) {
+        status.textContent = '공용 상태가 바뀌었습니다. 동기화 후 변경 항목을 다시 확인해 주세요.';
+        online = false; render(); return;
+      }
+      adopt(s);
+      pending.forEach(p => { if (s.items[p.id].version === p.version) boxes[p.id].checked = p.checked; });
+      online = true; render();
+      status.textContent = changes().length ? '공용 상태 갱신 · 아직 반영되지 않은 변경이 있습니다.' : '동기화 완료 · 승인된 상태입니다.';
+    } catch (_) {}
+  }
+  render(); sync(false);
+  window.setInterval(checkApproval, 60000);
+})();

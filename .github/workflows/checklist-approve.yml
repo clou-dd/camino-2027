@@ -1,0 +1,89 @@
+name: Approve checklist changes
+on:
+  issue_comment:
+    types: [created]
+permissions:
+  contents: write
+  issues: write
+jobs:
+  approve:
+    if: ${{ !github.event.issue.pull_request && github.event.comment.body == '/approve' && github.event.comment.author_association == 'OWNER' && github.actor == github.repository_owner }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Validate approval and update shared state
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import base64, json, os, re, time
+          from urllib.request import Request, urlopen
+          from urllib.error import HTTPError
+          
+          event = json.load(open(os.environ["GITHUB_EVENT_PATH"], encoding="utf-8"))
+          repo = os.environ["GITHUB_REPOSITORY"]
+          owner = event["repository"]["owner"]
+          issue = event["issue"]
+          comment = event["comment"]
+          if repo != "clou-dd/camino-2027" or comment["user"]["id"] != owner["id"] or comment["user"]["login"] != owner["login"] or comment["body"] != "/approve" or "pull_request" in issue or issue["state"] != "open":
+              raise SystemExit("Not an authorized approval.")
+          labels = {"c0":"왕복 항공권과 10개 숙소 예약 확인","c1":"기차 2구간 예매","c2":"버스 왕복 예매 및 연결시간 점검","c3":"Correos 캐리어 발송·보관·월요일 수령 확인","c4":"순례자 여권 각 1부 확보 계획","c5":"숙소 결제 카드 및 무료 취소 기한 확인","c6":"장거리 걷기 연습, 신발·양말·배낭 점검","c7":"우비·물집 보호용품·자외선 차단제·물병 준비","c8":"여행자보험, eSIM, 오프라인 지도","c9":"귀국편 시각·터미널 및 공항 셔틀 예약"}
+          title = "여행 준비 체크리스트 반영 요청"
+          number = int(issue["number"])
+          root = "https://api.github.com/repos/" + repo
+          def api(method, path, data=None):
+              headers = {"Authorization": "Bearer " + os.environ["GH_TOKEN"], "Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28", "User-Agent": "camino-checklist"}
+              payload = None if data is None else json.dumps(data, ensure_ascii=False).encode("utf-8")
+              if payload is not None: headers["Content-Type"] = "application/json"
+              with urlopen(Request(root + path, data=payload, headers=headers, method=method), timeout=30) as r:
+                  return json.load(r)
+          def note(message):
+              api("POST", f"/issues/{number}/comments", {"body": message})
+          def reject(message):
+              note(message)
+              raise SystemExit(message)
+          def validate_state(s):
+              assert s["schema"] == 1 and type(s["revision"]) is int and s["revision"] >= 0
+              assert set(s["items"]) == set(labels)
+              assert all(type(v["checked"]) is bool and type(v["version"]) is int and 0 <= v["version"] <= s["revision"] for v in s["items"].values())
+              assert isinstance(s["applied"], list) and all(type(n) is int and n > 0 for n in s["applied"])
+          body = issue.get("body") or ""
+          lines = body.splitlines()
+          if issue["title"] != title or not lines or lines[0] != "CAMINO-CHECKLIST-V1" or not 2 <= len(lines) <= 11:
+              reject("요청 형식이 올바르지 않습니다. 가이드북에서 다시 요청해 주세요.")
+          changes = {}
+          for line in lines[1:]:
+              m = re.fullmatch(r"- \[([x ])\] (c[0-9]) \| (0|[1-9][0-9]{0,12}) \| (.+)", line)
+              if not m or m[2] not in labels or m[2] in changes or m[4] != labels[m[2]]:
+                  reject("요청 항목 또는 버전이 올바르지 않습니다. 가이드북에서 다시 요청해 주세요.")
+              changes[m[2]] = (m[1] == "x", int(m[3]))
+          for attempt in range(5):
+              current = api("GET", f"/issues/{number}")
+              if current["state"] != "open":
+                  raise SystemExit("Issue already closed.")
+              if current["body"] != body or current["title"] != title:
+                  reject("승인 댓글 이후 요청 내용이 바뀌었습니다. 내용을 확인하고 다시 승인해 주세요.")
+              file = api("GET", "/contents/checklist.json?ref=main")
+              state = json.loads(base64.b64decode(file["content"]))
+              validate_state(state)
+              if number in state["applied"]:
+                  break
+              if any(state["items"][key]["version"] != version for key, (_, version) in changes.items()):
+                  reject("이미 변경된 항목이 있습니다. 공용 상태를 동기화한 뒤 새 이슈를 작성해 주세요.")
+              if any(state["items"][key]["checked"] == checked for key, (checked, _) in changes.items()):
+                  reject("변경 요청에 이미 같은 상태인 항목이 포함되어 있습니다. 다시 확인해 주세요.")
+              state["revision"] += 1
+              for key, (checked, _) in changes.items():
+                  state["items"][key] = {"checked": checked, "version": state["revision"]}
+              state["applied"].append(number)
+              data = (json.dumps(state, ensure_ascii=False, indent=2) + "\n").encode()
+              try:
+                  api("PUT", "/contents/checklist.json", {"message": f"Apply approved checklist request #{number}", "content": base64.b64encode(data).decode(), "sha": file["sha"], "branch": "main"})
+                  break
+              except HTTPError as err:
+                  if err.code not in (409, 422) or attempt == 4:
+                      raise
+                  time.sleep(2 ** attempt)
+          note("승인 및 공용 체크리스트 반영이 완료되었습니다. 가이드북에서 동기화하면 확인할 수 있습니다.")
+          api("PATCH", f"/issues/{number}", {"state":"closed","state_reason":"completed"})
+          PY
