@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 0,
+  "revision": 1,
   "items": {
     "c0": {
       "checked": true,
@@ -19,8 +19,8 @@
       "version": 0
     },
     "c4": {
-      "checked": false,
-      "version": 0
+      "checked": true,
+      "version": 1
     },
     "c5": {
       "checked": false,
@@ -43,5 +43,7 @@
       "version": 0
     }
   },
-  "applied": []
+  "applied": [
+    1
+  ]
 }
