@@ -72,7 +72,7 @@
       if (!manual || !window.confirm('아직 제출하지 않은 변경을 지우고 공용 상태를 다시 불러올까요?')) return;
     }
     busy = true; render();
-    status.textContent = '공용 체크 상태를 확인하고 있습니다.';
+    status.textContent = '공용 체크 상태를 확인하는 중…';
     try {
       const s = await readState();
       if (!valid(s) || (base && s.revision < base.revision)) throw new Error('Invalid or stale state');
