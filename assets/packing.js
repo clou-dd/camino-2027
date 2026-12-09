@@ -3,7 +3,7 @@
    without it, each browser keeps its own state. */
 (function () {
   'use strict';
-  var ENDPOINT = ''; // Apps Script web app URL (ends with /exec)
+  var ENDPOINT = 'https://script.google.com/macros/s/AKfycbzhEQHlGfQa0pGEAhgL7oM79K7_qVcQl4FdeWHqsnBmaT6V_pOdbdbPV96hoqLx_7T9/exec'; // Apps Script web app URL (ends with /exec)
 
   var boxes = Array.prototype.slice.call(document.querySelectorAll('input[data-pack]'));
   var progress = document.getElementById('pack-progress');
