@@ -358,6 +358,21 @@ main { padding-bottom: var(--s9); }
 .pack-group li { display: flex; justify-content: space-between; gap: var(--s4); padding-block: var(--s3); border-bottom: 1px solid var(--line); }
 .qty { flex: none; max-width: 45%; color: var(--muted); text-align: right; font-variant-numeric: tabular-nums; }
 .pack-progress { margin: var(--s7) 0 0; font-weight: 600; min-height: 1.75em; }
+.pack-status { min-height: 1.75em; margin: var(--s1) 0 0; color: var(--muted); font-size: var(--text-sm); }
+.pack-code { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3); margin-top: var(--s3); }
+.pack-code[hidden] { display: none; }
+.pack-code label { font-weight: 600; }
+.pack-code input {
+  width: 12rem;
+  min-height: 44px;
+  padding: 0 var(--s3);
+  border: 1.5px solid var(--muted);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+}
+.pack-who label:has(input:disabled), label.pack-name:has(input:disabled) { cursor: default; opacity: .7; }
 .pack-groups .pack-item { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--s2) var(--s4); padding-block: var(--s2); }
 .pack-item.is-pair { grid-template-columns: minmax(0, 1fr) auto auto; }
 .pack-item .qty { max-width: none; }

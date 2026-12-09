@@ -528,7 +528,13 @@
     </dl>
   </div>
 </div>
-<p class="pack-progress" id="pack-progress" aria-live="polite"></p>
+<p class="pack-progress" id="pack-progress"></p>
+<form class="pack-code" id="pack-code" hidden>
+  <label for="pack-code-input">공유 암호</label>
+  <input id="pack-code-input" name="passcode" type="password" autocomplete="current-password" required>
+  <button class="btn" type="submit">확인</button>
+</form>
+<p class="pack-status" id="pack-status" role="status" aria-live="polite"></p>
 <div class="pack-groups">
   <section class="pack-group">
     <h3>관광 및 호텔 의류 <span>1인 기준</span></h3>
@@ -622,6 +628,6 @@
 
 <script src="./assets/guide.js?v=5" defer></script>
 <script src="./checklist.js?v=4" defer></script>
-<script src="./assets/packing.js?v=1" defer></script>
+<script src="./assets/packing.js?v=2" defer></script>
 </body>
 </html>
