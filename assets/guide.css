@@ -414,10 +414,10 @@ label.pack-name:has(input:checked) span { font-weight: 600; }
 .pack-who label:has(input:focus-visible), label.pack-name:has(input:focus-visible) { outline: 3px solid var(--cobalt-deep); outline-offset: 2px; }
 .pack-groups .pack-item:has(label.pack-name) { padding-inline: var(--s2); }
 
-.keep { max-width: 760px; margin-top: var(--s7); padding: var(--s5) var(--s6); border-radius: var(--radius); background: var(--stone); }
+.keep { margin-top: var(--s8); padding: var(--s5) var(--s6); border-radius: var(--radius); background: var(--stone); }
 .keep h3 { margin-bottom: var(--s2); font-size: var(--text-md); }
 .keep p { margin: 0; }
-.steps-title { margin-top: var(--s7); font-size: var(--text-title); }
+.steps-title { margin-top: var(--s8); font-size: var(--text-title); }
 .steps { margin-top: var(--s4); border-top: 1px solid var(--line); }
 .steps li { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: var(--s4); padding-block: var(--s3); border-bottom: 1px solid var(--line); }
 
