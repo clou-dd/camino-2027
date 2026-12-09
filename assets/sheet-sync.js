@@ -7,7 +7,7 @@
    Without ENDPOINT, every list is saved only in this browser. */
 (function () {
   'use strict';
-  var ENDPOINT = 'https://script.google.com/macros/s/AKfycbzhEQHlGfQa0pGEAhgL7oM79K7_qVcQl4FdeWHqsnBmaT6V_pOdbdbPV96hoqLx_7T9/exec';
+  var ENDPOINT = 'https://script.google.com/macros/s/AKfycbw9mIiUV3BQlZpCCOwxS1-SVQnsuDP_12rXtvnM9DKpjTe1cCNmqceZTdOrZen9fQYx/exec';
   var CODE_KEY = 'camino-2027-packing-code';
   var lists = Array.prototype.slice.call(document.querySelectorAll('[data-sync-list]')).map(setup);
   if (!lists.length) return;
