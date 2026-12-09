@@ -50,6 +50,7 @@
   --wrap: 1120px;
   --gutter: clamp(16px, 4vw, 40px);
   --date-col: 8.5rem;
+  --measure: 36em;      /* about 36 Hangul syllables a line */
   --nav-h: 104px;
   --ease: cubic-bezier(.2, .7, .2, 1);
 }
@@ -62,7 +63,8 @@ body {
   overflow-x: clip;
   background: var(--paper);
   color: var(--ink);
-  font: 400 var(--text-base)/1.7 var(--font-body);
+  font: 400 var(--text-base)/1.75 var(--font-body);
+  letter-spacing: -0.01em;
   word-break: keep-all;
   overflow-wrap: break-word;
   font-synthesis: none;
@@ -72,7 +74,7 @@ body {
 }
 a, button, select, summary, label { touch-action: manipulation; }
 ::selection { background: var(--arrow-wash); color: var(--ink); }
-p { margin: 0 0 var(--s3); }
+p { margin: 0 0 var(--s3); text-wrap: pretty; }
 h1, h2, h3, h4 { margin: 0; font-weight: 700; }
 h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; overflow-wrap: break-word; min-width: 0; }
 ul, ol { margin: 0; padding: 0; list-style: none; }
@@ -207,7 +209,7 @@ time, .time, .tabular { font-variant-numeric: tabular-nums; }
 /* ---------- sections ---------- */
 main { padding-bottom: var(--s9); }
 .caveat {
-  max-width: 68ch;
+  max-width: var(--measure);
   margin: var(--s7) 0 0;
   padding-left: var(--s4);
   border-left: 3px solid var(--arrow);
@@ -216,8 +218,8 @@ main { padding-bottom: var(--s9); }
 }
 .section { margin-top: clamp(var(--s8), 8vw, var(--s10)); }
 .section > h2 { margin-bottom: var(--s6); font-size: var(--text-section); line-height: 1.15; }
-.section-note { max-width: 68ch; margin-top: var(--s4); color: var(--muted); font-size: var(--text-sm); }
-.lede { max-width: 60ch; color: var(--muted); }
+.section-note { max-width: var(--measure); margin-top: var(--s4); color: var(--muted); font-size: var(--text-sm); }
+.lede { max-width: var(--measure); color: var(--muted); }
 
 /* ---------- days ---------- */
 .day {
@@ -288,7 +290,7 @@ main { padding-bottom: var(--s9); }
 .day-facts > div { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: var(--s4); padding-block: var(--s2); }
 .day-facts dt { color: var(--muted); font-size: var(--text-sm); padding-top: 2px; }
 .day-facts .stay dd { font-weight: 600; }
-.day-facts .note dd { max-width: 62ch; }
+.day-facts .note dd { max-width: var(--measure); }
 
 /* ---------- transport ---------- */
 .table-wrap { overflow-x: auto; }
@@ -304,7 +306,9 @@ main { padding-bottom: var(--s9); }
 .check { display: flex; align-items: center; gap: var(--s3); min-height: 52px; padding-block: var(--s2); border-bottom: 1px solid var(--line); cursor: pointer; }
 .check input { flex: none; width: 20px; height: 20px; margin: 0; accent-color: var(--cobalt); cursor: inherit; }
 .check:hover span { color: var(--cobalt); }
-.check:has(input:checked) span { color: var(--muted); }
+.check:has(input:checked) { background: var(--cobalt-wash); }
+.check:has(input:checked) span { color: var(--ink); font-weight: 600; }
+.check { padding-inline: var(--s3); }
 .check:has(input:disabled) { cursor: default; }
 .checklist-tools { display: flex; flex-wrap: wrap; gap: var(--s3); margin-top: var(--s5); }
 .btn {
@@ -332,7 +336,7 @@ main { padding-bottom: var(--s9); }
 .suitcase svg { display: block; width: 100%; height: auto; }
 .suitcase figcaption { margin-top: var(--s2); color: var(--muted); font-size: 0.8125rem; }
 .suitcase h3 { font-size: var(--text-title); }
-.suitcase p { max-width: 56ch; margin-top: var(--s2); }
+.suitcase p { max-width: var(--measure); margin-top: var(--s2); }
 .spec { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s4); margin-top: var(--s5); }
 .spec div { display: flex; flex-direction: column-reverse; padding-top: var(--s3); border-top: 1px solid var(--line); }
 .spec dd { font-family: var(--font-display); font-size: 1.5rem; font-weight: 700; line-height: 1.25; }
@@ -362,8 +366,9 @@ main { padding-bottom: var(--s9); }
 .steps li { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: var(--s4); padding-block: var(--s3); border-bottom: 1px solid var(--line); }
 
 /* ---------- reading ---------- */
-.prose { max-width: 68ch; }
-.prose p { margin-bottom: var(--s4); }
+.prose { max-width: var(--measure); }
+.prose p { margin: 0; padding-block: var(--s4); border-top: 1px solid var(--line); }
+.prose p:last-child { border-bottom: 1px solid var(--line); }
 .links { columns: 2 280px; column-gap: var(--s7); }
 .links li { break-inside: avoid; padding-block: var(--s2); border-bottom: 1px solid var(--line); }
 
