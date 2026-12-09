@@ -488,26 +488,27 @@
 
 <section class="section" aria-labelledby="prep">
 <h2 id="prep">출발 전 준비 체크리스트</h2>
-<div class="checklist" id="shared-checklist">
-  <p id="check-progress">공용 체크 상태를 불러오는 중…</p>
+<div class="checklist" data-sync-list="prep">
+  <p id="check-progress" data-sync-progress="count"></p>
+  <form class="sync-code" data-sync-code hidden>
+    <label for="prep-code">공유 암호</label>
+    <input id="prep-code" name="passcode" type="password" autocomplete="current-password" required>
+    <button class="btn" type="submit">확인</button>
+  </form>
+  <p class="sync-status" data-sync-status role="status" aria-live="polite"></p>
   <ul class="checks">
-    <li><label class="check"><input type="checkbox" id="c0" name="c0" disabled checked> <span>왕복 항공권과 10개 숙소 예약 확인</span></label></li>
-    <li><label class="check"><input type="checkbox" id="c1" name="c1" disabled> <span>기차 2구간 예매</span></label></li>
-    <li><label class="check"><input type="checkbox" id="c2" name="c2" disabled> <span>버스 왕복 예매 및 연결시간 점검</span></label></li>
-    <li><label class="check"><input type="checkbox" id="c3" name="c3" disabled> <span>Correos 캐리어 발송⁠·⁠보관⁠·⁠월요일 수령 확인</span></label></li>
-    <li><label class="check"><input type="checkbox" id="c4" name="c4" disabled> <span>순례자 여권 각 1부 확보 계획</span></label></li>
-    <li><label class="check"><input type="checkbox" id="c5" name="c5" disabled> <span>숙소 결제 카드 및 무료 취소 기한 확인</span></label></li>
-    <li><label class="check"><input type="checkbox" id="c6" name="c6" disabled> <span>장거리 걷기 연습, 신발⁠·⁠양말⁠·⁠배낭 점검</span></label></li>
-    <li><label class="check"><input type="checkbox" id="c7" name="c7" disabled> <span>우비⁠·⁠물집 보호용품⁠·⁠자외선 차단제⁠·⁠물병 준비</span></label></li>
-    <li><label class="check"><input type="checkbox" id="c8" name="c8" disabled> <span>여행자보험, eSIM, 오프라인 지도</span></label></li>
-    <li><label class="check"><input type="checkbox" id="c9" name="c9" disabled> <span>귀국편 시각⁠·⁠터미널 및 공항 셔틀 예약</span></label></li>
+    <li><label class="check"><input type="checkbox" id="c0" name="c0" data-key="c0"> <span>왕복 항공권과 10개 숙소 예약 확인</span></label></li>
+    <li><label class="check"><input type="checkbox" id="c1" name="c1" data-key="c1"> <span>기차 2구간 예매</span></label></li>
+    <li><label class="check"><input type="checkbox" id="c2" name="c2" data-key="c2"> <span>버스 왕복 예매 및 연결시간 점검</span></label></li>
+    <li><label class="check"><input type="checkbox" id="c3" name="c3" data-key="c3"> <span>Correos 캐리어 발송⁠·⁠보관⁠·⁠월요일 수령 확인</span></label></li>
+    <li><label class="check"><input type="checkbox" id="c4" name="c4" data-key="c4"> <span>순례자 여권 각 1부 확보 계획</span></label></li>
+    <li><label class="check"><input type="checkbox" id="c5" name="c5" data-key="c5"> <span>숙소 결제 카드 및 무료 취소 기한 확인</span></label></li>
+    <li><label class="check"><input type="checkbox" id="c6" name="c6" data-key="c6"> <span>장거리 걷기 연습, 신발⁠·⁠양말⁠·⁠배낭 점검</span></label></li>
+    <li><label class="check"><input type="checkbox" id="c7" name="c7" data-key="c7"> <span>우비⁠·⁠물집 보호용품⁠·⁠자외선 차단제⁠·⁠물병 준비</span></label></li>
+    <li><label class="check"><input type="checkbox" id="c8" name="c8" data-key="c8"> <span>여행자보험, eSIM, 오프라인 지도</span></label></li>
+    <li><label class="check"><input type="checkbox" id="c9" name="c9" data-key="c9"> <span>귀국편 시각⁠·⁠터미널 및 공항 셔틀 예약</span></label></li>
   </ul>
-  <div class="checklist-tools">
-    <button class="btn" id="check-submit" type="button" disabled>반영 요청</button>
-    <button class="btn is-quiet" id="check-refresh" type="button">동기화</button>
-  </div>
-  <p id="check-status" role="status" aria-live="polite"></p>
-  <p class="section-note">항목을 변경하고 반영 요청을 누르면 GitHub 이슈 작성 화면이 열립니다. 로그인 후 이슈를 제출하면 관리자 승인 대기 상태가 됩니다. 승인된 상태는 두 사람에게 공유됩니다. 체크 해제도 요청할 수 있습니다.</p>
+  <p class="section-note">체크하면 Google 시트에 저장되고 두 사람 화면에 함께 보여요. 처음 한 번만 공유 암호를 입력하면 돼요.</p>
   <noscript><p class="section-note">공용 체크리스트는 JavaScript가 필요합니다.</p></noscript>
 </div>
 </section>
@@ -528,59 +529,61 @@
     </dl>
   </div>
 </div>
-<p class="pack-progress" id="pack-progress"></p>
-<form class="pack-code" id="pack-code" hidden>
+<div class="pack-sync" data-sync-list="packing">
+<p class="pack-progress" data-sync-progress="people"></p>
+<form class="sync-code" data-sync-code hidden>
   <label for="pack-code-input">공유 암호</label>
   <input id="pack-code-input" name="passcode" type="password" autocomplete="current-password" required>
   <button class="btn" type="submit">확인</button>
 </form>
-<p class="pack-status" id="pack-status" role="status" aria-live="polite"></p>
+<p class="sync-status" data-sync-status role="status" aria-live="polite"></p>
 <div class="pack-groups">
   <section class="pack-group">
     <h3>관광 및 호텔 의류 <span>1인 기준</span></h3>
     <ul>
-      <li class="pack-item is-pair"><span class="pack-name">일상용 상의</span><span class="qty">2~3벌</span><span class="pack-who"><label><input type="checkbox" data-pack="g0-i0-groom" aria-label="일상용 상의, 신랑"> 신랑</label><label><input type="checkbox" data-pack="g0-i0-bride" aria-label="일상용 상의, 신부"> 신부</label></span></li>
-      <li class="pack-item is-pair"><span class="pack-name">일상용 하의</span><span class="qty">1~2벌</span><span class="pack-who"><label><input type="checkbox" data-pack="g0-i1-groom" aria-label="일상용 하의, 신랑"> 신랑</label><label><input type="checkbox" data-pack="g0-i1-bride" aria-label="일상용 하의, 신부"> 신부</label></span></li>
-      <li class="pack-item is-pair"><span class="pack-name">호텔⁠·⁠레스토랑용 단정한 의상</span><span class="qty">1세트</span><span class="pack-who"><label><input type="checkbox" data-pack="g0-i2-groom" aria-label="호텔·레스토랑용 단정한 의상, 신랑"> 신랑</label><label><input type="checkbox" data-pack="g0-i2-bride" aria-label="호텔·레스토랑용 단정한 의상, 신부"> 신부</label></span></li>
-      <li class="pack-item is-pair"><span class="pack-name">속옷</span><span class="qty">4벌</span><span class="pack-who"><label><input type="checkbox" data-pack="g0-i3-groom" aria-label="속옷, 신랑"> 신랑</label><label><input type="checkbox" data-pack="g0-i3-bride" aria-label="속옷, 신부"> 신부</label></span></li>
-      <li class="pack-item is-pair"><span class="pack-name">양말</span><span class="qty">3켤레</span><span class="pack-who"><label><input type="checkbox" data-pack="g0-i4-groom" aria-label="양말, 신랑"> 신랑</label><label><input type="checkbox" data-pack="g0-i4-bride" aria-label="양말, 신부"> 신부</label></span></li>
-      <li class="pack-item is-pair"><span class="pack-name">잠옷⁠·⁠귀국용 편한 옷</span><span class="qty">각 1세트</span><span class="pack-who"><label><input type="checkbox" data-pack="g0-i5-groom" aria-label="잠옷·귀국용 편한 옷, 신랑"> 신랑</label><label><input type="checkbox" data-pack="g0-i5-bride" aria-label="잠옷·귀국용 편한 옷, 신부"> 신부</label></span></li>
-      <li class="pack-item is-pair"><span class="pack-name">일상용 신발</span><span class="qty">1켤레</span><span class="pack-who"><label><input type="checkbox" data-pack="g0-i6-groom" aria-label="일상용 신발, 신랑"> 신랑</label><label><input type="checkbox" data-pack="g0-i6-bride" aria-label="일상용 신발, 신부"> 신부</label></span></li>
-      <li class="pack-item is-pair"><span class="pack-name">얇은 겉옷</span><span class="qty">1벌</span><span class="pack-who"><label><input type="checkbox" data-pack="g0-i7-groom" aria-label="얇은 겉옷, 신랑"> 신랑</label><label><input type="checkbox" data-pack="g0-i7-bride" aria-label="얇은 겉옷, 신부"> 신부</label></span></li>
+      <li class="pack-item is-pair"><span class="pack-name">일상용 상의</span><span class="qty">2~3벌</span><span class="pack-who"><label><input type="checkbox" data-key="g0-i0-groom" aria-label="일상용 상의, 신랑"> 신랑</label><label><input type="checkbox" data-key="g0-i0-bride" aria-label="일상용 상의, 신부"> 신부</label></span></li>
+      <li class="pack-item is-pair"><span class="pack-name">일상용 하의</span><span class="qty">1~2벌</span><span class="pack-who"><label><input type="checkbox" data-key="g0-i1-groom" aria-label="일상용 하의, 신랑"> 신랑</label><label><input type="checkbox" data-key="g0-i1-bride" aria-label="일상용 하의, 신부"> 신부</label></span></li>
+      <li class="pack-item is-pair"><span class="pack-name">호텔⁠·⁠레스토랑용 단정한 의상</span><span class="qty">1세트</span><span class="pack-who"><label><input type="checkbox" data-key="g0-i2-groom" aria-label="호텔·레스토랑용 단정한 의상, 신랑"> 신랑</label><label><input type="checkbox" data-key="g0-i2-bride" aria-label="호텔·레스토랑용 단정한 의상, 신부"> 신부</label></span></li>
+      <li class="pack-item is-pair"><span class="pack-name">속옷</span><span class="qty">4벌</span><span class="pack-who"><label><input type="checkbox" data-key="g0-i3-groom" aria-label="속옷, 신랑"> 신랑</label><label><input type="checkbox" data-key="g0-i3-bride" aria-label="속옷, 신부"> 신부</label></span></li>
+      <li class="pack-item is-pair"><span class="pack-name">양말</span><span class="qty">3켤레</span><span class="pack-who"><label><input type="checkbox" data-key="g0-i4-groom" aria-label="양말, 신랑"> 신랑</label><label><input type="checkbox" data-key="g0-i4-bride" aria-label="양말, 신부"> 신부</label></span></li>
+      <li class="pack-item is-pair"><span class="pack-name">잠옷⁠·⁠귀국용 편한 옷</span><span class="qty">각 1세트</span><span class="pack-who"><label><input type="checkbox" data-key="g0-i5-groom" aria-label="잠옷·귀국용 편한 옷, 신랑"> 신랑</label><label><input type="checkbox" data-key="g0-i5-bride" aria-label="잠옷·귀국용 편한 옷, 신부"> 신부</label></span></li>
+      <li class="pack-item is-pair"><span class="pack-name">일상용 신발</span><span class="qty">1켤레</span><span class="pack-who"><label><input type="checkbox" data-key="g0-i6-groom" aria-label="일상용 신발, 신랑"> 신랑</label><label><input type="checkbox" data-key="g0-i6-bride" aria-label="일상용 신발, 신부"> 신부</label></span></li>
+      <li class="pack-item is-pair"><span class="pack-name">얇은 겉옷</span><span class="qty">1벌</span><span class="pack-who"><label><input type="checkbox" data-key="g0-i7-groom" aria-label="얇은 겉옷, 신랑"> 신랑</label><label><input type="checkbox" data-key="g0-i7-bride" aria-label="얇은 겉옷, 신부"> 신부</label></span></li>
     </ul>
   </section>
   <section class="pack-group">
     <h3>세면 및 개인용품 <span>1인 기준</span></h3>
     <ul>
-      <li class="pack-item is-pair"><span class="pack-name">화장품⁠·⁠헤어용품</span><span class="qty">필요량</span><span class="pack-who"><label><input type="checkbox" data-pack="g1-i0-groom" aria-label="화장품·헤어용품, 신랑"> 신랑</label><label><input type="checkbox" data-pack="g1-i0-bride" aria-label="화장품·헤어용품, 신부"> 신부</label></span></li>
-      <li class="pack-item is-pair"><span class="pack-name">샴푸⁠·⁠바디워시 여분</span><span class="qty">소분</span><span class="pack-who"><label><input type="checkbox" data-pack="g1-i1-groom" aria-label="샴푸·바디워시 여분, 신랑"> 신랑</label><label><input type="checkbox" data-pack="g1-i1-bride" aria-label="샴푸·바디워시 여분, 신부"> 신부</label></span></li>
-      <li class="pack-item is-pair"><span class="pack-name">땀 관리용 데오도란트</span><span class="qty">1개</span><span class="pack-who"><label><input type="checkbox" data-pack="g1-i2-groom" aria-label="땀 관리용 데오도란트, 신랑"> 신랑</label><label><input type="checkbox" data-pack="g1-i2-bride" aria-label="땀 관리용 데오도란트, 신부"> 신부</label></span></li>
-      <li class="pack-item is-pair"><span class="pack-name">여분의 속건성 의류</span><span class="qty">선택</span><span class="pack-who"><label><input type="checkbox" data-pack="g1-i3-groom" aria-label="여분의 속건성 의류, 신랑"> 신랑</label><label><input type="checkbox" data-pack="g1-i3-bride" aria-label="여분의 속건성 의류, 신부"> 신부</label></span></li>
-      <li class="pack-item is-pair"><span class="pack-name">젖은 옷 보관용 파우치</span><span class="qty">1개</span><span class="pack-who"><label><input type="checkbox" data-pack="g1-i4-groom" aria-label="젖은 옷 보관용 파우치, 신랑"> 신랑</label><label><input type="checkbox" data-pack="g1-i4-bride" aria-label="젖은 옷 보관용 파우치, 신부"> 신부</label></span></li>
+      <li class="pack-item is-pair"><span class="pack-name">화장품⁠·⁠헤어용품</span><span class="qty">필요량</span><span class="pack-who"><label><input type="checkbox" data-key="g1-i0-groom" aria-label="화장품·헤어용품, 신랑"> 신랑</label><label><input type="checkbox" data-key="g1-i0-bride" aria-label="화장품·헤어용품, 신부"> 신부</label></span></li>
+      <li class="pack-item is-pair"><span class="pack-name">샴푸⁠·⁠바디워시 여분</span><span class="qty">소분</span><span class="pack-who"><label><input type="checkbox" data-key="g1-i1-groom" aria-label="샴푸·바디워시 여분, 신랑"> 신랑</label><label><input type="checkbox" data-key="g1-i1-bride" aria-label="샴푸·바디워시 여분, 신부"> 신부</label></span></li>
+      <li class="pack-item is-pair"><span class="pack-name">땀 관리용 데오도란트</span><span class="qty">1개</span><span class="pack-who"><label><input type="checkbox" data-key="g1-i2-groom" aria-label="땀 관리용 데오도란트, 신랑"> 신랑</label><label><input type="checkbox" data-key="g1-i2-bride" aria-label="땀 관리용 데오도란트, 신부"> 신부</label></span></li>
+      <li class="pack-item is-pair"><span class="pack-name">여분의 속건성 의류</span><span class="qty">선택</span><span class="pack-who"><label><input type="checkbox" data-key="g1-i3-groom" aria-label="여분의 속건성 의류, 신랑"> 신랑</label><label><input type="checkbox" data-key="g1-i3-bride" aria-label="여분의 속건성 의류, 신부"> 신부</label></span></li>
+      <li class="pack-item is-pair"><span class="pack-name">젖은 옷 보관용 파우치</span><span class="qty">1개</span><span class="pack-who"><label><input type="checkbox" data-key="g1-i4-groom" aria-label="젖은 옷 보관용 파우치, 신랑"> 신랑</label><label><input type="checkbox" data-key="g1-i4-bride" aria-label="젖은 옷 보관용 파우치, 신부"> 신부</label></span></li>
     </ul>
   </section>
   <section class="pack-group">
     <h3>캐리어 관리 <span>공용</span></h3>
     <ul>
-      <li class="pack-item"><label class="pack-name"><input type="checkbox" data-pack="g2-i0-shared"> <span>위치 추적기 (에어태그 등)</span></label><span class="qty">1개</span></li>
-      <li class="pack-item"><label class="pack-name"><input type="checkbox" data-pack="g2-i1-shared"> <span>압축 패킹큐브</span></label><span class="qty">4~6개</span></li>
-      <li class="pack-item"><label class="pack-name"><input type="checkbox" data-pack="g2-i2-shared"> <span>휴대용 수하물 저울</span></label><span class="qty">1개</span></li>
-      <li class="pack-item"><label class="pack-name"><input type="checkbox" data-pack="g2-i3-shared"> <span>캐리어 벨트</span></label><span class="qty">1개</span></li>
-      <li class="pack-item"><label class="pack-name"><input type="checkbox" data-pack="g2-i4-shared"> <span>보호 커버</span></label><span class="qty">선택</span></li>
-      <li class="pack-item"><label class="pack-name"><input type="checkbox" data-pack="g2-i5-shared"> <span>네임택</span></label><span class="qty">1개</span></li>
-      <li class="pack-item"><label class="pack-name"><input type="checkbox" data-pack="g2-i6-shared"> <span>접이식 보조 가방</span></label><span class="qty">1개</span></li>
+      <li class="pack-item"><label class="pack-name"><input type="checkbox" data-key="g2-i0-shared"> <span>위치 추적기 (에어태그 등)</span></label><span class="qty">1개</span></li>
+      <li class="pack-item"><label class="pack-name"><input type="checkbox" data-key="g2-i1-shared"> <span>압축 패킹큐브</span></label><span class="qty">4~6개</span></li>
+      <li class="pack-item"><label class="pack-name"><input type="checkbox" data-key="g2-i2-shared"> <span>휴대용 수하물 저울</span></label><span class="qty">1개</span></li>
+      <li class="pack-item"><label class="pack-name"><input type="checkbox" data-key="g2-i3-shared"> <span>캐리어 벨트</span></label><span class="qty">1개</span></li>
+      <li class="pack-item"><label class="pack-name"><input type="checkbox" data-key="g2-i4-shared"> <span>보호 커버</span></label><span class="qty">선택</span></li>
+      <li class="pack-item"><label class="pack-name"><input type="checkbox" data-key="g2-i5-shared"> <span>네임택</span></label><span class="qty">1개</span></li>
+      <li class="pack-item"><label class="pack-name"><input type="checkbox" data-key="g2-i6-shared"> <span>접이식 보조 가방</span></label><span class="qty">1개</span></li>
     </ul>
   </section>
   <section class="pack-group">
     <h3>관광 및 귀국 <span>공용</span></h3>
     <ul>
-      <li class="pack-item"><label class="pack-name"><input type="checkbox" data-pack="g3-i0-shared"> <span>기념품을 위한 빈 공간</span></label><span class="qty">20~25% 목표</span></li>
-      <li class="pack-item"><label class="pack-name"><input type="checkbox" data-pack="g3-i1-shared"> <span>여분의 지퍼백</span></label><span class="qty">2~3개</span></li>
-      <li class="pack-item"><label class="pack-name"><input type="checkbox" data-pack="g3-i2-shared"> <span>세탁물 보관 주머니</span></label><span class="qty">1개</span></li>
-      <li class="pack-item"><label class="pack-name"><input type="checkbox" data-pack="g3-i3-shared"> <span>기념사진용 의상</span></label><span class="qty">선택</span></li>
-      <li class="pack-item"><label class="pack-name"><input type="checkbox" data-pack="g3-i4-shared"> <span>깨지기 쉬운 물품 완충재</span></label><span class="qty">선택</span></li>
+      <li class="pack-item"><label class="pack-name"><input type="checkbox" data-key="g3-i0-shared"> <span>기념품을 위한 빈 공간</span></label><span class="qty">20~25% 목표</span></li>
+      <li class="pack-item"><label class="pack-name"><input type="checkbox" data-key="g3-i1-shared"> <span>여분의 지퍼백</span></label><span class="qty">2~3개</span></li>
+      <li class="pack-item"><label class="pack-name"><input type="checkbox" data-key="g3-i2-shared"> <span>세탁물 보관 주머니</span></label><span class="qty">1개</span></li>
+      <li class="pack-item"><label class="pack-name"><input type="checkbox" data-key="g3-i3-shared"> <span>기념사진용 의상</span></label><span class="qty">선택</span></li>
+      <li class="pack-item"><label class="pack-name"><input type="checkbox" data-key="g3-i4-shared"> <span>깨지기 쉬운 물품 완충재</span></label><span class="qty">선택</span></li>
     </ul>
   </section>
+</div>
 </div>
 <aside class="keep">
   <h3>배낭에 남겨둘 물건</h3>
@@ -627,7 +630,6 @@
 </footer>
 
 <script src="./assets/guide.js?v=5" defer></script>
-<script src="./checklist.js?v=4" defer></script>
-<script src="./assets/packing.js?v=3" defer></script>
+<script src="./assets/sheet-sync.js?v=1" defer></script>
 </body>
 </html>

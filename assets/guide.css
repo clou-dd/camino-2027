@@ -310,7 +310,6 @@ main { padding-bottom: var(--s9); }
 .check:has(input:checked) span { color: var(--ink); font-weight: 600; }
 .check { padding-inline: var(--s3); }
 .check:has(input:disabled) { cursor: default; }
-.checklist-tools { display: flex; flex-wrap: wrap; gap: var(--s3); margin-top: var(--s5); }
 .btn {
   min-height: 44px;
   padding: 0 var(--s5);
@@ -328,7 +327,6 @@ main { padding-bottom: var(--s9); }
 .btn.is-quiet { background: transparent; color: var(--cobalt); }
 .btn.is-quiet:hover:not(:disabled) { background: var(--cobalt-wash); }
 .btn:disabled { border-color: var(--disabled-bg); background: var(--disabled-bg); color: var(--muted); cursor: not-allowed; }
-#check-status { min-height: 1.7em; margin: var(--s3) 0 0; color: var(--muted); font-size: var(--text-sm); }
 
 /* ---------- packing ---------- */
 .suitcase { display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: var(--s7); align-items: center; margin-top: var(--s6); }
@@ -358,21 +356,36 @@ main { padding-bottom: var(--s9); }
 .pack-group li { display: flex; justify-content: space-between; gap: var(--s4); padding-block: var(--s3); border-bottom: 1px solid var(--line); }
 .qty { flex: none; max-width: 45%; color: var(--muted); text-align: right; font-variant-numeric: tabular-nums; }
 .pack-progress { margin: var(--s7) 0 0; font-weight: 600; min-height: 1.75em; }
-.pack-status { min-height: 1.75em; margin: var(--s1) 0 0; color: var(--muted); font-size: var(--text-sm); }
-.pack-code { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3); margin-top: var(--s3); }
-.pack-code[hidden] { display: none; }
-.pack-code label { font-weight: 600; }
-.pack-code input {
-  width: 12rem;
-  min-height: 44px;
-  padding: 0 var(--s3);
-  border: 1.5px solid var(--muted);
-  border-radius: var(--radius);
+.pack-who label:has(input:disabled), label.pack-name:has(input:disabled), .check:has(input:disabled) { cursor: default; }
+
+/* one checkbox look for every list: a clear box even while locked */
+.check input, .pack-name input, .pack-who input {
+  appearance: none;
+  -webkit-appearance: none;
+  display: inline-grid;
+  place-content: center;
+  width: 22px;
+  height: 22px;
+  border: 2px solid var(--muted);
+  border-radius: 5px;
   background: var(--surface);
-  color: var(--ink);
-  font: inherit;
 }
-.pack-who label:has(input:disabled), label.pack-name:has(input:disabled) { cursor: default; opacity: .7; }
+.check input::before, .pack-name input::before, .pack-who input::before {
+  content: '';
+  width: 12px;
+  height: 12px;
+  background: var(--on-cobalt);
+  clip-path: polygon(14% 44%, 0 59%, 40% 100%, 100% 23%, 86% 9%, 39% 70%);
+  transform: scale(0);
+}
+.check input:checked, .pack-name input:checked, .pack-who input:checked { border-color: var(--cobalt); background: var(--cobalt); }
+.check input:checked::before, .pack-name input:checked::before, .pack-who input:checked::before { transform: scale(1); }
+.check input:hover:not(:disabled), .pack-name input:hover:not(:disabled), .pack-who input:hover:not(:disabled) { border-color: var(--cobalt); }
+.sync-code { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3); margin-top: var(--s3); }
+.sync-code[hidden] { display: none; }
+.sync-code label { font-weight: 600; }
+.sync-code input { width: 12rem; min-height: 44px; padding: 0 var(--s3); border: 1.5px solid var(--muted); border-radius: var(--radius); background: var(--surface); color: var(--ink); font: inherit; }
+.sync-status { min-height: 1.75em; margin: var(--s1) 0 var(--s3); color: var(--muted); font-size: var(--text-sm); }
 .pack-groups .pack-item { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--s2) var(--s4); padding-block: var(--s2); }
 .pack-item.is-pair { grid-template-columns: minmax(0, 1fr) auto auto; }
 .pack-item .qty { max-width: none; }
@@ -458,7 +471,7 @@ label.pack-name:has(input:checked) span { font-weight: 600; }
 @media print {
   @page { margin: 13mm; }
   body { background: var(--surface); font-size: 10.5pt; }
-  .guide-nav, .skip, .checklist-tools, #check-status, .print-link { display: none !important; }
+  .guide-nav, .skip, .sync-code, .sync-status, .print-link { display: none !important; }
   .hero { padding-block: 0 var(--s5); }
   .stages { margin-top: var(--s5); }
   .section { margin-top: var(--s7); }
