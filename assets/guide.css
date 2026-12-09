@@ -50,7 +50,7 @@
   --wrap: 1120px;
   --gutter: clamp(16px, 4vw, 40px);
   --date-col: 8.5rem;
-  --measure: 36em;      /* about 36 Hangul syllables a line */
+  --measure: none;      /* text runs the full container width (owner preference) */
   --nav-h: 104px;
   --ease: cubic-bezier(.2, .7, .2, 1);
 }
@@ -300,7 +300,6 @@ main { padding-bottom: var(--s9); }
 .transport tbody th { width: 40%; font-weight: 600; }
 
 /* ---------- shared checklist ---------- */
-.checklist { max-width: 760px; }
 #check-progress { margin-bottom: var(--s3); font-weight: 600; }
 .checks { border-top: 1px solid var(--line); }
 .check { display: flex; align-items: center; gap: var(--s3); min-height: 52px; padding-block: var(--s2); border-bottom: 1px solid var(--line); cursor: pointer; }
@@ -329,7 +328,7 @@ main { padding-bottom: var(--s9); }
 .btn:disabled { border-color: var(--disabled-bg); background: var(--disabled-bg); color: var(--muted); cursor: not-allowed; }
 
 /* ---------- packing ---------- */
-.suitcase { display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: var(--s7); align-items: center; margin-top: var(--s6); }
+.suitcase { display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: var(--s7); align-items: center; margin-top: var(--s8); }
 .suitcase figure { margin: 0; text-align: center; }
 .suitcase svg { display: block; width: 100%; height: auto; }
 .suitcase figcaption { margin-top: var(--s2); color: var(--muted); font-size: 0.8125rem; }
