@@ -146,10 +146,13 @@
   var authBtn = document.querySelector('[data-auth-toggle]');
   var authForm = document.querySelector('[data-auth-form]');
   var authMsg = document.querySelector('[data-auth-msg]');
+  var authLabel = document.querySelector('[data-auth-label]');
+  function setAuthText(t) { if (authLabel) authLabel.textContent = t; else if (authBtn) authBtn.textContent = t; if (authBtn) authBtn.setAttribute('aria-label', t); }
   function syncLogout() {
     if (!authBtn) return;
     authBtn.hidden = !ENDPOINT;
-    authBtn.textContent = getCode() ? '나가기' : '암호 입력';
+    setAuthText(getCode() ? '나가기' : '암호 입력');
+    authBtn.classList.toggle('is-in', Boolean(getCode()));
     authBtn.removeAttribute('data-sure');
   }
   window.caminoSyncLogout = syncLogout;
@@ -166,7 +169,7 @@
     }
     if (authBtn.getAttribute('data-sure') !== '1') {
       authBtn.setAttribute('data-sure', '1');
-      authBtn.textContent = '정말 나갈까요?';
+      setAuthText('정말 나갈까요?');
       setTimeout(syncLogout, 4000);
       return;
     }

@@ -142,7 +142,14 @@ time, .time, .tabular { font-variant-numeric: tabular-nums; }
   background: var(--surface);
   border-block: 1px solid var(--line);
 }
-.guide-tabs { display: flex; align-items: center; gap: clamp(var(--s4), 3vw, var(--s6)); min-height: 48px; }
+.guide-tabs { display: flex; align-items: center; gap: var(--s4); min-height: 48px; }
+.tab-list { display: flex; align-items: center; gap: clamp(var(--s4), 3vw, var(--s6)); flex: 1; min-width: 0; }
+.nav-actions { display: flex; align-items: center; gap: var(--s1); flex: none; margin-left: auto; }
+.nav-actions .print-link { display: inline-flex; align-items: center; gap: var(--s1); margin-left: 0; }
+.nav-icon { width: 18px; height: 18px; flex: none; }
+.auth-link .icon-in, .auth-link.is-in .icon-out { display: none; }
+.auth-link.is-in .icon-in { display: block; }
+.auth-link.is-in { background: var(--cobalt-wash); border-radius: 8px; }
 .guide-tabs a {
   flex: none;
   padding: var(--s3) 0 9px;
@@ -726,6 +733,13 @@ label.pack-name:has(input:checked) span { font-weight: 600; }
   .time { white-space: normal; overflow-wrap: normal; font-size: 0.9375rem; }
   .stamps ol { grid-template-columns: minmax(0, 1fr); }
   .stage-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* top bar: tabs scroll, print and passcode stay visible as icons */
+  .tab-list { gap: var(--s4); overflow-x: auto; scrollbar-width: none; -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent); mask-image: linear-gradient(90deg, #000 85%, transparent); padding-right: var(--s4); }
+  .tab-list::-webkit-scrollbar { display: none; }
+  .nav-actions { padding-left: var(--s1); border-left: 1px solid var(--line); }
+  .nav-actions .print-link { width: 40px; justify-content: center; padding: 0; }
+  .nav-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .nav-icon { width: 22px; height: 22px; }
   .timeline li { grid-template-columns: 6.75rem minmax(0, 1fr); gap: var(--s3); }
   .suitcase { grid-template-columns: minmax(0, 1fr); gap: var(--s5); }
   .suitcase figure { max-width: 180px; }
@@ -738,7 +752,7 @@ label.pack-name:has(input:checked) span { font-weight: 600; }
   .pack-item.is-pair .pack-who { grid-column: 1 / -1; }
   .day-head { grid-template-columns: minmax(0, 1fr); }
   .marker { grid-column: 1; grid-row: auto; justify-self: start; margin-top: var(--s3); display: flex; gap: var(--s2); align-items: baseline; padding: var(--s2) var(--s3); min-width: 0; }
-  .guide-tabs { gap: var(--s4); overflow-x: auto; scrollbar-width: none; }
+  .guide-tabs { gap: var(--s2); }
   .print-link { padding-inline: var(--s1); }
 }
 
