@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&amp;family=Nanum+Pen+Script&amp;family=Poor+Story&amp;family=Gamja+Flower&amp;family=Hahmlet:wght@500;700&amp;family=IBM+Plex+Sans+KR:wght@400;600&amp;display=swap">
-  <link rel="stylesheet" href="./assets/guide.css?v=21">
+  <link rel="stylesheet" href="./assets/guide.css?v=22">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -63,15 +63,9 @@
       </div>
       <div class="nav-actions">
         <button class="print-link" type="button" data-print aria-label="인쇄 / PDF"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V3h10v6M7 17H4v-6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v6h-3M7 14h10v7H7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span class="nav-label">인쇄 / PDF</span></button>
-        <button class="print-link auth-link" type="button" data-auth-toggle aria-expanded="false" aria-controls="auth-panel" aria-label="암호 입력" hidden><svg class="nav-icon icon-out" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><svg class="nav-icon icon-in" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 11V8a4 4 0 0 1 7.7-1.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="nav-label" data-auth-label>암호 입력</span></button>
+        <button class="print-link auth-link" type="button" data-auth-toggle aria-haspopup="dialog" aria-label="암호 입력" hidden><svg class="nav-icon icon-out" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><svg class="nav-icon icon-in" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 11V8a4 4 0 0 1 7.7-1.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="nav-label" data-auth-label>암호 입력</span></button>
       </div>
     </div>
-    <form class="auth-panel" id="auth-panel" data-auth-form hidden>
-      <label for="auth-code">공유 암호</label>
-      <input id="auth-code" name="auth-code" type="password" autocomplete="current-password" required>
-      <button class="btn" type="submit">확인</button>
-      <span class="auth-msg" data-auth-msg role="status" aria-live="polite"></span>
-    </form>
     <div class="date-nav">
       <button class="step" id="prev-day" type="button" aria-label="이전 날짜">‹</button>
       <select class="date-select" id="day-select" aria-label="일정 날짜 선택">
@@ -892,8 +886,32 @@
   <div class="wrap"><p>2026.11.30 작성. 예약 내역 기반 초안. 개인정보 및 예약번호 미포함. 한 번 열어 두면 인터넷 연결 없이도 본문 열람 가능(홈 화면에 추가 권장). 체크 저장과 외부 지도⁠·⁠예약 링크는 연결 필요.</p></div>
 </footer>
 
+<dialog class="modal" data-auth-dialog aria-labelledby="auth-title">
+  <form class="modal-box" data-auth-form>
+    <h2 class="modal-title" id="auth-title">공유 암호 입력</h2>
+    <p class="modal-text">체크와 메모를 두 사람이 함께 쓰려면 공유 암호를 입력하세요. 한 번 입력하면 이 기기에 기억돼요.</p>
+    <label class="visually-hidden" for="auth-code">공유 암호</label>
+    <input class="modal-input" id="auth-code" name="auth-code" type="password" autocomplete="current-password" required>
+    <p class="modal-msg" data-auth-msg role="status" aria-live="polite"></p>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" type="button" data-modal-close>취소</button>
+      <button class="btn" type="submit">확인</button>
+    </div>
+  </form>
+</dialog>
+<dialog class="modal" data-logout-dialog aria-labelledby="logout-title">
+  <div class="modal-box">
+    <h2 class="modal-title" id="logout-title">이 기기에서 나갈까요?</h2>
+    <p class="modal-text">이 브라우저에 저장된 공유 암호와 체크⁠·⁠메모 사본이 지워져요. Google 시트에 저장된 내용은 그대로 남고, 암호를 다시 입력하면 모두 돌아와요.</p>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" type="button" data-modal-close>취소</button>
+      <button class="btn btn-danger" type="button" data-logout-confirm>나가기</button>
+    </div>
+  </div>
+</dialog>
+
 <script src="./assets/guide.js?v=9" defer></script>
-<script src="./assets/sheet-sync.js?v=11" defer></script>
+<script src="./assets/sheet-sync.js?v=12" defer></script>
 <script src="./assets/notes.js?v=6" defer></script>
 </body>
 </html>

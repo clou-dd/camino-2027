@@ -153,27 +153,39 @@
     authBtn.hidden = !ENDPOINT;
     setAuthText(getCode() ? '나가기' : '암호 입력');
     authBtn.classList.toggle('is-in', Boolean(getCode()));
-    authBtn.removeAttribute('data-sure');
   }
   window.caminoSyncLogout = syncLogout;
   function forget() {
     try { Object.keys(localStorage).forEach(function (k) { if (k.indexOf('camino-2027-') === 0) localStorage.removeItem(k); }); } catch (_) {}
   }
+  var authDialog = document.querySelector('[data-auth-dialog]');
+  var logoutDialog = document.querySelector('[data-logout-dialog]');
+  // opening a dialog must not move the page underneath it
+  function openModal(d) {
+    if (!d) return;
+    var y = window.pageYOffset;
+    if (d.showModal) d.showModal(); else d.setAttribute('open', '');
+    window.scrollTo(0, y);
+  }
+  function closeModal(d) { if (!d) return; if (d.close) d.close(); else d.removeAttribute('open'); }
+  [authDialog, logoutDialog].forEach(function (d) {
+    if (!d) return;
+    // a click on the dimmed backdrop (the dialog itself, outside its box) closes it
+    d.addEventListener('click', function (e) { if (e.target === d) closeModal(d); });
+    Array.prototype.forEach.call(d.querySelectorAll('[data-modal-close]'), function (b) {
+      b.addEventListener('click', function () { closeModal(d); });
+    });
+  });
   if (authBtn) authBtn.addEventListener('click', function () {
-    if (!getCode()) {
-      var open = authForm.hidden;
-      authForm.hidden = !open;
-      authBtn.setAttribute('aria-expanded', String(open));
-      if (open) authForm.querySelector('input').focus();
-      return;
-    }
-    if (authBtn.getAttribute('data-sure') !== '1') {
-      authBtn.setAttribute('data-sure', '1');
-      setAuthText('정말 나갈까요?');
-      setTimeout(syncLogout, 4000);
-      return;
-    }
+    if (getCode()) { openModal(logoutDialog); return; }
+    authMsg.textContent = '';
+    openModal(authDialog);
+    var input = authForm.querySelector('input'); input.value = ''; input.focus({ preventScroll: true });
+  });
+  var logoutYes = document.querySelector('[data-logout-confirm]');
+  if (logoutYes) logoutYes.addEventListener('click', function () {
     forget();
+    closeModal(logoutDialog);
     toast('이 기기에서 나왔어요.');
     setTimeout(function () { location.reload(); }, 700);
   });
@@ -186,6 +198,7 @@
       .then(function (res) {
         if (!res.ok) { authMsg.textContent = '암호가 맞지 않아요.'; input.select(); return; }
         setCode(tried);
+        closeModal(authDialog);
         toast('확인했어요. 이제 체크와 메모를 쓸 수 있어요.');
         setTimeout(function () { location.reload(); }, 700);
       })

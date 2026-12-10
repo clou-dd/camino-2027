@@ -135,6 +135,7 @@ time, .time, .tabular { font-variant-numeric: tabular-nums; }
 .route-label { margin-right: var(--s2); color: var(--ink); font-weight: 600; }
 
 /* ---------- sticky guide nav ---------- */
+.guide-nav a, .guide-nav button { scroll-margin-top: calc(-1 * (var(--nav-h) + var(--s4))); }
 .guide-nav {
   position: sticky;
   top: 0;
@@ -177,11 +178,21 @@ time, .time, .tabular { font-variant-numeric: tabular-nums; }
 .print-link:hover { color: var(--cobalt); }
 .auth-link { margin-left: 0; color: var(--cobalt); font-weight: 600; }
 .auth-link[hidden] { display: none; }
-.auth-panel { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s3); padding-block: var(--s3); border-top: 1px solid var(--line); }
-.auth-panel[hidden] { display: none; }
-.auth-panel label { font-weight: 600; font-size: var(--text-sm); }
-.auth-panel input { width: 11rem; min-height: 40px; padding: 0 var(--s3); border: 1.5px solid var(--muted); border-radius: var(--radius); background: var(--paper); color: var(--ink); font: inherit; }
-.auth-msg { color: var(--muted); font-size: var(--text-sm); }
+/* modal dialogs: passcode and sign out */
+.modal { width: min(92vw, 420px); margin: auto; padding: 0; overflow: hidden; border: 0; border-radius: 14px; background: var(--surface); color: var(--ink); box-shadow: 0 24px 60px rgba(30, 42, 48, .3); }
+.modal::backdrop { background: rgba(30, 42, 48, .45); }
+.modal[open] { animation: modal-in .18s var(--ease); }
+@keyframes modal-in { from { opacity: 0; transform: translateY(8px) scale(.98); } }
+.modal-box { display: grid; gap: var(--s3); padding: var(--s6) var(--s5) var(--s5); border-top: 6px solid var(--cobalt); }
+.modal-title { margin: 0; font-size: var(--text-title); line-height: 1.3; }
+.modal-text { margin: 0; color: var(--muted); }
+.modal-input { width: 100%; min-height: 48px; padding: 0 var(--s3); border: 1.5px solid var(--muted); border-radius: var(--radius); background: var(--paper); color: var(--ink); font: inherit; font-size: var(--text-md); }
+.modal-msg { min-height: 1.5em; margin: 0; color: var(--stamp); font-size: var(--text-sm); }
+.modal-actions { display: flex; justify-content: flex-end; gap: var(--s2); }
+.btn.btn-ghost { border-color: var(--line); background: transparent; color: var(--ink); }
+.btn.btn-ghost:hover:not(:disabled) { background: var(--stone); }
+.btn.btn-danger { border-color: var(--stamp); background: var(--stamp); }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 .date-nav { display: none; align-items: center; gap: var(--s1); min-height: 52px; border-top: 1px solid var(--line); }
 .js .date-nav { display: flex; }
@@ -760,6 +771,7 @@ label.pack-name:has(input:checked) span { font-weight: 600; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; }
   .btn:active:not(:disabled) { transform: none; }
+  .modal[open] { animation: none; }
   .postit { animation: none; }
 }
 @media print {
