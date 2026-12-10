@@ -141,6 +141,7 @@
     call({ notes: 'list', code: tried }).then(function (res) {
       if (!res.ok) { say(ERR[res.error] || '확인하지 못했어요.'); input.select(); return; }
       setCode(tried); input.value = ''; show(true); adopt(res); say('');
+      if (window.caminoSyncLogout) window.caminoSyncLogout();
     }).catch(function () { say('인터넷 연결을 확인한 뒤 다시 시도해 주세요.'); });
   });
 
