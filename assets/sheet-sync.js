@@ -83,6 +83,8 @@
       b.disabled = Boolean(ENDPOINT) && (!code || L.busy);
     });
     if (L.form) L.form.hidden = !ENDPOINT || Boolean(code);
+    groupProgress(L);
+    if (L.name === 'prep') bookingStatus(L);
     if (!L.progress) return;
     if (L.progress.getAttribute('data-sync-progress') === 'people') {
       var part = function (suffix) {
@@ -94,6 +96,37 @@
       L.progress.textContent = '완료 ' + L.boxes.filter(function (b) { return b.checked; }).length + '/' + L.boxes.length;
     }
   }
+  // per-category counts on the collapsible packing groups
+  function groupProgress(L) {
+    Array.prototype.slice.call(document.querySelectorAll('[data-sync-list="' + L.name + '"] .pack-group')).forEach(function (g) {
+      var out = g.querySelector('[data-group-progress]');
+      if (!out) return;
+      var boxes = Array.prototype.slice.call(g.querySelectorAll('input[data-key]'));
+      var count = function (suffix) {
+        var all = boxes.filter(function (b) { return b.getAttribute('data-key').slice(-suffix.length) === suffix; });
+        return { done: all.filter(function (b) { return b.checked; }).length, all: all.length };
+      };
+      var parts = [], full = true;
+      [['-groom', '신랑'], ['-bride', '신부'], ['-shared', '']].forEach(function (p) {
+        var c = count(p[0]);
+        if (!c.all) return;
+        if (c.done < c.all) full = false;
+        parts.push((p[1] ? p[1] + ' ' : '') + c.done + '/' + c.all);
+      });
+      out.textContent = parts.join(', ');
+      out.classList.toggle('is-full', full && parts.length > 0);
+    });
+  }
+
+  // transport table badges follow the prep checklist (c1 trains, c2 buses, c9 shuttle)
+  function bookingStatus(L) {
+    Array.prototype.slice.call(document.querySelectorAll('[data-status-key]')).forEach(function (el) {
+      var done = L.state[el.getAttribute('data-status-key')] === true;
+      el.textContent = done ? '예약 완료' : '미예약';
+      el.classList.toggle('is-booked', done);
+    });
+  }
+
   function renderAll() { lists.forEach(render); }
 
   function pull() {

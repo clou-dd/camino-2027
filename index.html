@@ -7,10 +7,14 @@
   <title>우리의 산티아고 신혼여행 | 2027</title>
   <meta name="description" content="2027년 6월 20일부터 7월 2일까지, 사리아에서 산티아고까지 걷는 신혼여행 일정과 준비 가이드.">
   <meta name="theme-color" content="#F4F5F1">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./assets/icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./assets/icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-title" content="산티아고 2027">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;700&amp;family=IBM+Plex+Sans+KR:wght@400;600&amp;display=swap">
-  <link rel="stylesheet" href="./assets/guide.css?v=9">
+  <link rel="stylesheet" href="./assets/guide.css?v=11">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -21,6 +25,7 @@
       <h1>우리의 산티아고 신혼여행</h1>
       <p class="hero-dates"><time datetime="2027-06-20">2027.06.20–07.02</time></p>
       <p class="hero-lede">함께 걷고, 쉬고, 세상의 끝까지</p>
+      <p class="hero-today" data-today hidden><span class="today-label" data-today-label></span> <a class="today-link" data-today-link href="#timeline"></a></p>
     </div>
     <div class="hero-distance">
       <p class="distance"><span class="distance-num">114.2</span> <span class="distance-unit">km</span></p>
@@ -47,9 +52,12 @@
   <div class="wrap">
     <div class="guide-tabs">
       <a href="#daily" aria-current="location">일정</a>
+      <a href="#timeline">할 일</a>
       <a href="#transport">교통편</a>
       <a href="#prep">준비 체크</a>
       <a href="#packing">짐 구성</a>
+      <a href="#weather">날씨</a>
+      <a href="#help">비상⁠·⁠회화</a>
       <button class="print-link" type="button" data-print>인쇄 / PDF</button>
     </div>
     <div class="date-nav">
@@ -70,6 +78,7 @@
         <option value="d12">07.02 (금) 한국에 도착</option>
       </select>
       <button class="step" id="next-day" type="button" aria-label="다음 날짜">›</button>
+      <button class="today-btn" id="today-day" type="button" hidden>오늘</button>
     </div>
     <details class="date-jump">
       <summary>일정 날짜 선택</summary>
@@ -135,7 +144,7 @@
       <li><span class="time">08:00⁠–⁠10:30</span><span class="what">조식, 체크아웃, Correos 캐리어 발송 접수</span></li>
       <li><span class="time">11:00⁠–⁠14:00</span><span class="what">차마르틴역 도착 및 사리아행 열차 목표 시간대</span></li>
       <li><span class="time">16:00⁠–⁠19:00</span><span class="what">사리아 도착 예상, 호텔 체크인</span></li>
-      <li><span class="time">저녁</span><span class="what">순례자 여권 각 1부 확보, 식수와 간식 구매, 장비 점검</span></li>
+      <li><span class="time">저녁</span><span class="what">순례자 여권 챙겼는지 확인, 식수와 간식 구매, 장비 점검</span></li>
     </ol>
     <dl class="day-facts">
       <div class="stay"><dt>숙박 지역</dt><dd>사리아</dd></div>
@@ -155,6 +164,12 @@
       <p class="day-kind">도보 약 22.2 km</p>
       <p class="marker"><span class="marker-num">92.0 km</span> <span class="marker-text">도착 후 산티아고까지</span></p>
     </div>
+    <dl class="stage-stats" aria-label="구간 고도와 시간">
+      <div><dt>오르막</dt><dd><span class="stat-num">398 m</span><span class="stat-bar is-up" style="--v:398" aria-hidden="true"></span></dd></div>
+      <div><dt>내리막</dt><dd><span class="stat-num">457 m</span><span class="stat-bar is-down" style="--v:457" aria-hidden="true"></span></dd></div>
+      <div><dt>걷는 시간</dt><dd><span class="stat-num">약 5시간</span> <span class="stat-sub">휴식 제외</span></dd></div>
+      <div><dt>난이도</dt><dd><span class="stat-num">보통</span></dd></div>
+    </dl>
     <ol class="schedule">
       <li><span class="time">07:00⁠–⁠07:30</span><span class="what">조식 후 출발</span></li>
       <li><span class="time">09:30</span><span class="what">Barbadelo 인근 휴식</span></li>
@@ -189,6 +204,12 @@
       <p class="day-kind">도보 약 24.8 km</p>
       <p class="marker"><span class="marker-num">67.2 km</span> <span class="marker-text">도착 후 산티아고까지</span></p>
     </div>
+    <dl class="stage-stats" aria-label="구간 고도와 시간">
+      <div><dt>오르막</dt><dd><span class="stat-num">519 m</span><span class="stat-bar is-up" style="--v:519" aria-hidden="true"></span></dd></div>
+      <div><dt>내리막</dt><dd><span class="stat-num">353 m</span><span class="stat-bar is-down" style="--v:353" aria-hidden="true"></span></dd></div>
+      <div><dt>걷는 시간</dt><dd><span class="stat-num">약 5시간 45분</span> <span class="stat-sub">휴식 제외</span></dd></div>
+      <div><dt>난이도</dt><dd><span class="stat-num">보통, 가장 긴 구간</span></dd></div>
+    </dl>
     <ol class="schedule">
       <li><span class="time">06:45⁠–⁠07:15</span><span class="what">일찍 출발</span></li>
       <li><span class="time">09:30</span><span class="what">Gonzar 휴식 및 식수 보충</span></li>
@@ -223,6 +244,12 @@
       <p class="day-kind">도보 약 15 km</p>
       <p class="marker"><span class="marker-num">52.2 km</span> <span class="marker-text">도착 후 산티아고까지</span></p>
     </div>
+    <dl class="stage-stats" aria-label="구간 고도와 시간">
+      <div><dt>오르막</dt><dd><span class="stat-num">220 m</span> <span class="stat-est">추정</span><span class="stat-bar is-up" style="--v:220" aria-hidden="true"></span></dd></div>
+      <div><dt>내리막</dt><dd><span class="stat-num">330 m</span> <span class="stat-est">추정</span><span class="stat-bar is-down" style="--v:330" aria-hidden="true"></span></dd></div>
+      <div><dt>걷는 시간</dt><dd><span class="stat-num">약 3시간 30분</span> <span class="stat-sub">휴식 제외</span></dd></div>
+      <div><dt>난이도</dt><dd><span class="stat-num">쉬움</span></dd></div>
+    </dl>
     <ol class="schedule">
       <li><span class="time">08:00</span><span class="what">여유롭게 출발</span></li>
       <li><span class="time">10:30</span><span class="what">Leboreiro 부근 휴식</span></li>
@@ -257,6 +284,12 @@
       <p class="day-kind">도보 약 13.5 km</p>
       <p class="marker"><span class="marker-num">38.7 km</span> <span class="marker-text">도착 후 산티아고까지</span></p>
     </div>
+    <dl class="stage-stats" aria-label="구간 고도와 시간">
+      <div><dt>오르막</dt><dd><span class="stat-num">270 m</span> <span class="stat-est">추정</span><span class="stat-bar is-up" style="--v:270" aria-hidden="true"></span></dd></div>
+      <div><dt>내리막</dt><dd><span class="stat-num">320 m</span> <span class="stat-est">추정</span><span class="stat-bar is-down" style="--v:320" aria-hidden="true"></span></dd></div>
+      <div><dt>걷는 시간</dt><dd><span class="stat-num">약 3시간 15분</span> <span class="stat-sub">휴식 제외</span></dd></div>
+      <div><dt>난이도</dt><dd><span class="stat-num">보통, 짧은 오르내림 반복</span></dd></div>
+    </dl>
     <ol class="schedule">
       <li><span class="time">08:00</span><span class="what">출발</span></li>
       <li><span class="time">10:00</span><span class="what">Boente 카페 휴식</span></li>
@@ -291,6 +324,12 @@
       <p class="day-kind">도보 약 19.3 km</p>
       <p class="marker"><span class="marker-num">19.4 km</span> <span class="marker-text">도착 후 산티아고까지</span></p>
     </div>
+    <dl class="stage-stats" aria-label="구간 고도와 시간">
+      <div><dt>오르막</dt><dd><span class="stat-num">351 m</span><span class="stat-bar is-up" style="--v:351" aria-hidden="true"></span></dd></div>
+      <div><dt>내리막</dt><dd><span class="stat-num">447 m</span><span class="stat-bar is-down" style="--v:447" aria-hidden="true"></span></dd></div>
+      <div><dt>걷는 시간</dt><dd><span class="stat-num">약 4시간 30분</span> <span class="stat-sub">휴식 제외</span></dd></div>
+      <div><dt>난이도</dt><dd><span class="stat-num">보통</span></dd></div>
+    </dl>
     <ol class="schedule">
       <li><span class="time">07:30</span><span class="what">출발</span></li>
       <li><span class="time">10:00</span><span class="what">A Calzada 또는 A Salceda 일대 휴식</span></li>
@@ -325,12 +364,18 @@
       <p class="day-kind">도보 약 19.4 km</p>
       <p class="marker is-zero"><span class="marker-num">0 km</span> <span class="marker-text">산티아고 도착</span></p>
     </div>
+    <dl class="stage-stats" aria-label="구간 고도와 시간">
+      <div><dt>오르막</dt><dd><span class="stat-num">318 m</span><span class="stat-bar is-up" style="--v:318" aria-hidden="true"></span></dd></div>
+      <div><dt>내리막</dt><dd><span class="stat-num">345 m</span><span class="stat-bar is-down" style="--v:345" aria-hidden="true"></span></dd></div>
+      <div><dt>걷는 시간</dt><dd><span class="stat-num">약 4시간 30분</span> <span class="stat-sub">휴식 제외</span></dd></div>
+      <div><dt>난이도</dt><dd><span class="stat-num">보통</span></dd></div>
+    </dl>
     <ol class="schedule">
-      <li><span class="time">06:30⁠–⁠07:00</span><span class="what">출발</span></li>
+      <li><span class="time">06:30⁠–⁠07:00</span><span class="what">출발. 전날 밤까지 컴포스텔라 온라인 사전등록 마치기</span></li>
       <li><span class="time">09:30</span><span class="what">Lavacolla 일대 휴식</span></li>
       <li><span class="time">11:30</span><span class="what">Monte do Gozo 경유</span></li>
       <li><span class="time">12:30⁠–⁠14:30</span><span class="what">오브라도이로 광장 도착, 완주 사진</span></li>
-      <li><span class="time">오후</span><span class="what">순례자 사무소 방문 또는 다음 날로 연기, 숙소 체크인</span></li>
+      <li><span class="time">오후</span><span class="what">순례자 사무소 방문 또는 다음 날로 연기, 숙소 체크인. 사전등록 코드와 순례자 여권 지참</span></li>
       <li><span class="time">저녁</span><span class="what">완주 기념 식사 및 휴식</span></li>
     </ol>
     <section class="stamps" aria-label="순례자 여권 스탬프 추천">
@@ -394,7 +439,7 @@
     </ol>
     <dl class="day-facts">
       <div class="stay"><dt>숙박 지역</dt><dd>피스테라</dd></div>
-      <div class="note"><dt>유의사항</dt><dd>등대는 마을에서 약 3.5km 오르막. 6월 말 일몰은 늦으므로 정확한 시각과 귀환 택시를 당일 확인. 안개⁠·⁠강풍이면 항구에서 휴식.</dd></div>
+      <div class="note"><dt>유의사항</dt><dd>등대는 마을에서 약 3.5km 오르막. 일몰은 22:20경(<a href="#weather">해 뜨고 지는 시각</a>)이므로 귀환 택시를 미리 확인. 안개⁠·⁠강풍이면 항구에서 휴식.</dd></div>
     </dl>
   </div>
 </article>
@@ -469,21 +514,38 @@
 </div>
 </section>
 
+<section class="section" aria-labelledby="timeline">
+<h2 id="timeline">언제 무엇을 할까</h2>
+<p class="lede">흩어진 예약 마감과 확인할 일을 날짜순으로 모았습니다. 판매 시작일과 안내 시점은 예상이며 달라질 수 있습니다.</p>
+<ol class="timeline" data-timeline>
+  <li class="is-done" data-until="2026-12-31"><span class="tl-when">2026.12</span><span class="tl-what">순례자 여권 2부 수령 <span class="tl-tag">완료</span></span></li>
+  <li data-until="2027-03-31"><span class="tl-when">2027.02–03</span><span class="tl-what">장비와 기능성 의류 확정, 여행자보험 비교, 주말마다 10~12km 걷기</span></li>
+  <li data-until="2027-04-30"><span class="tl-when">2027.03부터</span><span class="tl-what">기차 판매 확인 후 예매: 6/21 마드리드 → 사리아, 6/30 산티아고 → 마드리드 <a href="#transport">교통편</a></span></li>
+  <li data-until="2027-05-19"><span class="tl-when">2027.05부터</span><span class="tl-what">버스 예매: 6/29 산티아고 → 피스테라, 6/30 피스테라 → 산티아고. 6/30 버스와 열차 사이 90분 이상 확보. 배낭 메고 20km 걸어보기</span></li>
+  <li data-until="2027-05-20"><span class="tl-when">2027.05.20</span><span class="tl-what">Correos 캐리어 발송 규격, 산티아고 보관⁠·⁠월요일 수령 조건 확인</span></li>
+  <li data-until="2027-06-09"><span class="tl-when">2027.06 초</span><span class="tl-what">여행자보험, eSIM, 오프라인 지도 준비. 숙소 무료 취소 기한 확인. 짐 무게 재기</span></li>
+  <li data-until="2027-06-19"><span class="tl-when">2027.06.10경</span><span class="tl-what">마드리드 마지막 숙소 온라인 체크인 안내가 오면 공항 셔틀 사전 예약, 귀국편 시각⁠·⁠터미널 확인</span></li>
+  <li data-until="2027-06-21"><span class="tl-when">06.21</span><span class="tl-what">마드리드에서 Correos로 캐리어 발송</span></li>
+  <li data-until="2027-06-26"><span class="tl-when">06.26</span><span class="tl-what">오 페드로우소에서 컴포스텔라 온라인 사전등록, 각자 받은 코드 저장 <a href="#compostela">안내</a></span></li>
+  <li data-until="2027-06-28"><span class="tl-when">06.28</span><span class="tl-what">산티아고에서 캐리어 수령, 컴포스텔라를 아직 못 받았다면 오전에 발급</span></li>
+</ol>
+</section>
+
 <section class="section" aria-labelledby="transport">
 <h2 id="transport">교통편 예약 계획</h2>
 <div class="table-wrap">
 <table class="transport">
-  <thead><tr><th scope="col">날짜 / 구간</th><th scope="col">목표 및 예약</th></tr></thead>
+  <thead><tr><th scope="col">날짜 / 구간, 예약 상태</th><th scope="col">목표 및 예약</th></tr></thead>
   <tbody>
-    <tr><th scope="row">6/21 마드리드 → 사리아</th><td>직행 우선, 약 4–5시간<br><a href="https://www.renfe.com/es/es/inspirate/rutas/madrid-sarria" translate="no">Renfe</a></td></tr>
-    <tr><th scope="row">6/29 산티아고 → 피스테라</th><td>오전 버스<br><a href="https://www.monbus.es/en/destinations/fisterra" translate="no">Monbus</a></td></tr>
-    <tr><th scope="row">6/30 피스테라 → 산티아고</th><td>이른 오전 버스<br><a href="https://www.bus.gal/">갈리시아 교통 안내</a></td></tr>
-    <tr><th scope="row">6/30 산티아고 → 마드리드</th><td>오후 열차, 약 3–4시간<br><a href="https://www.renfe.com/es/es/inspirate/rutas/santiago-madrid" translate="no">Renfe</a></td></tr>
-    <tr><th scope="row">7/1 호텔 → 공항</th><td>무료 셔틀 사전 예약</td></tr>
+    <tr><th scope="row">6/21 마드리드 → 사리아<span class="book-status" data-status-key="c1">미예약</span></th><td>직행 우선, 약 4–5시간<br><a href="https://www.renfe.com/es/es/inspirate/rutas/madrid-sarria" translate="no">Renfe</a></td></tr>
+    <tr><th scope="row">6/29 산티아고 → 피스테라<span class="book-status" data-status-key="c2">미예약</span></th><td>오전 버스<br><a href="https://www.monbus.es/en/destinations/fisterra" translate="no">Monbus</a></td></tr>
+    <tr><th scope="row">6/30 피스테라 → 산티아고<span class="book-status" data-status-key="c2">미예약</span></th><td>이른 오전 버스<br><a href="https://www.bus.gal/">갈리시아 교통 안내</a></td></tr>
+    <tr><th scope="row">6/30 산티아고 → 마드리드<span class="book-status" data-status-key="c1">미예약</span></th><td>오후 열차, 약 3–4시간<br><a href="https://www.renfe.com/es/es/inspirate/rutas/santiago-madrid" translate="no">Renfe</a></td></tr>
+    <tr><th scope="row">7/1 호텔 → 공항<span class="book-status" data-status-key="c9">미예약</span></th><td>무료 셔틀 사전 예약</td></tr>
   </tbody>
 </table>
 </div>
-<p class="section-note">기차는 2027년 3월부터, 버스는 5월부터 집중 확인 권장. 판매 시작일 보장 아님. 6/30 버스와 열차 연결을 먼저 확보하세요.</p>
+<p class="section-note">기차는 2027년 3월부터, 버스는 5월부터 집중 확인 권장. 판매 시작일 보장 아님. 6/30 버스와 열차 연결을 먼저 확보하세요. 예약 상태는 <a href="#prep">준비 체크</a>의 기차⁠·⁠버스⁠·⁠셔틀 항목을 체크하면 함께 바뀌어요.</p>
 </section>
 
 <section class="section" aria-labelledby="prep">
@@ -501,12 +563,13 @@
     <li><label class="check"><input type="checkbox" id="c1" name="c1" data-key="c1"> <span>기차 2구간 예매</span></label></li>
     <li><label class="check"><input type="checkbox" id="c2" name="c2" data-key="c2"> <span>버스 왕복 예매 및 연결시간 점검</span></label></li>
     <li><label class="check"><input type="checkbox" id="c3" name="c3" data-key="c3"> <span>Correos 캐리어 발송⁠·⁠보관⁠·⁠월요일 수령 확인</span></label></li>
-    <li><label class="check"><input type="checkbox" id="c4" name="c4" data-key="c4"> <span>순례자 여권 각 1부 확보 계획</span></label></li>
+    <li><label class="check"><input type="checkbox" id="c4" name="c4" data-key="c4"> <span>순례자 여권 각 1부 수령 (완료)</span></label></li>
     <li><label class="check"><input type="checkbox" id="c5" name="c5" data-key="c5"> <span>숙소 결제 카드 및 무료 취소 기한 확인</span></label></li>
     <li><label class="check"><input type="checkbox" id="c6" name="c6" data-key="c6"> <span>장거리 걷기 연습, 신발⁠·⁠양말⁠·⁠배낭 점검</span></label></li>
     <li><label class="check"><input type="checkbox" id="c7" name="c7" data-key="c7"> <span>우비⁠·⁠물집 보호용품⁠·⁠자외선 차단제⁠·⁠물병 준비</span></label></li>
     <li><label class="check"><input type="checkbox" id="c8" name="c8" data-key="c8"> <span>여행자보험, eSIM, 오프라인 지도</span></label></li>
     <li><label class="check"><input type="checkbox" id="c9" name="c9" data-key="c9"> <span>귀국편 시각⁠·⁠터미널 및 공항 셔틀 예약</span></label></li>
+    <li><label class="check"><input type="checkbox" id="c10" name="c10" data-key="c10"> <span>컴포스텔라 온라인 사전등록, 각자 받은 코드 저장 (산티아고 도착 전)</span></label></li>
   </ul>
   <p class="section-note">체크하면 Google 시트에 저장되고 두 사람 화면에 함께 보여요. 처음 한 번만 공유 암호를 입력하면 돼요.</p>
   <noscript><p class="section-note">공용 체크리스트는 JavaScript가 필요합니다.</p></noscript>
@@ -518,6 +581,7 @@
 <p class="lede">순례길용 배낭과 관광용 캐리어를 분리하는 짐 구성 가이드. 순례길 배낭은 MH500 38L로 확정, 공용 캐리어는 가안입니다.</p>
 <div class="pack-sync" data-sync-list="packing">
 <p class="pack-progress" data-sync-progress="people"></p>
+<p class="pack-toggle"><button class="text-btn" type="button" data-pack-toggle>분류 모두 펼치기</button></p>
 <form class="sync-code" data-sync-code hidden>
   <label for="pack-code-input">공유 암호</label>
   <input id="pack-code-input" name="passcode" type="password" autocomplete="current-password" required>
@@ -539,8 +603,8 @@
   </div>
 </div>
 <div class="pack-groups">
-  <section class="pack-group">
-    <h3>순례 장비 <span>1인 기준</span></h3>
+  <details class="pack-group">
+    <summary><h3>순례 장비 <span>1인 기준</span></h3><span class="group-progress" data-group-progress></span></summary>
     <ul>
       <li class="pack-item is-pair"><span class="pack-name">걷기용 신발</span><span class="qty">구매 완료, 1켤레</span><span class="pack-who"><label><input type="checkbox" data-key="g4-i0-groom" aria-label="걷기용 신발, 신랑"> 신랑</label><label><input type="checkbox" data-key="g4-i0-bride" aria-label="걷기용 신발, 신부"> 신부</label></span></li>
       <li class="pack-item is-pair"><span class="pack-name">배낭</span><span class="qty">MH500 38L</span><span class="pack-who"><label><input type="checkbox" data-key="g4-i1-groom" aria-label="배낭, 신랑"> 신랑</label><label><input type="checkbox" data-key="g4-i1-bride" aria-label="배낭, 신부"> 신부</label></span></li>
@@ -555,9 +619,9 @@
       <li class="pack-item is-pair"><span class="pack-name">스포츠 헤어밴드</span><span class="qty">신랑 2개, 신부 선택</span><span class="pack-who"><label><input type="checkbox" data-key="g4-i10-groom" aria-label="스포츠 헤어밴드, 신랑"> 신랑</label><label><input type="checkbox" data-key="g4-i10-bride" aria-label="스포츠 헤어밴드, 신부"> 신부</label></span></li>
       <li class="pack-item is-pair"><span class="pack-name">가리비 껍데기</span><span class="qty">사리아에서 1개</span><span class="pack-who"><label><input type="checkbox" data-key="g4-i11-groom" aria-label="가리비 껍데기, 신랑"> 신랑</label><label><input type="checkbox" data-key="g4-i11-bride" aria-label="가리비 껍데기, 신부"> 신부</label></span></li>
     </ul>
-  </section>
-  <section class="pack-group">
-    <h3>순례 의류 <span>1인 기준</span></h3>
+  </details>
+  <details class="pack-group">
+    <summary><h3>순례 의류 <span>1인 기준</span></h3><span class="group-progress" data-group-progress></span></summary>
     <ul>
       <li class="pack-item is-pair"><span class="pack-name">속건성 기능성 반팔</span><span class="qty">신랑 4벌, 신부 3벌</span><span class="pack-who"><label><input type="checkbox" data-key="g5-i0-groom" aria-label="속건성 기능성 반팔, 신랑"> 신랑</label><label><input type="checkbox" data-key="g5-i0-bride" aria-label="속건성 기능성 반팔, 신부"> 신부</label></span></li>
       <li class="pack-item is-pair"><span class="pack-name">트레킹 반바지</span><span class="qty">신랑 2벌, 신부 1벌</span><span class="pack-who"><label><input type="checkbox" data-key="g5-i1-groom" aria-label="트레킹 반바지, 신랑"> 신랑</label><label><input type="checkbox" data-key="g5-i1-bride" aria-label="트레킹 반바지, 신부"> 신부</label></span></li>
@@ -568,9 +632,9 @@
       <li class="pack-item is-pair"><span class="pack-name">경량 플리스⁠·⁠보온재킷</span><span class="qty">1벌</span><span class="pack-who"><label><input type="checkbox" data-key="g5-i6-groom" aria-label="경량 플리스·보온재킷, 신랑"> 신랑</label><label><input type="checkbox" data-key="g5-i6-bride" aria-label="경량 플리스·보온재킷, 신부"> 신부</label></span></li>
       <li class="pack-item is-pair"><span class="pack-name">방수 재킷 또는 판초</span><span class="qty">1벌</span><span class="pack-who"><label><input type="checkbox" data-key="g5-i7-groom" aria-label="방수 재킷 또는 판초, 신랑"> 신랑</label><label><input type="checkbox" data-key="g5-i7-bride" aria-label="방수 재킷 또는 판초, 신부"> 신부</label></span></li>
     </ul>
-  </section>
-  <section class="pack-group">
-    <h3>순례 공용 물품 <span>공용</span></h3>
+  </details>
+  <details class="pack-group">
+    <summary><h3>순례 공용 물품 <span>공용</span></h3><span class="group-progress" data-group-progress></span></summary>
     <ul>
       <li class="pack-item"><label class="pack-name"><input type="checkbox" data-key="g6-i0-shared"> <span>소분 세면용품⁠·⁠선크림</span></label><span class="qty">필요량</span></li>
       <li class="pack-item"><label class="pack-name"><input type="checkbox" data-key="g6-i1-shared"> <span>휴대용 세탁세제</span></label><span class="qty">약 6회분</span></li>
@@ -586,7 +650,7 @@
       <li class="pack-item"><label class="pack-name"><input type="checkbox" data-key="g6-i11-shared"> <span>소형 헤드랜턴</span></label><span class="qty">1개</span></li>
       <li class="pack-item"><label class="pack-name"><input type="checkbox" data-key="g6-i12-shared"> <span>접이식 장바구니⁠·⁠지퍼백</span></label><span class="qty">필요량</span></li>
     </ul>
-  </section>
+  </details>
 </div>
 <div class="suitcase">
   <figure><svg viewBox="0 0 260 245" role="img" aria-labelledby="suitcase-art-title" xmlns="http://www.w3.org/2000/svg"><title id="suitcase-art-title">하드쉘 여행 캐리어 형태 예시</title><ellipse class="s-shadow" cx="130" cy="228" rx="88" ry="9"/><g class="s-line"><path class="s-none" d="M100 49V20q0-7 7-7h34q7 0 7 7v29" stroke-width="5"/><rect class="s-solid" x="104" y="8" width="40" height="11" rx="5"/><rect class="s-solid" x="65" y="210" width="17" height="18" rx="6"/><rect class="s-solid" x="171" y="210" width="17" height="18" rx="6"/><path class="s-side" d="M160 48h20q20 3 23 25v118q0 23-22 25h-21z"/><rect class="s-shell" x="51" y="45" width="128" height="172" rx="21"/><rect class="s-inner" x="60" y="54" width="110" height="154" rx="16"/><path class="s-rib" d="M83 70v122m21-122v122m21-122v122m21-122v122" stroke-width="4" stroke-linecap="round"/><rect class="s-solid" x="96" y="39" width="37" height="8" rx="4"/><rect class="s-tag" x="179" y="99" width="7" height="26" rx="3" stroke-width="1.5"/><path class="s-none" d="M187 137h8v28h-8" stroke-width="4"/></g></svg><figcaption>형태 예시, 실제 제품 미확정</figcaption></figure>
@@ -602,8 +666,8 @@
   </div>
 </div>
 <div class="pack-groups">
-  <section class="pack-group">
-    <h3>관광 및 호텔 의류 <span>1인 기준</span></h3>
+  <details class="pack-group">
+    <summary><h3>관광 및 호텔 의류 <span>1인 기준</span></h3><span class="group-progress" data-group-progress></span></summary>
     <ul>
       <li class="pack-item is-pair"><span class="pack-name">일상용 상의</span><span class="qty">2~3벌</span><span class="pack-who"><label><input type="checkbox" data-key="g0-i0-groom" aria-label="일상용 상의, 신랑"> 신랑</label><label><input type="checkbox" data-key="g0-i0-bride" aria-label="일상용 상의, 신부"> 신부</label></span></li>
       <li class="pack-item is-pair"><span class="pack-name">일상용 하의</span><span class="qty">1~2벌</span><span class="pack-who"><label><input type="checkbox" data-key="g0-i1-groom" aria-label="일상용 하의, 신랑"> 신랑</label><label><input type="checkbox" data-key="g0-i1-bride" aria-label="일상용 하의, 신부"> 신부</label></span></li>
@@ -614,9 +678,9 @@
       <li class="pack-item is-pair"><span class="pack-name">일상용 신발</span><span class="qty">1켤레</span><span class="pack-who"><label><input type="checkbox" data-key="g0-i6-groom" aria-label="일상용 신발, 신랑"> 신랑</label><label><input type="checkbox" data-key="g0-i6-bride" aria-label="일상용 신발, 신부"> 신부</label></span></li>
       <li class="pack-item is-pair"><span class="pack-name">얇은 겉옷</span><span class="qty">1벌</span><span class="pack-who"><label><input type="checkbox" data-key="g0-i7-groom" aria-label="얇은 겉옷, 신랑"> 신랑</label><label><input type="checkbox" data-key="g0-i7-bride" aria-label="얇은 겉옷, 신부"> 신부</label></span></li>
     </ul>
-  </section>
-  <section class="pack-group">
-    <h3>세면 및 개인용품 <span>1인 기준</span></h3>
+  </details>
+  <details class="pack-group">
+    <summary><h3>세면 및 개인용품 <span>1인 기준</span></h3><span class="group-progress" data-group-progress></span></summary>
     <ul>
       <li class="pack-item is-pair"><span class="pack-name">화장품⁠·⁠헤어용품</span><span class="qty">필요량</span><span class="pack-who"><label><input type="checkbox" data-key="g1-i0-groom" aria-label="화장품·헤어용품, 신랑"> 신랑</label><label><input type="checkbox" data-key="g1-i0-bride" aria-label="화장품·헤어용품, 신부"> 신부</label></span></li>
       <li class="pack-item is-pair"><span class="pack-name">샴푸⁠·⁠바디워시 여분</span><span class="qty">소분</span><span class="pack-who"><label><input type="checkbox" data-key="g1-i1-groom" aria-label="샴푸·바디워시 여분, 신랑"> 신랑</label><label><input type="checkbox" data-key="g1-i1-bride" aria-label="샴푸·바디워시 여분, 신부"> 신부</label></span></li>
@@ -624,9 +688,9 @@
       <li class="pack-item is-pair"><span class="pack-name">여분의 속건성 의류</span><span class="qty">선택</span><span class="pack-who"><label><input type="checkbox" data-key="g1-i3-groom" aria-label="여분의 속건성 의류, 신랑"> 신랑</label><label><input type="checkbox" data-key="g1-i3-bride" aria-label="여분의 속건성 의류, 신부"> 신부</label></span></li>
       <li class="pack-item is-pair"><span class="pack-name">젖은 옷 보관용 파우치</span><span class="qty">1개</span><span class="pack-who"><label><input type="checkbox" data-key="g1-i4-groom" aria-label="젖은 옷 보관용 파우치, 신랑"> 신랑</label><label><input type="checkbox" data-key="g1-i4-bride" aria-label="젖은 옷 보관용 파우치, 신부"> 신부</label></span></li>
     </ul>
-  </section>
-  <section class="pack-group">
-    <h3>캐리어 관리 <span>공용</span></h3>
+  </details>
+  <details class="pack-group">
+    <summary><h3>캐리어 관리 <span>공용</span></h3><span class="group-progress" data-group-progress></span></summary>
     <ul>
       <li class="pack-item"><label class="pack-name"><input type="checkbox" data-key="g2-i0-shared"> <span>위치 추적기 (에어태그 등)</span></label><span class="qty">1개</span></li>
       <li class="pack-item"><label class="pack-name"><input type="checkbox" data-key="g2-i1-shared"> <span>압축 패킹큐브</span></label><span class="qty">4~6개</span></li>
@@ -636,9 +700,9 @@
       <li class="pack-item"><label class="pack-name"><input type="checkbox" data-key="g2-i5-shared"> <span>네임택</span></label><span class="qty">1개</span></li>
       <li class="pack-item"><label class="pack-name"><input type="checkbox" data-key="g2-i6-shared"> <span>접이식 보조 가방</span></label><span class="qty">1개</span></li>
     </ul>
-  </section>
-  <section class="pack-group">
-    <h3>관광 및 귀국 <span>공용</span></h3>
+  </details>
+  <details class="pack-group">
+    <summary><h3>관광 및 귀국 <span>공용</span></h3><span class="group-progress" data-group-progress></span></summary>
     <ul>
       <li class="pack-item"><label class="pack-name"><input type="checkbox" data-key="g3-i0-shared"> <span>기념품을 위한 빈 공간</span></label><span class="qty">20~25% 목표</span></li>
       <li class="pack-item"><label class="pack-name"><input type="checkbox" data-key="g3-i1-shared"> <span>여분의 지퍼백</span></label><span class="qty">2~3개</span></li>
@@ -646,7 +710,7 @@
       <li class="pack-item"><label class="pack-name"><input type="checkbox" data-key="g3-i3-shared"> <span>기념사진용 의상</span></label><span class="qty">선택</span></li>
       <li class="pack-item"><label class="pack-name"><input type="checkbox" data-key="g3-i4-shared"> <span>깨지기 쉬운 물품 완충재</span></label><span class="qty">선택</span></li>
     </ul>
-  </section>
+  </details>
 </div>
 </div>
 <aside class="keep">
@@ -663,13 +727,69 @@
 <p class="section-note">배낭 외 제품과 수량은 가안입니다. 배낭 크기, 위탁수하물 허용 규격, Correos 접수 조건을 확인한 후 최종 결정합니다. 배터리 내장 위치 추적기의 운송 허용 여부는 항공사와 배송업체 규정을 확인합니다.</p>
 </section>
 
+<section class="section" aria-labelledby="weather">
+<h2 id="weather">6월 말 날씨와 해</h2>
+<div class="prose">
+  <p>갈리시아의 6월은 아침에 쌀쌀하고 한낮에 걷기 좋은 날씨예요. 산티아고 공항 관측소의 평년값(1981–2010)으로 6월 평균 최고기온은 22.2°C, 최저기온은 11.3°C이고, 1mm 이상 비가 오는 날이 한 달에 7.6일쯤이에요. 나흘에 하루꼴로 비를 만날 수 있어서, 방수 재킷과 배낭 레인커버는 매일 꺼내기 쉬운 곳에 두세요. 마드리드는 갈리시아보다 훨씬 덥고 건조해요.</p>
+</div>
+<div class="table-wrap">
+<table class="transport sun-table">
+  <thead><tr><th scope="col">날짜와 장소</th><th scope="col">해 뜨는 시각</th><th scope="col">해 지는 시각</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">6/20 마드리드</th><td>06:44</td><td>21:47</td></tr>
+    <tr><th scope="row">6/22 사리아</th><td>06:51</td><td>22:11</td></tr>
+    <tr><th scope="row">6/27 산티아고</th><td>06:56</td><td>22:16</td></tr>
+    <tr><th scope="row">6/29 피스테라</th><td>07:00</td><td>22:19</td></tr>
+    <tr><th scope="row">6/30 마드리드</th><td>06:47</td><td>21:48</td></tr>
+  </tbody>
+</table>
+</div>
+<div class="prose">
+  <p>06:30–07:00에 출발하는 날은 해가 뜨기 전이라 어둑해요. 숲길에서는 헤드랜턴을 켜고 걸으세요. 피스테라 등대의 일몰은 22시 20분쯤이라, 일몰을 보고 마을로 돌아오면 23시 가까이 돼요. 돌아올 택시는 미리 잡아 두세요.</p>
+  <p class="section-note">해 뜨고 지는 시각은 좌표로 계산한 스페인 현지 시각이며 몇 분 차이가 날 수 있어요. 날씨는 출발 일주일 전부터 <a href="https://www.meteogalicia.gal/">MeteoGalicia</a>와 <a href="https://www.aemet.es/es/eltiempo/prediccion/municipios">AEMET</a> 예보로 확인하세요. 평년값 출처: <a href="https://www.aemet.es/en/serviciosclimaticos/datosclimatologicos/valoresclimatologicos?k=gal&amp;l=1428">AEMET</a>.</p>
+</div>
+</section>
+
+<section class="section" aria-labelledby="help">
+<h2 id="help">비상 연락과 현지 회화</h2>
+<h3 class="steps-title">비상 연락</h3>
+<ol class="steps">
+  <li><strong>112</strong><span>스페인 긴급 번호. 경찰⁠·⁠구급⁠·⁠소방 모두 이 번호이고 영어 상담도 돼요.</span></li>
+  <li><strong>영사콜센터</strong><span>24시간 한국어 상담 <a href="tel:+82232100404">+82 2 3210 0404</a>. 사건⁠·⁠사고나 여권 분실 때 먼저 전화하세요.</span></li>
+  <li><strong>대사관</strong><span><a href="https://overseas.mofa.go.kr/es-ko/index.do">주스페인 대한민국 대사관</a>(마드리드). 출발 전에 대사관 긴급 연락처를 휴대전화에 저장해 두세요.</span></li>
+  <li><strong>여행자보험</strong><span>가입 후 보험사 24시간 긴급지원 번호와 증권을 휴대전화에 저장해요. 이 페이지에는 적지 않아요.</span></li>
+  <li><strong>약국</strong><span>초록 십자가 간판의 farmacia. 밤과 주말에는 당번 약국(farmacia de guardia)이 열고, 약국 문에 위치가 붙어 있어요.</span></li>
+  <li><strong>여권 분실</strong><span>가까운 경찰서에서 분실 신고서(denuncia)를 받은 뒤 대사관에서 여행증명서를 신청해요. 여권 사본은 사진으로 따로 보관하세요.</span></li>
+</ol>
+<h3 class="steps-title">현지에서 쓸 문장</h3>
+<p class="lede">갈리시아 시골 마을에서는 영어가 잘 안 통할 때가 많아요. 화면을 그대로 보여줘도 돼요.</p>
+<ul class="phrases">
+  <li><p class="ph-ko">체크인이 늦어질 것 같아요. 저녁 8시쯤 도착해요. 예약은 유지해 주세요.</p><p class="ph-line"><span class="ph-lang">EN</span><span lang="en">We will arrive late, around 8 p.m. Please keep our reservation.</span></p><p class="ph-line"><span class="ph-lang">ES</span><span lang="es">Vamos a llegar tarde, sobre las ocho de la tarde. Por favor, mantengan nuestra reserva.</span></p></li>
+  <li><p class="ph-ko">예약했어요. 예약자 이름은 ○○○이에요.</p><p class="ph-line"><span class="ph-lang">EN</span><span lang="en">We have a reservation under the name ___.</span></p><p class="ph-line"><span class="ph-lang">ES</span><span lang="es">Tenemos una reserva a nombre de ___.</span></p></li>
+  <li><p class="ph-ko">순례자 여권에 도장 찍어 주실 수 있나요?</p><p class="ph-line"><span class="ph-lang">EN</span><span lang="en">Could you stamp our pilgrim passports, please?</span></p><p class="ph-line"><span class="ph-lang">ES</span><span lang="es">¿Nos puede sellar la credencial, por favor?</span></p></li>
+  <li><p class="ph-ko">오늘 순례자 메뉴 있어요?</p><p class="ph-line"><span class="ph-lang">EN</span><span lang="en">Do you have a pilgrim menu today?</span></p><p class="ph-line"><span class="ph-lang">ES</span><span lang="es">¿Tienen menú del peregrino hoy?</span></p></li>
+  <li><p class="ph-ko">계산서 주세요.</p><p class="ph-line"><span class="ph-lang">EN</span><span lang="en">Could we have the bill, please?</span></p><p class="ph-line"><span class="ph-lang">ES</span><span lang="es">La cuenta, por favor.</span></p></li>
+  <li><p class="ph-ko">물을 채울 수 있는 곳이 있나요?</p><p class="ph-line"><span class="ph-lang">EN</span><span lang="en">Where can I refill my water bottle?</span></p><p class="ph-line"><span class="ph-lang">ES</span><span lang="es">¿Dónde puedo rellenar agua?</span></p></li>
+  <li><p class="ph-ko">까미노는 어느 쪽으로 가야 해요?</p><p class="ph-line"><span class="ph-lang">EN</span><span lang="en">Which way is the Camino?</span></p><p class="ph-line"><span class="ph-lang">ES</span><span lang="es">¿Por dónde sigue el Camino?</span></p></li>
+  <li><p class="ph-ko">물집이 생겼어요. 가장 가까운 약국이 어디예요?</p><p class="ph-line"><span class="ph-lang">EN</span><span lang="en">I have a blister. Where is the nearest pharmacy?</span></p><p class="ph-line"><span class="ph-lang">ES</span><span lang="es">Tengo una ampolla. ¿Dónde está la farmacia más cercana?</span></p></li>
+  <li><p class="ph-ko">발이 너무 아파서 더 못 걷겠어요.</p><p class="ph-line"><span class="ph-lang">EN</span><span lang="en">My foot hurts too much. I can’t keep walking.</span></p><p class="ph-line"><span class="ph-lang">ES</span><span lang="es">Me duele mucho el pie. No puedo seguir caminando.</span></p></li>
+  <li><p class="ph-ko">택시를 불러 주실 수 있나요?</p><p class="ph-line"><span class="ph-lang">EN</span><span lang="en">Could you call a taxi for us, please?</span></p><p class="ph-line"><span class="ph-lang">ES</span><span lang="es">¿Nos puede llamar un taxi, por favor?</span></p></li>
+  <li><p class="ph-ko">짐을 잠시 맡겨도 될까요?</p><p class="ph-line"><span class="ph-lang">EN</span><span lang="en">Can we leave our bags here for a while?</span></p><p class="ph-line"><span class="ph-lang">ES</span><span lang="es">¿Podemos dejar las mochilas aquí un rato?</span></p></li>
+  <li><p class="ph-ko">Paq Peregrino 소포를 찾으러 왔어요.</p><p class="ph-line"><span class="ph-lang">EN</span><span lang="en">I’m here to pick up a Paq Peregrino parcel.</span></p><p class="ph-line"><span class="ph-lang">ES</span><span lang="es">Vengo a recoger un paquete de Paq Peregrino.</span></p></li>
+  <li><p class="ph-ko">저희 신혼여행 중이에요.</p><p class="ph-line"><span class="ph-lang">EN</span><span lang="en">We are on our honeymoon.</span></p><p class="ph-line"><span class="ph-lang">ES</span><span lang="es">Estamos de luna de miel.</span></p></li>
+  <li><p class="ph-ko">도와주세요! 구급차를 불러 주세요.</p><p class="ph-line"><span class="ph-lang">EN</span><span lang="en">Help! Please call an ambulance.</span></p><p class="ph-line"><span class="ph-lang">ES</span><span lang="es">¡Ayuda! Llame a una ambulancia, por favor.</span></p></li>
+</ul>
+</section>
+
 <section class="section" aria-labelledby="remember">
 <h2 id="remember">순례길에서 기억할 것</h2>
 <div class="prose">
   <p>매일 각자의 크레덴시알에 날짜가 적힌 스탬프를 최소 두 번 받으세요. 출발지⁠·⁠중간 마을⁠·⁠도착지에서 세 번 받는 것을 권장합니다. 사리아 출발일에는 출발지 도장을 반드시 챙기고 마지막 날에도 산티아고 도착 전에 서로 다른 두 지점에서 도장을 확보하는 것을 목표로 합니다.</p>
   <p>위 추천 지점은 순례 경로상의 마을과 성당 주변이며, 성당의 개방 여부 및 실제 스탬프 제공 여부는 보장되지 않습니다. 닫혀 있으면 같은 마을의 숙소, 카페, 순례자 시설 등에서 받으세요. <a href="https://oficinadelperegrino.com/en/ufaq/where-can-i-get-2-stamps-per-day/">공식 스탬프 안내</a></p>
+  <p id="compostela"><strong>컴포스텔라 사전등록.</strong> 산티아고에 도착하기 전, 늦어도 6/26 밤까지 순례자 사무소 웹사이트에서 각자 한 번씩 등록하세요. 이메일로 오는 영문⁠·⁠숫자 코드를 휴대전화에 저장하고, 사무소에서는 이 코드로 입장해 QR 대기표를 받습니다. 대기표 QR로 순서를 확인할 수 있어 근처에서 기다려도 됩니다. 순례자 여권과 여권을 함께 챙기세요. 성수기에는 당일 발급이 보장되지 않아 6/28 오전을 예비로 둡니다. <a href="https://oficinadelperegrino.com/en/sigle-register/">사전등록 (개인)</a> · <a href="https://oficinadelperegrino.com/en/">순례자 사무소</a></p>
   <p>마지막 100km 도보 완주 및 증명서 조건은 순례자 사무소에서 확인합니다. 발 통증이나 부상이 발생하면 무리해서 걷지 말고 이동 수단 및 치료를 우선하세요. 도보 중간 이동은 완주 인증에 영향을 줄 수 있습니다.</p>
   <p>공식 노선을 따라 걷고 숙소 위치에 따른 추가 거리는 별도로 고려하세요. 위 거리 114.2km는 대표 경로 기준 근삿값이며 실제 GPS 기록과 다를 수 있습니다.</p>
+  <p>날짜별 오르막⁠·⁠내리막과 걷는 시간은 <a href="https://www.gronze.com/etapa/sarria/portomarin">Gronze</a> 구간 정보를 바탕으로 한 근삿값이고, 쉬는 시간은 빠져 있습니다. 팔라스 데 레이에서 아르수아까지는 Gronze가 한 구간으로 묶어 두어, 멜리데 앞뒤 두 날은 나눠 계산한 추정치입니다.</p>
 </div>
 </section>
 
@@ -690,10 +810,10 @@
 </main>
 
 <footer class="site-footer">
-  <div class="wrap"><p>2026.11.30 작성. 예약 내역 기반 초안. 개인정보 및 예약번호 미포함. 인터넷 연결 없이 본문 열람 가능, 외부 지도⁠·⁠예약 링크는 연결 필요.</p></div>
+  <div class="wrap"><p>2026.11.30 작성. 예약 내역 기반 초안. 개인정보 및 예약번호 미포함. 한 번 열어 두면 인터넷 연결 없이도 본문 열람 가능(홈 화면에 추가 권장). 체크 저장과 외부 지도⁠·⁠예약 링크는 연결 필요.</p></div>
 </footer>
 
-<script src="./assets/guide.js?v=5" defer></script>
-<script src="./assets/sheet-sync.js?v=2" defer></script>
+<script src="./assets/guide.js?v=7" defer></script>
+<script src="./assets/sheet-sync.js?v=4" defer></script>
 </body>
 </html>

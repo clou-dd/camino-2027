@@ -3,13 +3,13 @@
  *
  * Each list is a tab in the spreadsheet this script is bound to:
  *   packing  짐 구성 (keys like g0-i3-groom, g2-i1-shared)
- *   prep     출발 전 준비 체크리스트 (keys c0 to c9)
+ *   prep     출발 전 준비 체크리스트 (keys c0 to c10)
  * Reads are open; writes need the shared passcode saved in Script Properties as PASSCODE.
  * Setup steps: see README.md in this repository.
  */
 var LISTS = {
   packing: { pattern: /^g\d{1,2}-i\d{1,2}-(groom|bride|shared)$/, seed: [] },
-  prep: { pattern: /^c\d$/, seed: ['c0', 'c4'] } // approved state carried over from checklist.json
+  prep: { pattern: /^c\d{1,2}$/, seed: ['c0', 'c4'] } // approved state carried over from checklist.json
 };
 
 function doGet(e) {
