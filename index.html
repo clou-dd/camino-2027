@@ -13,8 +13,8 @@
   <meta name="apple-mobile-web-app-title" content="산티아고 2027">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;700&amp;family=IBM+Plex+Sans+KR:wght@400;600&amp;display=swap">
-  <link rel="stylesheet" href="./assets/guide.css?v=12">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&amp;family=Hahmlet:wght@500;700&amp;family=IBM+Plex+Sans+KR:wght@400;600&amp;display=swap">
+  <link rel="stylesheet" href="./assets/guide.css?v=16">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -517,36 +517,39 @@
 
 <section class="section" aria-labelledby="timeline">
 <h2 id="timeline">언제 무엇을 할까</h2>
-<p class="lede">흩어진 예약 마감과 확인할 일을 날짜순으로 모았습니다. 판매 시작일과 안내 시점은 예상이며 달라질 수 있습니다.</p>
+<p class="lede">흩어진 예약 마감과 확인할 일을 날짜순으로 모았습니다. 판매 시작일과 안내 시점은 예상이며 달라질 수 있습니다. 노란 줄이 지금 할 일이에요.</p>
+<div class="timeline-wrap" data-sync-list="prep">
 <ol class="timeline" data-timeline>
-  <li class="is-done" data-until="2026-12-31"><span class="tl-when">2026.12</span><span class="tl-what">순례자 여권 2부 수령 <span class="tl-tag">완료</span></span></li>
-  <li data-until="2027-03-31"><span class="tl-when">2027.02–03</span><span class="tl-what">장비와 기능성 의류 확정, 여행자보험 비교, 주말마다 10~12km 걷기</span></li>
-  <li data-until="2027-04-30"><span class="tl-when">2027.03부터</span><span class="tl-what">기차 판매 확인 후 예매: 6/21 마드리드 → 사리아, 6/30 산티아고 → 마드리드 <a href="#transport">교통편</a></span></li>
-  <li data-until="2027-05-19"><span class="tl-when">2027.05부터</span><span class="tl-what">버스 예매: 6/29 산티아고 → 피스테라, 6/30 피스테라 → 산티아고. 6/30 버스와 열차 사이 90분 이상 확보. 배낭 메고 20km 걸어보기</span></li>
-  <li data-until="2027-05-20"><span class="tl-when">2027.05.20</span><span class="tl-what">Correos 캐리어 발송 규격, 산티아고 보관⁠·⁠월요일 수령 조건 확인</span></li>
-  <li data-until="2027-06-09"><span class="tl-when">2027.06 초</span><span class="tl-what">여행자보험, eSIM, 오프라인 지도 준비. 숙소 무료 취소 기한 확인. 짐 무게 재기</span></li>
-  <li data-until="2027-06-19"><span class="tl-when">2027.06.10경</span><span class="tl-what">마드리드 마지막 숙소 온라인 체크인 안내가 오면 공항 셔틀 사전 예약, 귀국편 시각⁠·⁠터미널 확인</span></li>
-  <li data-until="2027-06-21"><span class="tl-when">06.21</span><span class="tl-what">마드리드에서 Correos로 캐리어 발송</span></li>
-  <li data-until="2027-06-26"><span class="tl-when">06.26</span><span class="tl-what">오 페드로우소에서 컴포스텔라 온라인 사전등록, 각자 받은 코드 저장 <a href="#compostela">안내</a></span></li>
-  <li data-until="2027-06-28"><span class="tl-when">06.28</span><span class="tl-what">산티아고에서 캐리어 수령, 컴포스텔라를 아직 못 받았다면 오전에 발급</span></li>
+  <li data-until="2026-12-31"><span class="tl-when">2026.12</span><label class="check tl-check"><input type="checkbox" data-key="c4"> <span class="tl-what">순례자 여권 2부 수령</span></label></li>
+  <li data-until="2027-03-31"><span class="tl-when">2027.02–03</span><label class="check tl-check"><input type="checkbox" data-key="c16"> <span class="tl-what">장비와 기능성 의류 확정, 여행자보험 비교, 주말마다 10~12km 걷기</span></label></li>
+  <li data-until="2027-04-30"><span class="tl-when">2027.03부터</span><label class="check tl-check"><input type="checkbox" data-key="c17"> <span class="tl-what">기차 판매 확인 후 예매: 6/21 마드리드 → 사리아, 6/30 산티아고 → 마드리드 <a href="#transport">교통편</a></span></label></li>
+  <li data-until="2027-05-19"><span class="tl-when">2027.05부터</span><label class="check tl-check"><input type="checkbox" data-key="c18"> <span class="tl-what">버스 예매: 6/29 산티아고 → 피스테라, 6/30 피스테라 → 산티아고. 6/30 버스와 열차 사이 90분 이상 확보. 배낭 메고 20km 걸어보기</span></label></li>
+  <li data-until="2027-05-20"><span class="tl-when">2027.05.20</span><label class="check tl-check"><input type="checkbox" data-key="c19"> <span class="tl-what">Correos 캐리어 발송 규격, 산티아고 보관⁠·⁠월요일 수령 조건 확인</span></label></li>
+  <li data-until="2027-06-09"><span class="tl-when">2027.06 초</span><label class="check tl-check"><input type="checkbox" data-key="c20"> <span class="tl-what">여행자보험, eSIM, 오프라인 지도 준비. 숙소 무료 취소 기한 확인. 짐 무게 재기</span></label></li>
+  <li data-until="2027-06-19"><span class="tl-when">2027.06.10경</span><label class="check tl-check"><input type="checkbox" data-key="c21"> <span class="tl-what">마드리드 마지막 숙소 온라인 체크인 안내가 오면 공항 셔틀 사전 예약, 귀국편 시각⁠·⁠터미널 확인</span></label></li>
+  <li data-until="2027-06-21"><span class="tl-when">06.21</span><label class="check tl-check"><input type="checkbox" data-key="c22"> <span class="tl-what">마드리드에서 Correos로 캐리어 발송</span></label></li>
+  <li data-until="2027-06-26"><span class="tl-when">06.26</span><label class="check tl-check"><input type="checkbox" data-key="c23"> <span class="tl-what">오 페드로우소에서 컴포스텔라 온라인 사전등록, 각자 받은 코드 저장 <a href="#compostela">안내</a></span></label></li>
+  <li data-until="2027-06-28"><span class="tl-when">06.28</span><label class="check tl-check"><input type="checkbox" data-key="c24"> <span class="tl-what">산티아고에서 캐리어 수령, 컴포스텔라를 아직 못 받았다면 오전에 발급</span></label></li>
 </ol>
+<p class="section-note">한 일은 체크하세요. 체크하지 않은 채 날짜가 지나면 <b>놓침</b>으로 표시돼요. 순례자 여권 항목은 준비 체크와 같이 움직여요.</p>
+</div>
 </section>
 
 <section class="section" aria-labelledby="transport">
 <h2 id="transport">교통편 예약 계획</h2>
-<div class="table-wrap">
+<div class="table-wrap" data-sync-list="prep">
 <table class="transport">
   <thead><tr><th scope="col">날짜 / 구간, 예약 상태</th><th scope="col">목표 및 예약</th></tr></thead>
   <tbody>
-    <tr><th scope="row">6/21 마드리드 → 사리아<span class="book-status" data-status-key="c1">미예약</span></th><td>직행 우선, 약 4–5시간<br><a href="https://www.renfe.com/es/es/inspirate/rutas/madrid-sarria" translate="no">Renfe</a></td></tr>
-    <tr><th scope="row">6/29 산티아고 → 피스테라<span class="book-status" data-status-key="c2">미예약</span></th><td>오전 버스<br><a href="https://www.monbus.es/en/destinations/fisterra" translate="no">Monbus</a></td></tr>
-    <tr><th scope="row">6/30 피스테라 → 산티아고<span class="book-status" data-status-key="c2">미예약</span></th><td>이른 오전 버스<br><a href="https://www.bus.gal/">갈리시아 교통 안내</a></td></tr>
-    <tr><th scope="row">6/30 산티아고 → 마드리드<span class="book-status" data-status-key="c1">미예약</span></th><td>오후 열차, 약 3–4시간<br><a href="https://www.renfe.com/es/es/inspirate/rutas/santiago-madrid" translate="no">Renfe</a></td></tr>
-    <tr><th scope="row">7/1 호텔 → 공항<span class="book-status" data-status-key="c9">미예약</span></th><td>무료 셔틀 사전 예약</td></tr>
+    <tr><th scope="row">6/21 마드리드 → 사리아<label class="book-toggle"><input type="checkbox" data-key="c11" aria-label="6/21 마드리드 → 사리아 예약 완료"><span class="book-off">미예약</span><span class="book-on">예약 완료</span></label></th><td>직행 우선, 약 4–5시간<br><a href="https://www.renfe.com/es/es/inspirate/rutas/madrid-sarria" translate="no">Renfe</a></td></tr>
+    <tr><th scope="row">6/29 산티아고 → 피스테라<label class="book-toggle"><input type="checkbox" data-key="c12" aria-label="6/29 산티아고 → 피스테라 예약 완료"><span class="book-off">미예약</span><span class="book-on">예약 완료</span></label></th><td>오전 버스<br><a href="https://www.monbus.es/en/destinations/fisterra" translate="no">Monbus</a></td></tr>
+    <tr><th scope="row">6/30 피스테라 → 산티아고<label class="book-toggle"><input type="checkbox" data-key="c13" aria-label="6/30 피스테라 → 산티아고 예약 완료"><span class="book-off">미예약</span><span class="book-on">예약 완료</span></label></th><td>이른 오전 버스<br><a href="https://www.bus.gal/">갈리시아 교통 안내</a></td></tr>
+    <tr><th scope="row">6/30 산티아고 → 마드리드<label class="book-toggle"><input type="checkbox" data-key="c14" aria-label="6/30 산티아고 → 마드리드 예약 완료"><span class="book-off">미예약</span><span class="book-on">예약 완료</span></label></th><td>오후 열차, 약 3–4시간<br><a href="https://www.renfe.com/es/es/inspirate/rutas/santiago-madrid" translate="no">Renfe</a></td></tr>
+    <tr><th scope="row">7/1 호텔 → 공항<label class="book-toggle"><input type="checkbox" data-key="c15" aria-label="7/1 호텔 → 공항 예약 완료"><span class="book-off">미예약</span><span class="book-on">예약 완료</span></label></th><td>무료 셔틀 사전 예약</td></tr>
   </tbody>
 </table>
 </div>
-<p class="section-note">기차는 2027년 3월부터, 버스는 5월부터 집중 확인 권장. 판매 시작일 보장 아님. 6/30 버스와 열차 연결을 먼저 확보하세요. 예약 상태는 <a href="#prep">준비 체크</a>의 기차⁠·⁠버스⁠·⁠셔틀 항목을 체크하면 함께 바뀌어요.</p>
+<p class="section-note">기차는 2027년 3월부터, 버스는 5월부터 집중 확인 권장. 판매 시작일 보장 아님. 6/30 버스와 열차 연결을 먼저 확보하세요. 예약을 마치면 구간 옆 <b>미예약</b>을 눌러 <b>예약 완료</b>로 바꿔 주세요. 두 사람 화면에 함께 반영돼요.</p>
 </section>
 
 <section class="section" aria-labelledby="prep">
@@ -581,14 +584,20 @@
 <h2 id="packing">짐 구성</h2>
 <p class="lede">순례길용 배낭과 관광용 캐리어를 분리하는 짐 구성 가이드. 순례길 배낭은 MH500 38L로 확정, 공용 캐리어는 가안입니다.</p>
 <div class="pack-sync" data-sync-list="packing">
-<p class="pack-progress" data-sync-progress="people"></p>
-<p class="pack-toggle"><button class="text-btn" type="button" data-pack-toggle>분류 모두 펼치기</button></p>
-<form class="sync-code" data-sync-code hidden>
-  <label for="pack-code-input">공유 암호</label>
-  <input id="pack-code-input" name="passcode" type="password" autocomplete="current-password" required>
-  <button class="btn" type="submit">확인</button>
-</form>
-<p class="sync-status" data-sync-status role="status" aria-live="polite"></p>
+<div class="pack-summary">
+  <p class="pack-summary-title">챙긴 짐</p>
+  <div class="pack-meters" data-sync-progress="people">
+    <div class="meter"><span class="meter-who">신랑</span><span class="meter-bar"><span data-meter="groom"></span></span><span class="meter-num" data-meter-num="groom">0/0</span></div>
+    <div class="meter"><span class="meter-who">신부</span><span class="meter-bar"><span data-meter="bride"></span></span><span class="meter-num" data-meter-num="bride">0/0</span></div>
+    <div class="meter"><span class="meter-who">공용</span><span class="meter-bar"><span data-meter="shared"></span></span><span class="meter-num" data-meter-num="shared">0/0</span></div>
+  </div>
+  <form class="sync-code" data-sync-code hidden>
+    <label for="pack-code-input">공유 암호</label>
+    <input id="pack-code-input" name="passcode" type="password" autocomplete="current-password" required>
+    <button class="btn" type="submit">확인</button>
+  </form>
+  <p class="sync-status" data-sync-status role="status" aria-live="polite"></p>
+</div>
 <h3 class="steps-title">순례길 배낭</h3>
 <div class="suitcase">
   <figure><svg viewBox="0 0 260 245" role="img" aria-labelledby="backpack-art-title" xmlns="http://www.w3.org/2000/svg"><title id="backpack-art-title">트레킹 폴을 꽂은 순례용 배낭, 데카트론 MH500 38L</title><ellipse class="s-shadow" cx="128" cy="229" rx="84" ry="9"/><path class="s-line s-none" d="M196 30 L176 224" stroke-width="4" stroke-linecap="round"/><g class="s-line"><path class="s-none" d="M112 30q16-16 32 0" stroke-width="5" stroke-linecap="round"/><path class="s-side" d="M70 70q-16 4-17 24v100q1 22 22 24h8z"/><rect class="s-shell" x="74" y="40" width="112" height="182" rx="30"/><path class="s-solid" d="M74 92q0-52 56-54q56 2 56 54z"/><rect class="s-inner" x="94" y="112" width="72" height="62" rx="14"/><path class="s-rib" d="M102 196h56" stroke-width="5" stroke-linecap="round"/><rect class="s-side" x="176" y="150" width="20" height="56" rx="7"/><rect class="s-solid" x="122" y="96" width="16" height="10" rx="3"/></g><path class="s-line s-none" d="M196 30 L186 120" stroke-width="4" stroke-linecap="round"/><g transform="translate(104 128)"><path class="s-tag s-line" stroke-width="2" d="M26 30 L2 8 Q14 -6 26 0 Q38 -6 50 8 Z"/><path class="s-line s-none" stroke-width="1.5" d="M26 30 L14 4 M26 30 L26 0 M26 30 L38 4"/></g></svg><figcaption>데카트론 등산 백팩 MH500 38L</figcaption></figure>
@@ -763,42 +772,44 @@
   <li><strong>여권 분실</strong><span>가까운 경찰서에서 분실 신고서(denuncia)를 받은 뒤 대사관에서 여행증명서를 신청해요. 여권 사본은 사진으로 따로 보관하세요.</span></li>
 </ol>
 <h3 class="steps-title">현지에서 쓸 문장</h3>
-<p class="lede">갈리시아 시골 마을에서는 영어가 잘 안 통할 때가 많아요. 화면을 그대로 보여줘도 돼요.</p>
+<p class="lede">갈리시아 시골 마을에서는 영어가 잘 안 통할 때가 많아요. 화면을 그대로 보여줘도 되고, "읽기"의 한글 발음대로 읽어도 알아들어요. 굵게 들리는 곳은 대개 끝에서 두 번째 음절이에요.</p>
 <ul class="phrases">
-  <li><p class="ph-ko">체크인이 늦어질 것 같아요. 저녁 8시쯤 도착해요. 예약은 유지해 주세요.</p><p class="ph-line"><span class="ph-lang">EN</span><span lang="en">We will arrive late, around 8 p.m. Please keep our reservation.</span></p><p class="ph-line"><span class="ph-lang">ES</span><span lang="es">Vamos a llegar tarde, sobre las ocho de la tarde. Por favor, mantengan nuestra reserva.</span></p></li>
-  <li><p class="ph-ko">예약했어요. 예약자 이름은 ○○○이에요.</p><p class="ph-line"><span class="ph-lang">EN</span><span lang="en">We have a reservation under the name ___.</span></p><p class="ph-line"><span class="ph-lang">ES</span><span lang="es">Tenemos una reserva a nombre de ___.</span></p></li>
-  <li><p class="ph-ko">순례자 여권에 도장 찍어 주실 수 있나요?</p><p class="ph-line"><span class="ph-lang">EN</span><span lang="en">Could you stamp our pilgrim passports, please?</span></p><p class="ph-line"><span class="ph-lang">ES</span><span lang="es">¿Nos puede sellar la credencial, por favor?</span></p></li>
-  <li><p class="ph-ko">오늘 순례자 메뉴 있어요?</p><p class="ph-line"><span class="ph-lang">EN</span><span lang="en">Do you have a pilgrim menu today?</span></p><p class="ph-line"><span class="ph-lang">ES</span><span lang="es">¿Tienen menú del peregrino hoy?</span></p></li>
-  <li><p class="ph-ko">계산서 주세요.</p><p class="ph-line"><span class="ph-lang">EN</span><span lang="en">Could we have the bill, please?</span></p><p class="ph-line"><span class="ph-lang">ES</span><span lang="es">La cuenta, por favor.</span></p></li>
-  <li><p class="ph-ko">물을 채울 수 있는 곳이 있나요?</p><p class="ph-line"><span class="ph-lang">EN</span><span lang="en">Where can I refill my water bottle?</span></p><p class="ph-line"><span class="ph-lang">ES</span><span lang="es">¿Dónde puedo rellenar agua?</span></p></li>
-  <li><p class="ph-ko">까미노는 어느 쪽으로 가야 해요?</p><p class="ph-line"><span class="ph-lang">EN</span><span lang="en">Which way is the Camino?</span></p><p class="ph-line"><span class="ph-lang">ES</span><span lang="es">¿Por dónde sigue el Camino?</span></p></li>
-  <li><p class="ph-ko">물집이 생겼어요. 가장 가까운 약국이 어디예요?</p><p class="ph-line"><span class="ph-lang">EN</span><span lang="en">I have a blister. Where is the nearest pharmacy?</span></p><p class="ph-line"><span class="ph-lang">ES</span><span lang="es">Tengo una ampolla. ¿Dónde está la farmacia más cercana?</span></p></li>
-  <li><p class="ph-ko">발이 너무 아파서 더 못 걷겠어요.</p><p class="ph-line"><span class="ph-lang">EN</span><span lang="en">My foot hurts too much. I can’t keep walking.</span></p><p class="ph-line"><span class="ph-lang">ES</span><span lang="es">Me duele mucho el pie. No puedo seguir caminando.</span></p></li>
-  <li><p class="ph-ko">택시를 불러 주실 수 있나요?</p><p class="ph-line"><span class="ph-lang">EN</span><span lang="en">Could you call a taxi for us, please?</span></p><p class="ph-line"><span class="ph-lang">ES</span><span lang="es">¿Nos puede llamar un taxi, por favor?</span></p></li>
-  <li><p class="ph-ko">짐을 잠시 맡겨도 될까요?</p><p class="ph-line"><span class="ph-lang">EN</span><span lang="en">Can we leave our bags here for a while?</span></p><p class="ph-line"><span class="ph-lang">ES</span><span lang="es">¿Podemos dejar las mochilas aquí un rato?</span></p></li>
-  <li><p class="ph-ko">Paq Peregrino 소포를 찾으러 왔어요.</p><p class="ph-line"><span class="ph-lang">EN</span><span lang="en">I’m here to pick up a Paq Peregrino parcel.</span></p><p class="ph-line"><span class="ph-lang">ES</span><span lang="es">Vengo a recoger un paquete de Paq Peregrino.</span></p></li>
-  <li><p class="ph-ko">저희 신혼여행 중이에요.</p><p class="ph-line"><span class="ph-lang">EN</span><span lang="en">We are on our honeymoon.</span></p><p class="ph-line"><span class="ph-lang">ES</span><span lang="es">Estamos de luna de miel.</span></p></li>
-  <li><p class="ph-ko">도와주세요! 구급차를 불러 주세요.</p><p class="ph-line"><span class="ph-lang">EN</span><span lang="en">Help! Please call an ambulance.</span></p><p class="ph-line"><span class="ph-lang">ES</span><span lang="es">¡Ayuda! Llame a una ambulancia, por favor.</span></p></li>
+  <li><p class="ph-ko">체크인이 늦어질 것 같아요. 저녁 8시쯤 도착해요. 예약은 유지해 주세요.</p><p class="ph-line"><span class="ph-lang">EN</span><span lang="en">We will arrive late, around 8 p.m. Please keep our reservation.</span></p><p class="ph-line"><span class="ph-lang">ES</span><span lang="es">Vamos a llegar tarde, sobre las ocho de la tarde. Por favor, mantengan nuestra reserva.</span></p><p class="ph-line ph-read"><span class="ph-lang">읽기</span><span>바모스 아 예가르 타르데, 소브레 라스 오초 데 라 타르데. 포르 파보르, 만텡간 누에스트라 레세르바.</span></p></li>
+  <li><p class="ph-ko">예약했어요. 예약자 이름은 ○○○이에요.</p><p class="ph-line"><span class="ph-lang">EN</span><span lang="en">We have a reservation under the name ___.</span></p><p class="ph-line"><span class="ph-lang">ES</span><span lang="es">Tenemos una reserva a nombre de ___.</span></p><p class="ph-line ph-read"><span class="ph-lang">읽기</span><span>테네모스 우나 레세르바 아 놈브레 데 ___.</span></p></li>
+  <li><p class="ph-ko">순례자 여권에 도장 찍어 주실 수 있나요?</p><p class="ph-line"><span class="ph-lang">EN</span><span lang="en">Could you stamp our pilgrim passports, please?</span></p><p class="ph-line"><span class="ph-lang">ES</span><span lang="es">¿Nos puede sellar la credencial, por favor?</span></p><p class="ph-line ph-read"><span class="ph-lang">읽기</span><span>노스 푸에데 세야르 라 크레덴시알, 포르 파보르?</span></p></li>
+  <li><p class="ph-ko">오늘 순례자 메뉴 있어요?</p><p class="ph-line"><span class="ph-lang">EN</span><span lang="en">Do you have a pilgrim menu today?</span></p><p class="ph-line"><span class="ph-lang">ES</span><span lang="es">¿Tienen menú del peregrino hoy?</span></p><p class="ph-line ph-read"><span class="ph-lang">읽기</span><span>티에넨 메누 델 페레그리노 오이?</span></p></li>
+  <li><p class="ph-ko">계산서 주세요.</p><p class="ph-line"><span class="ph-lang">EN</span><span lang="en">Could we have the bill, please?</span></p><p class="ph-line"><span class="ph-lang">ES</span><span lang="es">La cuenta, por favor.</span></p><p class="ph-line ph-read"><span class="ph-lang">읽기</span><span>라 쿠엔타, 포르 파보르.</span></p></li>
+  <li><p class="ph-ko">물을 채울 수 있는 곳이 있나요?</p><p class="ph-line"><span class="ph-lang">EN</span><span lang="en">Where can I refill my water bottle?</span></p><p class="ph-line"><span class="ph-lang">ES</span><span lang="es">¿Dónde puedo rellenar agua?</span></p><p class="ph-line ph-read"><span class="ph-lang">읽기</span><span>돈데 푸에도 레예나르 아구아?</span></p></li>
+  <li><p class="ph-ko">까미노는 어느 쪽으로 가야 해요?</p><p class="ph-line"><span class="ph-lang">EN</span><span lang="en">Which way is the Camino?</span></p><p class="ph-line"><span class="ph-lang">ES</span><span lang="es">¿Por dónde sigue el Camino?</span></p><p class="ph-line ph-read"><span class="ph-lang">읽기</span><span>포르 돈데 시게 엘 카미노?</span></p></li>
+  <li><p class="ph-ko">물집이 생겼어요. 가장 가까운 약국이 어디예요?</p><p class="ph-line"><span class="ph-lang">EN</span><span lang="en">I have a blister. Where is the nearest pharmacy?</span></p><p class="ph-line"><span class="ph-lang">ES</span><span lang="es">Tengo una ampolla. ¿Dónde está la farmacia más cercana?</span></p><p class="ph-line ph-read"><span class="ph-lang">읽기</span><span>텡고 우나 암포야. 돈데 에스타 라 파르마시아 마스 세르카나?</span></p></li>
+  <li><p class="ph-ko">발이 너무 아파서 더 못 걷겠어요.</p><p class="ph-line"><span class="ph-lang">EN</span><span lang="en">My foot hurts too much. I can’t keep walking.</span></p><p class="ph-line"><span class="ph-lang">ES</span><span lang="es">Me duele mucho el pie. No puedo seguir caminando.</span></p><p class="ph-line ph-read"><span class="ph-lang">읽기</span><span>메 두엘레 무초 엘 피에. 노 푸에도 세기르 카미난도.</span></p></li>
+  <li><p class="ph-ko">택시를 불러 주실 수 있나요?</p><p class="ph-line"><span class="ph-lang">EN</span><span lang="en">Could you call a taxi for us, please?</span></p><p class="ph-line"><span class="ph-lang">ES</span><span lang="es">¿Nos puede llamar un taxi, por favor?</span></p><p class="ph-line ph-read"><span class="ph-lang">읽기</span><span>노스 푸에데 야마르 운 탁시, 포르 파보르?</span></p></li>
+  <li><p class="ph-ko">짐을 잠시 맡겨도 될까요?</p><p class="ph-line"><span class="ph-lang">EN</span><span lang="en">Can we leave our bags here for a while?</span></p><p class="ph-line"><span class="ph-lang">ES</span><span lang="es">¿Podemos dejar las mochilas aquí un rato?</span></p><p class="ph-line ph-read"><span class="ph-lang">읽기</span><span>포데모스 데하르 라스 모칠라스 아키 운 라토?</span></p></li>
+  <li><p class="ph-ko">Paq Peregrino 소포를 찾으러 왔어요.</p><p class="ph-line"><span class="ph-lang">EN</span><span lang="en">I’m here to pick up a Paq Peregrino parcel.</span></p><p class="ph-line"><span class="ph-lang">ES</span><span lang="es">Vengo a recoger un paquete de Paq Peregrino.</span></p><p class="ph-line ph-read"><span class="ph-lang">읽기</span><span>벵고 아 레코헤르 운 파케테 데 파크 페레그리노.</span></p></li>
+  <li><p class="ph-ko">저희 신혼여행 중이에요.</p><p class="ph-line"><span class="ph-lang">EN</span><span lang="en">We are on our honeymoon.</span></p><p class="ph-line"><span class="ph-lang">ES</span><span lang="es">Estamos de luna de miel.</span></p><p class="ph-line ph-read"><span class="ph-lang">읽기</span><span>에스타모스 데 루나 데 미엘.</span></p></li>
+  <li><p class="ph-ko">도와주세요! 구급차를 불러 주세요.</p><p class="ph-line"><span class="ph-lang">EN</span><span lang="en">Help! Please call an ambulance.</span></p><p class="ph-line"><span class="ph-lang">ES</span><span lang="es">¡Ayuda! Llame a una ambulancia, por favor.</span></p><p class="ph-line ph-read"><span class="ph-lang">읽기</span><span>아유다! 야메 아 우나 암불란시아, 포르 파보르.</span></p></li>
 </ul>
 </section>
 
 <section class="section" aria-labelledby="notes">
-<h2 id="notes">서로에게 쓰는 메모</h2>
-<p class="lede">각자 자기 메모 암호로 들어와서 날짜별로 메모를 남겨요. 메모마다 공개 날짜를 정하면, 그날이 되기 전까지 상대에게는 봉인된 봉투만 보여요. 공개된 메모는 고칠 수 없어요.</p>
+<h2 id="notes">우리의 메모</h2>
+<p class="lede">생각난 것, 하고 싶은 말, 그날의 기억을 포스트잇처럼 붙여요. 날짜를 고르면 그날 일정 카드에도 함께 붙어요. 체크리스트와 같은 공유 암호로 두 사람만 볼 수 있어요.</p>
 <div class="notes" data-notes data-endpoint="https://script.google.com/macros/s/AKfycbxmfHEoDj72HbPK18DbMfXdh5TFdgXzWW_aT4wKzyTr7qqvrFUygdMAWw-8RthuKDgw/exec">
   <form class="sync-code" data-notes-login hidden>
-    <label for="note-code">내 메모 암호</label>
-    <input id="note-code" name="note-code" type="password" autocomplete="off" required>
-    <button class="btn" type="submit">들어가기</button>
+    <label for="note-code">공유 암호</label>
+    <input id="note-code" name="note-code" type="password" autocomplete="current-password" required>
+    <button class="btn" type="submit">확인</button>
   </form>
-  <p class="sync-status" data-notes-status role="status" aria-live="polite"></p>
-  <div data-notes-app hidden>
-    <p class="notes-who"><span data-notes-who></span> <button class="text-btn" type="button" data-notes-logout>이 기기에서 나가기</button></p>
-    <form class="note-form" data-notes-form>
-      <input type="hidden" name="id">
-      <label class="note-field"><span>어느 날의 메모인가요</span>
-      <select name="day">
-        <option value="trip">여행 전체</option>
+  <form class="note-form" data-notes-form hidden>
+    <input type="hidden" name="id">
+    <fieldset class="note-who">
+      <legend>누가 쓰나요</legend>
+      <label><input type="radio" name="who" value="groom" checked> <span>신랑</span></label>
+      <label><input type="radio" name="who" value="bride"> <span>신부</span></label>
+    </fieldset>
+    <label class="note-field"><span>어느 날</span>
+    <select name="day">
+      <option value="trip">여행 전체</option>
         <option value="d0">06.20 (일) 마드리드에 도착</option>
         <option value="d1">06.21 (월) 순례의 출발점, 사리아</option>
         <option value="d2">06.22 (화) 사리아 → 포르토마린</option>
@@ -812,16 +823,12 @@
         <option value="d10">06.30 (수) 마드리드로 돌아오는 날</option>
         <option value="d11">07.01 (목) 여유롭게 귀국 준비</option>
         <option value="d12">07.02 (금) 한국에 도착</option>
-      </select></label>
-      <label class="note-field"><span>메모</span><textarea name="text" rows="5" maxlength="2000" required></textarea></label>
-      <label class="note-field"><span>공개 날짜</span><input type="date" name="reveal" value="2027-06-27" max="2028-12-31" required></label>
-      <p class="note-actions"><button class="btn" type="submit">봉인해서 저장</button> <button class="text-btn" type="button" data-notes-cancel hidden>고치기 취소</button></p>
-    </form>
-    <h3 class="steps-title">내가 쓴 메모</h3>
-    <ul class="note-list" data-notes-mine></ul>
-    <h3 class="steps-title" data-notes-partner>상대가 쓴 메모</h3>
-    <ul class="note-list" data-notes-theirs></ul>
-  </div>
+    </select></label>
+    <label class="note-field note-field-text"><span>메모</span><textarea name="text" rows="3" maxlength="1000" required placeholder="예: 멜리데 문어집 꼭 가기"></textarea></label>
+    <p class="note-actions"><button class="btn" type="submit">붙이기</button> <button class="text-btn" type="button" data-notes-cancel hidden>고치기 취소</button></p>
+  </form>
+  <p class="sync-status" data-notes-status role="status" aria-live="polite"></p>
+  <ul class="postits" data-notes-wall></ul>
   <noscript><p class="section-note">메모는 JavaScript가 필요합니다.</p></noscript>
 </div>
 </section>
@@ -858,8 +865,8 @@
   <div class="wrap"><p>2026.11.30 작성. 예약 내역 기반 초안. 개인정보 및 예약번호 미포함. 한 번 열어 두면 인터넷 연결 없이도 본문 열람 가능(홈 화면에 추가 권장). 체크 저장과 외부 지도⁠·⁠예약 링크는 연결 필요.</p></div>
 </footer>
 
-<script src="./assets/guide.js?v=7" defer></script>
-<script src="./assets/sheet-sync.js?v=5" defer></script>
-<script src="./assets/notes.js?v=1" defer></script>
+<script src="./assets/guide.js?v=9" defer></script>
+<script src="./assets/sheet-sync.js?v=8" defer></script>
+<script src="./assets/notes.js?v=3" defer></script>
 </body>
 </html>

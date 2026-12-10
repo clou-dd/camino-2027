@@ -103,13 +103,24 @@
   var forced = /[?&]today=(\d{4}-\d{2}-\d{2})/.exec(location.search);
   var today = forced ? forced[1] : iso(new Date());
 
-  // timeline: highlight the first open item that is not past its date yet
+  // timeline: checked items are done; unchecked past their date are missed; the first open one is next
   var items = Array.prototype.slice.call(document.querySelectorAll('[data-timeline] li'));
-  for (var i = 0; i < items.length; i++) {
-    var li = items[i];
-    if (li.classList.contains('is-done')) continue;
-    if (li.getAttribute('data-until') >= today) { li.classList.add('is-next'); break; }
+  function markTimeline() {
+    var next = null;
+    items.forEach(function (li) {
+      var box = li.querySelector('input[type=checkbox]');
+      var done = Boolean(box && box.checked);
+      var missed = !done && li.getAttribute('data-until') < today;
+      li.classList.toggle('is-done', done);
+      li.classList.toggle('is-missed', missed);
+      li.classList.remove('is-next');
+      if (!next && !done && !missed) next = li;
+    });
+    if (next) next.classList.add('is-next');
   }
+  markTimeline();
+  document.addEventListener('camino:sync', markTimeline);
+  items.forEach(function (li) { var b = li.querySelector('input'); if (b) b.addEventListener('change', markTimeline); });
 
   if (!box || !label || !link) return;
   var todayCard = null;
@@ -161,23 +172,11 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
   });
 }
 
-/* Packing categories fold away; one button opens or closes them all, and printing opens them. */
+/* Packing categories fold away; printing opens them all. */
 (function () {
   'use strict';
   var groups = Array.prototype.slice.call(document.querySelectorAll('details.pack-group'));
-  var btn = document.querySelector('[data-pack-toggle]');
   if (!groups.length) return;
-  function sync() {
-    if (!btn) return;
-    var allOpen = groups.every(function (g) { return g.open; });
-    btn.textContent = allOpen ? '분류 모두 접기' : '분류 모두 펼치기';
-  }
-  if (btn) btn.addEventListener('click', function () {
-    var open = !groups.every(function (g) { return g.open; });
-    groups.forEach(function (g) { g.open = open; });
-    sync();
-  });
-  groups.forEach(function (g) { g.addEventListener('toggle', sync); });
   var was = null;
   window.addEventListener('beforeprint', function () {
     was = groups.map(function (g) { return g.open; });
@@ -185,7 +184,5 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
   });
   window.addEventListener('afterprint', function () {
     if (was) groups.forEach(function (g, i) { g.open = was[i]; });
-    sync();
   });
-  sync();
 })();

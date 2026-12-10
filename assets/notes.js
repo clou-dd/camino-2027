@@ -1,28 +1,34 @@
-/* Sealed notes: each of us writes notes with a reveal date; the other sees only a sealed envelope until then.
-   The server (apps-script/Code.gs, notes_) never sends sealed text, so this page cannot leak it.
-   Uses the same ENDPOINT as sheet-sync.js and a personal code (not the shared checklist code). */
+/* Our notes: post-its that both of us write with the shared checklist passcode.
+   They appear in the notes wall and, when a day is chosen, on that day's card too.
+   Backend: apps-script/Code.gs, notes_ (tab notes). */
 (function () {
   'use strict';
   var root = document.querySelector('[data-notes]');
   if (!root) return;
   var ENDPOINT = root.getAttribute('data-endpoint');
-  var CODE_KEY = 'camino-2027-note-code';
-  var CACHE_KEY = 'camino-2027-notes-v1';
+  var CODE_KEY = 'camino-2027-packing-code'; // same passcode as the checklists
+  var CACHE_KEY = 'camino-2027-notes-v2';
+  var WHO_KEY = 'camino-2027-note-who';
   var WHO = { groom: '신랑', bride: '신부' };
 
   var $ = function (sel) { return root.querySelector(sel); };
-  var login = $('[data-notes-login]'), app = $('[data-notes-app]'), status = $('[data-notes-status]');
-  var form = $('[data-notes-form]'), mineList = $('[data-notes-mine]'), theirsList = $('[data-notes-theirs]');
-  var whoami = $('[data-notes-who]'), daySel = form.querySelector('select'), text = form.querySelector('textarea');
-  var reveal = form.querySelector('input[type=date]'), idField = form.querySelector('input[name=id]');
-  var cancel = $('[data-notes-cancel]'), submit = form.querySelector('button[type=submit]');
+  var login = $('[data-notes-login]'), form = $('[data-notes-form]'), wall = $('[data-notes-wall]');
+  var status = $('[data-notes-status]'), cancel = $('[data-notes-cancel]');
+  var daySel = form.querySelector('select'), text = form.querySelector('textarea');
+  var idField = form.querySelector('input[name=id]'), submit = form.querySelector('button[type=submit]');
   var dayNames = {};
   Array.prototype.forEach.call(daySel.options, function (o) { dayNames[o.value] = o.textContent; });
+  var notes = [];
 
   function getCode() { try { return localStorage.getItem(CODE_KEY); } catch (_) { return null; } }
   function setCode(v) { try { if (v) localStorage.setItem(CODE_KEY, v); else localStorage.removeItem(CODE_KEY); } catch (_) {} }
-  function say(t) { status.textContent = t; }
-  function md(iso) { var p = iso.split('-'); return +p[1] + '/' + +p[2]; }
+  function say(t, pop) { status.textContent = t; if (pop && window.caminoToast) window.caminoToast(t); }
+  function who() { var r = form.querySelector('input[name=who]:checked'); return r ? r.value : 'groom'; }
+
+  try { var saved = localStorage.getItem(WHO_KEY); if (saved) form.querySelector('input[value=' + saved + ']').checked = true; } catch (_) {}
+  Array.prototype.forEach.call(form.querySelectorAll('input[name=who]'), function (r) {
+    r.addEventListener('change', function () { try { localStorage.setItem(WHO_KEY, who()); } catch (_) {} });
+  });
 
   function call(payload) {
     payload.code = payload.code || getCode();
@@ -31,92 +37,90 @@
   }
 
   function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+  function dayIndex(d) { return d === 'trip' ? -1 : +d.slice(1); }
+  function shortDay(d) { return d === 'trip' ? '여행 전체' : (dayNames[d] || d).split(' ').slice(0, 2).join(' '); }
 
-  function sortNotes(a, b) { return (a.day === 'trip' ? -1 : +a.day.slice(1)) - (b.day === 'trip' ? -1 : +b.day.slice(1)) || (a.reveal < b.reveal ? -1 : 1); }
+  // a small stable tilt per note, so the wall looks hand-placed but never jumps around
+  function tilt(id) { var h = 0; for (var i = 0; i < id.length; i++) h = (h * 31 + id.charCodeAt(i)) | 0; return ((Math.abs(h) % 5) - 2) * 0.8; }
 
-  function render(data) {
-    login.hidden = true; app.hidden = false;
-    var partner = data.me === 'groom' ? 'bride' : 'groom';
-    whoami.textContent = (data.me === 'groom' ? '신랑으로' : '신부로') + ' 들어왔어요.';
-    reveal.min = nextDay(data.today);
+  function postit(n, withDay) {
+    var li = el('li', 'postit is-' + n.who);
+    li.style.setProperty('--tilt', tilt(n.id) + 'deg');
+    if (withDay) li.appendChild(el('p', 'postit-day', shortDay(n.day)));
+    li.appendChild(el('p', 'postit-text', n.text));
+    var foot = el('p', 'postit-foot');
+    foot.appendChild(el('span', 'postit-who', WHO[n.who] || ''));
+    if (withDay) {
+      var edit = el('button', 'postit-btn', '고치기'); edit.type = 'button';
+      edit.addEventListener('click', function () {
+        idField.value = n.id; daySel.value = n.day; text.value = n.text;
+        var r = form.querySelector('input[value=' + n.who + ']'); if (r) r.checked = true;
+        cancel.hidden = false; submit.textContent = '고친 내용 붙이기';
+        form.scrollIntoView({ block: 'center' }); text.focus();
+      });
+      var del = el('button', 'postit-btn', '떼기'); del.type = 'button';
+      del.addEventListener('click', function () {
+        if (del.getAttribute('data-sure') !== '1') { del.setAttribute('data-sure', '1'); del.textContent = '정말 뗄까요?'; return; }
+        act({ notes: 'delete', id: n.id }, '메모를 뗐어요.');
+      });
+      foot.appendChild(edit); foot.appendChild(del);
+    }
+    li.appendChild(foot);
+    return li;
+  }
 
-    mineList.textContent = '';
-    if (!data.mine.length) mineList.appendChild(el('li', 'note-empty', '아직 쓴 메모가 없어요.'));
-    data.mine.slice().sort(sortNotes).forEach(function (n) {
-      var li = el('li', 'note' + (n.open ? ' is-open' : ''));
-      var head = el('p', 'note-head');
-      head.appendChild(el('span', 'note-day', dayNames[n.day] || n.day));
-      head.appendChild(el('span', 'note-reveal', n.open ? md(n.reveal) + ' 공개됨' : md(n.reveal) + '에 공개'));
-      li.appendChild(head);
-      li.appendChild(el('p', 'note-text', n.text));
-      if (!n.open) {
-        var tools = el('p', 'note-tools');
-        var edit = el('button', 'text-btn', '고치기'); edit.type = 'button';
-        edit.addEventListener('click', function () {
-          idField.value = n.id; daySel.value = n.day; text.value = n.text; reveal.value = n.reveal;
-          cancel.hidden = false; submit.textContent = '고친 내용 저장'; text.focus();
-        });
-        var del = el('button', 'text-btn', '지우기'); del.type = 'button';
-        del.addEventListener('click', function () {
-          if (del.getAttribute('data-sure') !== '1') { del.setAttribute('data-sure', '1'); del.textContent = '정말 지울까요? 한 번 더 누르기'; return; }
-          act({ notes: 'delete', id: n.id }, '지웠어요.');
-        });
-        tools.appendChild(edit); tools.appendChild(del); li.appendChild(tools);
+  function render() {
+    var sorted = notes.slice().sort(function (a, b) { return dayIndex(a.day) - dayIndex(b.day) || (a.at < b.at ? -1 : 1); });
+    wall.textContent = '';
+    if (!sorted.length) wall.appendChild(el('li', 'note-empty', '아직 붙은 메모가 없어요. 첫 메모를 붙여 보세요.'));
+    sorted.forEach(function (n) { wall.appendChild(postit(n, true)); });
+
+    // the same notes on each day card
+    Array.prototype.forEach.call(document.querySelectorAll('.day'), function (card) {
+      var box = card.querySelector('.day-notes');
+      var mine = sorted.filter(function (n) { return n.day === card.id; });
+      if (!mine.length) { if (box) box.remove(); return; }
+      if (!box) {
+        box = el('div', 'day-notes');
+        box.appendChild(el('p', 'day-notes-title', '우리의 메모'));
+        box.appendChild(el('ul', 'postits is-small'));
+        card.querySelector('.day-body').appendChild(box);
       }
-      mineList.appendChild(li);
-    });
-
-    theirsList.textContent = '';
-    var label = $('[data-notes-partner]'); if (label) label.textContent = WHO[partner] + '가 쓴 메모';
-    if (!data.theirs.length) theirsList.appendChild(el('li', 'note-empty', '아직 도착한 메모가 없어요.'));
-    data.theirs.slice().sort(sortNotes).forEach(function (n) {
-      var li = el('li', 'note' + (n.open ? ' is-open' : ' is-sealed'));
-      var head = el('p', 'note-head');
-      head.appendChild(el('span', 'note-day', dayNames[n.day] || n.day));
-      head.appendChild(el('span', 'note-reveal', n.open ? md(n.reveal) + ' 공개됨' : md(n.reveal) + '에 열려요'));
-      li.appendChild(head);
-      li.appendChild(n.open ? el('p', 'note-text', n.text) : el('p', 'note-seal', '봉인된 메모'));
-      theirsList.appendChild(li);
+      var ul = box.querySelector('ul'); ul.textContent = '';
+      mine.forEach(function (n) { ul.appendChild(postit(n, false)); });
     });
   }
 
-  function nextDay(iso) {
-    var p = iso.split('-'), d = new Date(+p[0], +p[1] - 1, +p[2] + 1);
-    return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
-  }
+  function show(loggedIn) { login.hidden = loggedIn; form.hidden = !loggedIn; }
+  function store() { try { localStorage.setItem(CACHE_KEY, JSON.stringify(notes)); } catch (_) {} }
+  function adopt(res) { notes = res.notes || []; store(); render(); }
 
   function resetForm() {
-    form.reset(); idField.value = ''; reveal.value = '2027-06-27';
-    cancel.hidden = true; submit.textContent = '봉인해서 저장';
+    idField.value = ''; text.value = ''; cancel.hidden = true; submit.textContent = '붙이기';
   }
 
-  var ERR = {
-    wrong_code: '메모 암호가 맞지 않아요.',
-    locked: '이미 공개된 메모는 고칠 수 없어요.',
-    bad_request: '내용과 공개 날짜(내일 이후)를 확인해 주세요.',
-    not_found: '메모를 찾지 못했어요. 새로고침해 주세요.'
-  };
+  var ERR = { wrong_code: '공유 암호가 맞지 않아요.', bad_request: '메모 내용을 확인해 주세요.', not_found: '메모를 찾지 못했어요. 새로고침해 주세요.' };
 
   function act(payload, done) {
-    say('저장하는 중…');
+    say('붙이는 중…');
+    submit.disabled = true;
     return call(payload).then(function (res) {
       if (!res.ok) {
-        if (res.error === 'wrong_code') { setCode(null); app.hidden = true; login.hidden = false; }
-        say(ERR[res.error] || '저장하지 못했어요.'); return;
+        if (res.error === 'wrong_code') { setCode(null); show(false); }
+        say(ERR[res.error] || '저장하지 못했어요.', true); return;
       }
-      store(res); render(res); resetForm(); say(done);
-    }).catch(function () { say('인터넷 연결을 확인한 뒤 다시 시도해 주세요.'); });
+      adopt(res); resetForm(); say(done, true);
+    }).catch(function () { say('인터넷 연결을 확인한 뒤 다시 시도해 주세요.', true); })
+      .then(function () { submit.disabled = false; });
   }
 
-  function store(res) { try { localStorage.setItem(CACHE_KEY, JSON.stringify(res)); } catch (_) {} }
-
   function load() {
-    if (!getCode()) { login.hidden = false; app.hidden = true; return; }
-    try { var cached = JSON.parse(localStorage.getItem(CACHE_KEY)); if (cached) render(cached); } catch (_) {}
-    say('메모를 불러오는 중…');
+    try { var cached = JSON.parse(localStorage.getItem(CACHE_KEY)); if (cached) { notes = cached; render(); } } catch (_) {}
+    if (!getCode()) { show(false); say('공유 암호를 입력하면 메모를 보고 붙일 수 있어요.'); return; }
+    show(true);
     call({ notes: 'list' }).then(function (res) {
-      if (!res.ok) { setCode(null); login.hidden = false; app.hidden = true; say(ERR[res.error] || '불러오지 못했어요.'); return; }
-      store(res); render(res); say('');
+      if (!res.ok) { if (res.error === 'wrong_code') { setCode(null); show(false); } say(ERR[res.error] || '불러오지 못했어요.'); return; }
+      adopt(res); say('');
     }).catch(function () { say('인터넷 연결이 없어 마지막으로 본 메모를 보여주고 있어요.'); });
   }
 
@@ -127,22 +131,17 @@
     say('암호를 확인하는 중…');
     call({ notes: 'list', code: tried }).then(function (res) {
       if (!res.ok) { say(ERR[res.error] || '확인하지 못했어요.'); input.select(); return; }
-      setCode(tried); input.value = ''; store(res); render(res); say('');
+      setCode(tried); input.value = ''; show(true); adopt(res); say('');
     }).catch(function () { say('인터넷 연결을 확인한 뒤 다시 시도해 주세요.'); });
   });
 
   form.addEventListener('submit', function (e) {
     e.preventDefault();
-    act({ notes: 'save', id: idField.value || undefined, day: daySel.value, text: text.value, reveal: reveal.value },
-      '봉인했어요. ' + md(reveal.value) + '에 공개돼요.');
+    act({ notes: 'save', id: idField.value || undefined, who: who(), day: daySel.value, text: text.value },
+      idField.value ? '메모를 고쳤어요.' : '메모를 붙였어요.');
   });
   cancel.addEventListener('click', resetForm);
-  $('[data-notes-logout]').addEventListener('click', function () {
-    setCode(null); try { localStorage.removeItem(CACHE_KEY); } catch (_) {}
-    app.hidden = true; login.hidden = false; say('이 기기에서 나왔어요.');
-  });
 
   if (!ENDPOINT) { say('메모 저장소가 연결되지 않았어요.'); return; }
-  resetForm();
   load();
 })();

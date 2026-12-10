@@ -9,6 +9,22 @@
   'use strict';
   var ENDPOINT = 'https://script.google.com/macros/s/AKfycbxmfHEoDj72HbPK18DbMfXdh5TFdgXzWW_aT4wKzyTr7qqvrFUygdMAWw-8RthuKDgw/exec';
   var CODE_KEY = 'camino-2027-packing-code';
+  // a short notice at the bottom of the screen, so a result is seen wherever the checkbox is
+  var toastEl = null, toastTimer = null;
+  function toast(t) {
+    if (!toastEl) {
+      toastEl = document.createElement('div');
+      toastEl.className = 'toast';
+      toastEl.setAttribute('role', 'status');
+      toastEl.setAttribute('aria-live', 'polite');
+      document.body.appendChild(toastEl);
+    }
+    toastEl.textContent = t;
+    toastEl.classList.add('is-on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('is-on'); }, 2600);
+  }
+  window.caminoToast = toast;
   var lists = Array.prototype.slice.call(document.querySelectorAll('[data-sync-list]')).map(setup);
   if (!lists.length) return;
 
@@ -35,8 +51,11 @@
       busy: false
     };
     L.state = readJSON(L.cache) || {};
-    L.say = function (t) { if (L.status) L.status.textContent = t; };
-    L.adopt = function (s) { L.state = s || {}; writeJSON(L.cache, L.state); render(L); };
+    L.say = function (t, pop) { if (L.status) L.status.textContent = t; if (pop) toast(t); };
+    L.adopt = function (s) {
+      lists.forEach(function (M) { if (M.name === name) { M.state = s || {}; render(M); } });
+      writeJSON(L.cache, s || {});
+    };
 
     L.boxes.forEach(function (b) {
       b.addEventListener('change', function () {
@@ -46,14 +65,14 @@
         L.busy = true; render(L); L.say('저장하는 중…');
         post({ list: name, code: getCode(), key: key, checked: checked })
           .then(function (res) {
-            if (res.ok) { L.adopt(res.state); L.say('저장했어요.'); return; }
+            if (res.ok) { L.adopt(res.state); L.say('저장했어요.', true); return; }
             if (checked) delete L.state[key]; else L.state[key] = true;
-            if (res.error === 'wrong_code') { setCode(null); renderAll(); L.say('암호가 바뀌었어요. 다시 입력해 주세요.'); }
-            else L.say('저장하지 못했어요. 다시 시도해 주세요.');
+            if (res.error === 'wrong_code') { setCode(null); renderAll(); L.say('암호가 바뀌었어요. 다시 입력해 주세요.', true); }
+            else L.say('저장하지 못했어요. 다시 시도해 주세요.', true);
           })
           .catch(function () {
             if (checked) delete L.state[key]; else L.state[key] = true;
-            L.say('인터넷 연결을 확인한 뒤 다시 체크해 주세요.');
+            L.say('인터넷 연결을 확인한 뒤 다시 체크해 주세요.', true);
           })
           .then(function () { L.busy = false; render(L); });
       });
@@ -67,9 +86,9 @@
       L.say('암호를 확인하는 중…');
       post({ list: name, code: tried, check: true })
         .then(function (res) {
-          if (!res.ok) { L.say('암호가 맞지 않아요.'); input.select(); return; }
+          if (!res.ok) { L.say('암호가 맞지 않아요.', true); input.select(); return; }
           setCode(tried); input.value = '';
-          L.adopt(res.state); renderAll(); L.say('확인했어요. 이제 체크할 수 있어요.');
+          L.adopt(res.state); renderAll(); L.say('확인했어요. 이제 체크할 수 있어요.', true);
         })
         .catch(function () { L.say('인터넷 연결을 확인한 뒤 다시 시도해 주세요.'); });
     });
@@ -84,14 +103,17 @@
     });
     if (L.form) L.form.hidden = !ENDPOINT || Boolean(code);
     groupProgress(L);
-    if (L.name === 'prep') bookingStatus(L);
+    try { document.dispatchEvent(new CustomEvent('camino:sync', { detail: L.name })); } catch (_) {}
     if (!L.progress) return;
     if (L.progress.getAttribute('data-sync-progress') === 'people') {
-      var part = function (suffix) {
-        var all = L.boxes.filter(function (b) { return b.getAttribute('data-key').slice(-suffix.length) === suffix; });
-        return all.filter(function (b) { return b.checked; }).length + '/' + all.length;
-      };
-      L.progress.textContent = '챙긴 짐: 신랑 ' + part('-groom') + ', 신부 ' + part('-bride') + ', 공용 ' + part('-shared');
+      ['groom', 'bride', 'shared'].forEach(function (who) {
+        var all = L.boxes.filter(function (b) { return b.getAttribute('data-key').slice(-(who.length + 1)) === '-' + who; });
+        var done = all.filter(function (b) { return b.checked; }).length;
+        var bar = L.progress.querySelector('[data-meter="' + who + '"]');
+        var num = L.progress.querySelector('[data-meter-num="' + who + '"]');
+        if (bar) bar.style.width = (all.length ? done / all.length * 100 : 0) + '%';
+        if (num) num.textContent = done + '/' + all.length;
+      });
     } else {
       L.progress.textContent = '완료 ' + L.boxes.filter(function (b) { return b.checked; }).length + '/' + L.boxes.length;
     }
@@ -115,15 +137,6 @@
       });
       out.textContent = parts.join(', ');
       out.classList.toggle('is-full', full && parts.length > 0);
-    });
-  }
-
-  // transport table badges follow the prep checklist (c1 trains, c2 buses, c9 shuttle)
-  function bookingStatus(L) {
-    Array.prototype.slice.call(document.querySelectorAll('[data-status-key]')).forEach(function (el) {
-      var done = L.state[el.getAttribute('data-status-key')] === true;
-      el.textContent = done ? '예약 완료' : '미예약';
-      el.classList.toggle('is-booked', done);
     });
   }
 
