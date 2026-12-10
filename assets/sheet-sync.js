@@ -9,6 +9,22 @@
   'use strict';
   var ENDPOINT = 'https://script.google.com/macros/s/AKfycbxmfHEoDj72HbPK18DbMfXdh5TFdgXzWW_aT4wKzyTr7qqvrFUygdMAWw-8RthuKDgw/exec';
   var CODE_KEY = 'camino-2027-packing-code';
+  // a short notice at the bottom of the screen, so a result is seen wherever the checkbox is
+  var toastEl = null, toastTimer = null;
+  function toast(t) {
+    if (!toastEl) {
+      toastEl = document.createElement('div');
+      toastEl.className = 'toast';
+      toastEl.setAttribute('role', 'status');
+      toastEl.setAttribute('aria-live', 'polite');
+      document.body.appendChild(toastEl);
+    }
+    toastEl.textContent = t;
+    toastEl.classList.add('is-on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('is-on'); }, 2600);
+  }
+  window.caminoToast = toast;
   var lists = Array.prototype.slice.call(document.querySelectorAll('[data-sync-list]')).map(setup);
   if (!lists.length) return;
 
@@ -35,7 +51,7 @@
       busy: false
     };
     L.state = readJSON(L.cache) || {};
-    L.say = function (t) { if (L.status) L.status.textContent = t; };
+    L.say = function (t, pop) { if (L.status) L.status.textContent = t; if (pop) toast(t); };
     L.adopt = function (s) { L.state = s || {}; writeJSON(L.cache, L.state); render(L); };
 
     L.boxes.forEach(function (b) {
@@ -46,14 +62,14 @@
         L.busy = true; render(L); L.say('저장하는 중…');
         post({ list: name, code: getCode(), key: key, checked: checked })
           .then(function (res) {
-            if (res.ok) { L.adopt(res.state); L.say('저장했어요.'); return; }
+            if (res.ok) { L.adopt(res.state); L.say('저장했어요.', true); return; }
             if (checked) delete L.state[key]; else L.state[key] = true;
-            if (res.error === 'wrong_code') { setCode(null); renderAll(); L.say('암호가 바뀌었어요. 다시 입력해 주세요.'); }
-            else L.say('저장하지 못했어요. 다시 시도해 주세요.');
+            if (res.error === 'wrong_code') { setCode(null); renderAll(); L.say('암호가 바뀌었어요. 다시 입력해 주세요.', true); }
+            else L.say('저장하지 못했어요. 다시 시도해 주세요.', true);
           })
           .catch(function () {
             if (checked) delete L.state[key]; else L.state[key] = true;
-            L.say('인터넷 연결을 확인한 뒤 다시 체크해 주세요.');
+            L.say('인터넷 연결을 확인한 뒤 다시 체크해 주세요.', true);
           })
           .then(function () { L.busy = false; render(L); });
       });
@@ -67,9 +83,9 @@
       L.say('암호를 확인하는 중…');
       post({ list: name, code: tried, check: true })
         .then(function (res) {
-          if (!res.ok) { L.say('암호가 맞지 않아요.'); input.select(); return; }
+          if (!res.ok) { L.say('암호가 맞지 않아요.', true); input.select(); return; }
           setCode(tried); input.value = '';
-          L.adopt(res.state); renderAll(); L.say('확인했어요. 이제 체크할 수 있어요.');
+          L.adopt(res.state); renderAll(); L.say('확인했어요. 이제 체크할 수 있어요.', true);
         })
         .catch(function () { L.say('인터넷 연결을 확인한 뒤 다시 시도해 주세요.'); });
     });

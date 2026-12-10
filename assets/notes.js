@@ -21,7 +21,7 @@
 
   function getCode() { try { return localStorage.getItem(CODE_KEY); } catch (_) { return null; } }
   function setCode(v) { try { if (v) localStorage.setItem(CODE_KEY, v); else localStorage.removeItem(CODE_KEY); } catch (_) {} }
-  function say(t) { status.textContent = t; }
+  function say(t, pop) { status.textContent = t; if (pop && window.caminoToast) window.caminoToast(t); }
   function md(iso) { var p = iso.split('-'); return +p[1] + '/' + +p[2]; }
 
   function call(payload) {
@@ -102,10 +102,10 @@
     return call(payload).then(function (res) {
       if (!res.ok) {
         if (res.error === 'wrong_code') { setCode(null); app.hidden = true; login.hidden = false; }
-        say(ERR[res.error] || '저장하지 못했어요.'); return;
+        say(ERR[res.error] || '저장하지 못했어요.', true); return;
       }
-      store(res); render(res); resetForm(); say(done);
-    }).catch(function () { say('인터넷 연결을 확인한 뒤 다시 시도해 주세요.'); });
+      store(res); render(res); resetForm(); say(done, true);
+    }).catch(function () { say('인터넷 연결을 확인한 뒤 다시 시도해 주세요.', true); });
   }
 
   function store(res) { try { localStorage.setItem(CACHE_KEY, JSON.stringify(res)); } catch (_) {} }

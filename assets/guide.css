@@ -481,6 +481,27 @@ main { padding-bottom: var(--s9); }
 .book-status.is-booked { border-color: var(--cobalt); background: var(--cobalt); color: var(--on-cobalt); }
 .sun-table td { font-variant-numeric: tabular-nums; }
 
+/* toast: save results at the bottom of the screen */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(var(--s5) + env(safe-area-inset-bottom, 0px));
+  z-index: 50;
+  max-width: calc(100% - 2 * var(--gutter));
+  padding: var(--s3) var(--s5);
+  border-radius: var(--radius);
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 600;
+  box-shadow: 0 6px 20px rgba(30, 42, 48, .25);
+  opacity: 0;
+  transform: translate(-50%, 12px);
+  transition: opacity .2s var(--ease), transform .2s var(--ease);
+  pointer-events: none;
+}
+.toast.is-on { opacity: 1; transform: translate(-50%, 0); }
+@media print { .toast { display: none; } }
+
 /* sealed notes */
 .notes-who { margin: 0 0 var(--s4); color: var(--muted); }
 .note-form { display: grid; gap: var(--s4); padding: var(--s5); border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
