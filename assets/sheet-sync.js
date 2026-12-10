@@ -142,25 +142,51 @@
 
   function renderAll() { lists.forEach(render); syncLogout(); }
 
-  // "log out" on this device: forget the shared passcode and every saved copy of checks and notes
-  var logoutBtns = Array.prototype.slice.call(document.querySelectorAll('[data-logout]'));
-  function syncLogout() { var has = Boolean(getCode()); logoutBtns.forEach(function (b) { b.hidden = !has; }); }
+  // one control in the top bar: "암호 입력" opens the passcode row; once saved it becomes "나가기"
+  var authBtn = document.querySelector('[data-auth-toggle]');
+  var authForm = document.querySelector('[data-auth-form]');
+  var authMsg = document.querySelector('[data-auth-msg]');
+  function syncLogout() {
+    if (!authBtn) return;
+    authBtn.hidden = !ENDPOINT;
+    authBtn.textContent = getCode() ? '나가기' : '암호 입력';
+    authBtn.removeAttribute('data-sure');
+  }
   window.caminoSyncLogout = syncLogout;
-  logoutBtns.forEach(function (b) {
-    b.addEventListener('click', function () {
-      if (b.getAttribute('data-sure') !== '1') {
-        b.setAttribute('data-sure', '1');
-        b.setAttribute('data-label', b.textContent);
-        b.textContent = '정말 나갈까요? 한 번 더 누르기';
-        setTimeout(function () { b.removeAttribute('data-sure'); b.textContent = b.getAttribute('data-label'); }, 4000);
-        return;
-      }
-      try {
-        Object.keys(localStorage).forEach(function (k) { if (k.indexOf('camino-2027-') === 0) localStorage.removeItem(k); });
-      } catch (_) {}
-      toast('이 기기에서 나왔어요.');
-      setTimeout(function () { location.reload(); }, 700);
-    });
+  function forget() {
+    try { Object.keys(localStorage).forEach(function (k) { if (k.indexOf('camino-2027-') === 0) localStorage.removeItem(k); }); } catch (_) {}
+  }
+  if (authBtn) authBtn.addEventListener('click', function () {
+    if (!getCode()) {
+      var open = authForm.hidden;
+      authForm.hidden = !open;
+      authBtn.setAttribute('aria-expanded', String(open));
+      if (open) authForm.querySelector('input').focus();
+      return;
+    }
+    if (authBtn.getAttribute('data-sure') !== '1') {
+      authBtn.setAttribute('data-sure', '1');
+      authBtn.textContent = '정말 나갈까요?';
+      setTimeout(syncLogout, 4000);
+      return;
+    }
+    forget();
+    toast('이 기기에서 나왔어요.');
+    setTimeout(function () { location.reload(); }, 700);
+  });
+  if (authForm) authForm.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var input = authForm.querySelector('input'), tried = input.value.trim();
+    if (!tried) return;
+    authMsg.textContent = '확인하는 중…';
+    post({ list: 'prep', code: tried, check: true })
+      .then(function (res) {
+        if (!res.ok) { authMsg.textContent = '암호가 맞지 않아요.'; input.select(); return; }
+        setCode(tried);
+        toast('확인했어요. 이제 체크와 메모를 쓸 수 있어요.');
+        setTimeout(function () { location.reload(); }, 700);
+      })
+      .catch(function () { authMsg.textContent = '인터넷 연결을 확인해 주세요.'; });
   });
 
   function pull() {
