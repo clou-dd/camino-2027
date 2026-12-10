@@ -312,6 +312,18 @@ main { padding-bottom: var(--s9); }
 .stat-bar::before { content: ""; position: absolute; inset: 0 auto 0 0; width: calc(var(--v) / 520 * 100%); border-radius: 3px; background: var(--cobalt); }
 .stat-bar.is-down::before { background: var(--muted); }
 
+/* Google Maps walking route */
+.map-link { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s4); margin: var(--s4) 0 0; }
+.map-btn {
+  display: inline-flex; align-items: center; gap: var(--s2);
+  min-height: 44px; padding: 0 var(--s4);
+  border: 1.5px solid var(--cobalt); border-radius: var(--radius);
+  color: var(--cobalt); font-weight: 600; text-decoration: none;
+}
+.map-btn:hover { background: var(--cobalt-wash); }
+.map-sub { color: var(--muted); font-size: var(--text-sm); }
+@media print { .map-link { display: none; } }
+
 /* today */
 .day.is-today .day-date { color: var(--cobalt); }
 .day.is-today .day-meta::after {
@@ -558,8 +570,9 @@ main { padding-bottom: var(--s9); }
   background: rgba(255, 255, 255, .55);
   box-shadow: 0 1px 2px rgba(30, 42, 48, .12);
 }
+.postit-day, .postit-foot { font-family: var(--font-body); }
 .postit-day { margin: 0 0 var(--s2); color: var(--muted); font-size: 0.8125rem; font-weight: 600; }
-.postit-text { flex: 1; margin: 0; font-family: 'Gaegu', var(--font-body); font-size: 1.3rem; line-height: 1.4; white-space: pre-wrap; overflow-wrap: anywhere; }
+.postit-text { flex: 1; margin: 0; font-size: 1.2rem; line-height: 1.45; white-space: pre-wrap; overflow-wrap: anywhere; }
 .postit-foot { display: flex; align-items: center; gap: var(--s3); margin: var(--s3) 0 0; font-size: var(--text-sm); }
 .postit-who { margin-right: auto; font-weight: 600; }
 .postit-btn { min-height: 32px; padding: 0 var(--s1); border: 0; background: none; color: var(--ink); font: inherit; font-size: var(--text-sm); text-decoration: underline; text-underline-offset: 3px; opacity: .7; cursor: pointer; }
@@ -570,7 +583,18 @@ main { padding-bottom: var(--s9); }
 .day-notes-title { margin: 0; font-weight: 600; }
 .postits.is-small { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: var(--s4); margin-top: var(--s4); }
 .postits.is-small .postit { min-height: 0; padding-top: var(--s4); }
-.postits.is-small .postit-text { font-size: 1.15rem; }
+.postits.is-small .postit-text { font-size: 1.1rem; }
+/* note fonts, chosen per note */
+.f-gowun, .postit.f-gowun .postit-text, .note-field textarea.f-gowun { font-family: 'Gowun Dodum', var(--font-body); }
+.f-pen, .postit.f-pen .postit-text, .note-field textarea.f-pen { font-family: 'Nanum Pen Script', var(--font-body); }
+.postit.f-pen .postit-text, .note-field textarea.f-pen { font-size: 1.55rem; line-height: 1.25; }
+.f-poor, .postit.f-poor .postit-text, .note-field textarea.f-poor { font-family: 'Poor Story', var(--font-body); }
+.f-gamja, .postit.f-gamja .postit-text, .note-field textarea.f-gamja { font-family: 'Gamja Flower', var(--font-body); }
+.f-plain, .postit.f-plain .postit-text, .note-field textarea.f-plain { font-family: var(--font-body); }
+.postit.f-plain .postit-text { font-size: 1.05rem; }
+.note-font span { font-weight: 400; font-size: 1.05rem; }
+.note-field textarea:not(.f-pen) { font-size: 1.15rem; }
+.note-font span.f-pen { font-size: 1.35rem; }
 
 /* phrases */
 .phrases { border-top: 1px solid var(--line); }

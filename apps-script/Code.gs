@@ -91,6 +91,7 @@ function json_(obj) {
    Each note: who wrote it (groom/bride), which day (d0-d12 or trip), text. */
 var NOTE_DAYS = /^(d([0-9]|1[0-2])|trip)$/;
 var NOTE_MAX = 1000;
+var NOTE_FONTS = /^(gowun|pen|poor|gamja|plain)$/;
 
 function notes_(body) {
   var passcode = PropertiesService.getScriptProperties().getProperty('PASSCODE');
@@ -113,8 +114,9 @@ function notes_(body) {
         var who = body.who === 'bride' ? 'bride' : body.who === 'groom' ? 'groom' : null;
         if (!text || text.length > NOTE_MAX || !NOTE_DAYS.test(day) || !who) return json_({ ok: false, error: 'bad_request' });
         var stamp = Utilities.formatDate(new Date(), 'Asia/Seoul', 'yyyy-MM-dd HH:mm');
-        var values = [found ? found.id : Utilities.getUuid(), who, day, stamp, scramble_(text), new Date()];
-        if (found) sheet.getRange(found.row, 1, 1, 6).setValues([values]);
+        var font = NOTE_FONTS.test(String(body.font)) ? String(body.font) : 'gowun';
+        var values = [found ? found.id : Utilities.getUuid(), who, day, stamp, scramble_(text), new Date(), font];
+        if (found) sheet.getRange(found.row, 1, 1, 7).setValues([values]);
         else sheet.appendRow(values);
       }
     } finally {
@@ -125,7 +127,7 @@ function notes_(body) {
   }
 
   var notes = noteRows_(sheet).map(function (r) {
-    return { id: r.id, who: r.author, day: r.day, at: r.reveal, text: unscramble_(r.body) };
+    return { id: r.id, who: r.author, day: r.day, at: r.reveal, text: unscramble_(r.body), font: r.font || 'gowun' };
   });
   return json_({ ok: true, notes: notes });
 }
@@ -135,7 +137,7 @@ function notesSheet_() {
   var sheet = book.getSheetByName('notes');
   if (!sheet) {
     sheet = book.insertSheet('notes');
-    sheet.appendRow(['id', 'author', 'day', 'written_at', 'body', 'updated_at']);
+    sheet.appendRow(['id', 'author', 'day', 'written_at', 'body', 'updated_at', 'font']);
   }
   // plain text, so dates stay as typed and scrambled text that starts with + or = is never read as a formula
   sheet.getRange('A:E').setNumberFormat('@');
@@ -144,8 +146,8 @@ function notesSheet_() {
 
 function noteRows_(sheet) {
   if (sheet.getLastRow() < 2) return [];
-  return sheet.getRange(2, 1, sheet.getLastRow() - 1, 5).getDisplayValues().map(function (r, i) {
-    return { row: i + 2, id: r[0], author: r[1], day: r[2], reveal: r[3], body: r[4] };
+  return sheet.getRange(2, 1, sheet.getLastRow() - 1, 7).getDisplayValues().map(function (r, i) {
+    return { row: i + 2, id: r[0], author: r[1], day: r[2], reveal: r[3], body: r[4], font: r[6] };
   });
 }
 
