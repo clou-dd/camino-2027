@@ -3,6 +3,7 @@ Our Camino de Santiago Honeymoon
 
 ## 파일 구성
 - `index.html`: 가이드북 본문
+- `sw.js`, `manifest.webmanifest`, `assets/icons/`: 홈 화면에 추가하고 인터넷 없이 열기 (파일의 `?v=` 숫자를 바꾸면 `sw.js`의 `VERSION`과 목록도 같이 바꿔요)
 - `assets/guide.css`, `assets/guide.js`: 디자인과 날짜 이동
 - `assets/sheet-sync.js`, `apps-script/Code.gs`: 출발 전 준비 체크리스트와 짐 구성 체크 (Google 시트 공유, 탭 `prep`, `packing`)
 
@@ -17,4 +18,4 @@ Our Camino de Santiago Honeymoon
 5. 그 주소를 `assets/sheet-sync.js` 맨 위 `var ENDPOINT = '…';`의 따옴표 안에 넣어요.
 6. 가이드북에서 암호를 한 번 입력하면, 그 브라우저에서는 두 체크리스트 모두 계속 체크할 수 있어요.
 
-시트의 `prep`, `packing` 탭에서 체크 기록(항목 키, 체크 여부, 시각)을 볼 수 있어요. 준비 체크리스트의 `c0`~`c9`는 페이지의 항목 순서와 같아요. 코드를 고친 뒤에는 **배포 관리 → 수정 → 새 버전**으로 다시 배포해야 반영돼요.
+시트의 `prep`, `packing` 탭에서 체크 기록(항목 키, 체크 여부, 시각)을 볼 수 있어요. 준비 체크리스트의 `c0`~`c10`은 페이지의 항목 순서와 같아요. 코드를 고친 뒤에는 **배포 관리 → 수정 → 새 버전**으로 다시 배포해야 반영돼요.

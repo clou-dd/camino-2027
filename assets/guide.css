@@ -292,6 +292,92 @@ main { padding-bottom: var(--s9); }
 .day-facts .stay dd { font-weight: 600; }
 .day-facts .note dd { max-width: var(--measure); }
 
+/* stage stats: climb, descent, time. Bars share one scale (520 m = full width). */
+.stage-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--s4);
+  margin-top: var(--s5);
+  padding: var(--s4);
+  border-radius: var(--radius);
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+.stage-stats dt { color: var(--muted); font-size: var(--text-sm); }
+.stage-stats dd { margin-top: var(--s1); }
+.stat-num { font-family: var(--font-display); font-size: var(--text-md); font-weight: 700; font-variant-numeric: tabular-nums; }
+.stat-sub, .stat-est { display: block; color: var(--muted); font-size: 0.8125rem; }
+.stat-est { display: inline; margin-left: var(--s1); }
+.stat-bar { display: block; height: 6px; margin-top: var(--s2); border-radius: 3px; background: var(--stone); position: relative; overflow: hidden; }
+.stat-bar::before { content: ""; position: absolute; inset: 0 auto 0 0; width: calc(var(--v) / 520 * 100%); border-radius: 3px; background: var(--cobalt); }
+.stat-bar.is-down::before { background: var(--muted); }
+
+/* today */
+.day.is-today .day-date { color: var(--cobalt); }
+.day.is-today .day-meta::after {
+  content: "오늘";
+  margin-left: var(--s2);
+  padding: 1px var(--s2);
+  border-radius: 4px;
+  background: var(--arrow);
+  color: var(--ink);
+  font-weight: 600;
+}
+.hero-today {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--s2) var(--s4);
+  margin: var(--s5) 0 0;
+}
+.hero-today[hidden] { display: none; }
+.today-label {
+  padding: var(--s1) var(--s3);
+  border-radius: 6px;
+  background: var(--arrow);
+  font-family: var(--font-display);
+  font-size: var(--text-md);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.today-link { color: var(--cobalt); font-weight: 600; }
+.today-btn {
+  min-height: 44px;
+  padding: 0 var(--s4);
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--arrow);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.today-btn[hidden] { display: none; }
+
+/* timeline: what to do when */
+.timeline { border-top: 1px solid var(--line); }
+.timeline li {
+  display: grid;
+  grid-template-columns: 8.5rem minmax(0, 1fr);
+  gap: var(--s4);
+  padding: var(--s3) 0;
+  border-bottom: 1px solid var(--line);
+}
+.tl-when { font-family: var(--font-display); font-weight: 700; font-variant-numeric: tabular-nums; }
+.tl-what a { margin-left: var(--s1); white-space: nowrap; }
+.tl-tag {
+  margin-left: var(--s2);
+  padding: 1px var(--s2);
+  border-radius: 4px;
+  background: var(--cobalt);
+  color: var(--on-cobalt);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+.timeline li.is-done .tl-what { font-weight: 600; }
+.timeline li.is-next { margin-inline: calc(-1 * var(--s3)); padding-inline: var(--s3); border-left: 4px solid var(--arrow); background: var(--arrow-wash); }
+.timeline li.is-next .tl-when::after { content: "다음 할 일"; display: block; margin-top: var(--s1); font-family: var(--font-body); font-size: var(--text-sm); font-weight: 600; }
+
 /* ---------- transport ---------- */
 .table-wrap { overflow-x: auto; }
 .transport { width: 100%; border-collapse: collapse; }
@@ -447,6 +533,8 @@ label.pack-name:has(input:checked) span { font-weight: 600; }
   .schedule li, .day-facts > div, .steps li { grid-template-columns: 6.75rem minmax(0, 1fr); gap: var(--s3); }
   .time { white-space: normal; overflow-wrap: normal; font-size: 0.9375rem; }
   .stamps ol { grid-template-columns: minmax(0, 1fr); }
+  .stage-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .timeline li { grid-template-columns: 6.75rem minmax(0, 1fr); gap: var(--s3); }
   .suitcase { grid-template-columns: minmax(0, 1fr); gap: var(--s5); }
   .suitcase figure { max-width: 180px; }
   .spec { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -470,7 +558,10 @@ label.pack-name:has(input:checked) span { font-weight: 600; }
 @media print {
   @page { margin: 13mm; }
   body { background: var(--surface); font-size: 10.5pt; }
-  .guide-nav, .skip, .sync-code, .sync-status, .print-link { display: none !important; }
+  .guide-nav, .skip, .sync-code, .sync-status, .print-link, .hero-today { display: none !important; }
+  .day.is-today .day-meta::after, .timeline li.is-next .tl-when::after { content: none; }
+  .timeline li.is-next { background: none; border-left: 0; margin-inline: 0; padding-inline: 0; }
+  .stage-stats, .timeline li { break-inside: avoid; }
   .hero { padding-block: 0 var(--s5); }
   .stages { margin-top: var(--s5); }
   .section { margin-top: var(--s7); }

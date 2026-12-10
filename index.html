@@ -7,10 +7,14 @@
   <title>우리의 산티아고 신혼여행 | 2027</title>
   <meta name="description" content="2027년 6월 20일부터 7월 2일까지, 사리아에서 산티아고까지 걷는 신혼여행 일정과 준비 가이드.">
   <meta name="theme-color" content="#F4F5F1">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./assets/icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./assets/icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-title" content="산티아고 2027">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;700&amp;family=IBM+Plex+Sans+KR:wght@400;600&amp;display=swap">
-  <link rel="stylesheet" href="./assets/guide.css?v=9">
+  <link rel="stylesheet" href="./assets/guide.css?v=10">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -21,6 +25,7 @@
       <h1>우리의 산티아고 신혼여행</h1>
       <p class="hero-dates"><time datetime="2027-06-20">2027.06.20–07.02</time></p>
       <p class="hero-lede">함께 걷고, 쉬고, 세상의 끝까지</p>
+      <p class="hero-today" data-today hidden><span class="today-label" data-today-label></span> <a class="today-link" data-today-link href="#timeline"></a></p>
     </div>
     <div class="hero-distance">
       <p class="distance"><span class="distance-num">114.2</span> <span class="distance-unit">km</span></p>
@@ -47,6 +52,7 @@
   <div class="wrap">
     <div class="guide-tabs">
       <a href="#daily" aria-current="location">일정</a>
+      <a href="#timeline">할 일</a>
       <a href="#transport">교통편</a>
       <a href="#prep">준비 체크</a>
       <a href="#packing">짐 구성</a>
@@ -70,6 +76,7 @@
         <option value="d12">07.02 (금) 한국에 도착</option>
       </select>
       <button class="step" id="next-day" type="button" aria-label="다음 날짜">›</button>
+      <button class="today-btn" id="today-day" type="button" hidden>오늘</button>
     </div>
     <details class="date-jump">
       <summary>일정 날짜 선택</summary>
@@ -135,7 +142,7 @@
       <li><span class="time">08:00⁠–⁠10:30</span><span class="what">조식, 체크아웃, Correos 캐리어 발송 접수</span></li>
       <li><span class="time">11:00⁠–⁠14:00</span><span class="what">차마르틴역 도착 및 사리아행 열차 목표 시간대</span></li>
       <li><span class="time">16:00⁠–⁠19:00</span><span class="what">사리아 도착 예상, 호텔 체크인</span></li>
-      <li><span class="time">저녁</span><span class="what">순례자 여권 각 1부 확보, 식수와 간식 구매, 장비 점검</span></li>
+      <li><span class="time">저녁</span><span class="what">순례자 여권 챙겼는지 확인, 식수와 간식 구매, 장비 점검</span></li>
     </ol>
     <dl class="day-facts">
       <div class="stay"><dt>숙박 지역</dt><dd>사리아</dd></div>
@@ -155,6 +162,12 @@
       <p class="day-kind">도보 약 22.2 km</p>
       <p class="marker"><span class="marker-num">92.0 km</span> <span class="marker-text">도착 후 산티아고까지</span></p>
     </div>
+    <dl class="stage-stats" aria-label="구간 고도와 시간">
+      <div><dt>오르막</dt><dd><span class="stat-num">398 m</span><span class="stat-bar is-up" style="--v:398" aria-hidden="true"></span></dd></div>
+      <div><dt>내리막</dt><dd><span class="stat-num">457 m</span><span class="stat-bar is-down" style="--v:457" aria-hidden="true"></span></dd></div>
+      <div><dt>걷는 시간</dt><dd><span class="stat-num">약 5시간</span> <span class="stat-sub">휴식 제외</span></dd></div>
+      <div><dt>난이도</dt><dd><span class="stat-num">보통</span></dd></div>
+    </dl>
     <ol class="schedule">
       <li><span class="time">07:00⁠–⁠07:30</span><span class="what">조식 후 출발</span></li>
       <li><span class="time">09:30</span><span class="what">Barbadelo 인근 휴식</span></li>
@@ -189,6 +202,12 @@
       <p class="day-kind">도보 약 24.8 km</p>
       <p class="marker"><span class="marker-num">67.2 km</span> <span class="marker-text">도착 후 산티아고까지</span></p>
     </div>
+    <dl class="stage-stats" aria-label="구간 고도와 시간">
+      <div><dt>오르막</dt><dd><span class="stat-num">519 m</span><span class="stat-bar is-up" style="--v:519" aria-hidden="true"></span></dd></div>
+      <div><dt>내리막</dt><dd><span class="stat-num">353 m</span><span class="stat-bar is-down" style="--v:353" aria-hidden="true"></span></dd></div>
+      <div><dt>걷는 시간</dt><dd><span class="stat-num">약 5시간 45분</span> <span class="stat-sub">휴식 제외</span></dd></div>
+      <div><dt>난이도</dt><dd><span class="stat-num">보통, 가장 긴 구간</span></dd></div>
+    </dl>
     <ol class="schedule">
       <li><span class="time">06:45⁠–⁠07:15</span><span class="what">일찍 출발</span></li>
       <li><span class="time">09:30</span><span class="what">Gonzar 휴식 및 식수 보충</span></li>
@@ -223,6 +242,12 @@
       <p class="day-kind">도보 약 15 km</p>
       <p class="marker"><span class="marker-num">52.2 km</span> <span class="marker-text">도착 후 산티아고까지</span></p>
     </div>
+    <dl class="stage-stats" aria-label="구간 고도와 시간">
+      <div><dt>오르막</dt><dd><span class="stat-num">220 m</span> <span class="stat-est">추정</span><span class="stat-bar is-up" style="--v:220" aria-hidden="true"></span></dd></div>
+      <div><dt>내리막</dt><dd><span class="stat-num">330 m</span> <span class="stat-est">추정</span><span class="stat-bar is-down" style="--v:330" aria-hidden="true"></span></dd></div>
+      <div><dt>걷는 시간</dt><dd><span class="stat-num">약 3시간 30분</span> <span class="stat-sub">휴식 제외</span></dd></div>
+      <div><dt>난이도</dt><dd><span class="stat-num">쉬움</span></dd></div>
+    </dl>
     <ol class="schedule">
       <li><span class="time">08:00</span><span class="what">여유롭게 출발</span></li>
       <li><span class="time">10:30</span><span class="what">Leboreiro 부근 휴식</span></li>
@@ -257,6 +282,12 @@
       <p class="day-kind">도보 약 13.5 km</p>
       <p class="marker"><span class="marker-num">38.7 km</span> <span class="marker-text">도착 후 산티아고까지</span></p>
     </div>
+    <dl class="stage-stats" aria-label="구간 고도와 시간">
+      <div><dt>오르막</dt><dd><span class="stat-num">270 m</span> <span class="stat-est">추정</span><span class="stat-bar is-up" style="--v:270" aria-hidden="true"></span></dd></div>
+      <div><dt>내리막</dt><dd><span class="stat-num">320 m</span> <span class="stat-est">추정</span><span class="stat-bar is-down" style="--v:320" aria-hidden="true"></span></dd></div>
+      <div><dt>걷는 시간</dt><dd><span class="stat-num">약 3시간 15분</span> <span class="stat-sub">휴식 제외</span></dd></div>
+      <div><dt>난이도</dt><dd><span class="stat-num">보통, 짧은 오르내림 반복</span></dd></div>
+    </dl>
     <ol class="schedule">
       <li><span class="time">08:00</span><span class="what">출발</span></li>
       <li><span class="time">10:00</span><span class="what">Boente 카페 휴식</span></li>
@@ -291,6 +322,12 @@
       <p class="day-kind">도보 약 19.3 km</p>
       <p class="marker"><span class="marker-num">19.4 km</span> <span class="marker-text">도착 후 산티아고까지</span></p>
     </div>
+    <dl class="stage-stats" aria-label="구간 고도와 시간">
+      <div><dt>오르막</dt><dd><span class="stat-num">351 m</span><span class="stat-bar is-up" style="--v:351" aria-hidden="true"></span></dd></div>
+      <div><dt>내리막</dt><dd><span class="stat-num">447 m</span><span class="stat-bar is-down" style="--v:447" aria-hidden="true"></span></dd></div>
+      <div><dt>걷는 시간</dt><dd><span class="stat-num">약 4시간 30분</span> <span class="stat-sub">휴식 제외</span></dd></div>
+      <div><dt>난이도</dt><dd><span class="stat-num">보통</span></dd></div>
+    </dl>
     <ol class="schedule">
       <li><span class="time">07:30</span><span class="what">출발</span></li>
       <li><span class="time">10:00</span><span class="what">A Calzada 또는 A Salceda 일대 휴식</span></li>
@@ -325,12 +362,18 @@
       <p class="day-kind">도보 약 19.4 km</p>
       <p class="marker is-zero"><span class="marker-num">0 km</span> <span class="marker-text">산티아고 도착</span></p>
     </div>
+    <dl class="stage-stats" aria-label="구간 고도와 시간">
+      <div><dt>오르막</dt><dd><span class="stat-num">318 m</span><span class="stat-bar is-up" style="--v:318" aria-hidden="true"></span></dd></div>
+      <div><dt>내리막</dt><dd><span class="stat-num">345 m</span><span class="stat-bar is-down" style="--v:345" aria-hidden="true"></span></dd></div>
+      <div><dt>걷는 시간</dt><dd><span class="stat-num">약 4시간 30분</span> <span class="stat-sub">휴식 제외</span></dd></div>
+      <div><dt>난이도</dt><dd><span class="stat-num">보통</span></dd></div>
+    </dl>
     <ol class="schedule">
-      <li><span class="time">06:30⁠–⁠07:00</span><span class="what">출발</span></li>
+      <li><span class="time">06:30⁠–⁠07:00</span><span class="what">출발. 전날 밤까지 컴포스텔라 온라인 사전등록 마치기</span></li>
       <li><span class="time">09:30</span><span class="what">Lavacolla 일대 휴식</span></li>
       <li><span class="time">11:30</span><span class="what">Monte do Gozo 경유</span></li>
       <li><span class="time">12:30⁠–⁠14:30</span><span class="what">오브라도이로 광장 도착, 완주 사진</span></li>
-      <li><span class="time">오후</span><span class="what">순례자 사무소 방문 또는 다음 날로 연기, 숙소 체크인</span></li>
+      <li><span class="time">오후</span><span class="what">순례자 사무소 방문 또는 다음 날로 연기, 숙소 체크인. 사전등록 코드와 순례자 여권 지참</span></li>
       <li><span class="time">저녁</span><span class="what">완주 기념 식사 및 휴식</span></li>
     </ol>
     <section class="stamps" aria-label="순례자 여권 스탬프 추천">
@@ -469,6 +512,23 @@
 </div>
 </section>
 
+<section class="section" aria-labelledby="timeline">
+<h2 id="timeline">언제 무엇을 할까</h2>
+<p class="lede">흩어진 예약 마감과 확인할 일을 날짜순으로 모았습니다. 판매 시작일과 안내 시점은 예상이며 달라질 수 있습니다.</p>
+<ol class="timeline" data-timeline>
+  <li class="is-done" data-until="2026-12-31"><span class="tl-when">2026.12</span><span class="tl-what">순례자 여권 2부 수령 <span class="tl-tag">완료</span></span></li>
+  <li data-until="2027-03-31"><span class="tl-when">2027.02–03</span><span class="tl-what">장비와 기능성 의류 확정, 여행자보험 비교, 주말마다 10~12km 걷기</span></li>
+  <li data-until="2027-04-30"><span class="tl-when">2027.03부터</span><span class="tl-what">기차 판매 확인 후 예매: 6/21 마드리드 → 사리아, 6/30 산티아고 → 마드리드 <a href="#transport">교통편</a></span></li>
+  <li data-until="2027-05-19"><span class="tl-when">2027.05부터</span><span class="tl-what">버스 예매: 6/29 산티아고 → 피스테라, 6/30 피스테라 → 산티아고. 6/30 버스와 열차 사이 90분 이상 확보. 배낭 메고 20km 걸어보기</span></li>
+  <li data-until="2027-05-20"><span class="tl-when">2027.05.20</span><span class="tl-what">Correos 캐리어 발송 규격, 산티아고 보관⁠·⁠월요일 수령 조건 확인</span></li>
+  <li data-until="2027-06-09"><span class="tl-when">2027.06 초</span><span class="tl-what">여행자보험, eSIM, 오프라인 지도 준비. 숙소 무료 취소 기한 확인. 짐 무게 재기</span></li>
+  <li data-until="2027-06-19"><span class="tl-when">2027.06.10경</span><span class="tl-what">마드리드 마지막 숙소 온라인 체크인 안내가 오면 공항 셔틀 사전 예약, 귀국편 시각⁠·⁠터미널 확인</span></li>
+  <li data-until="2027-06-21"><span class="tl-when">06.21</span><span class="tl-what">마드리드에서 Correos로 캐리어 발송</span></li>
+  <li data-until="2027-06-26"><span class="tl-when">06.26</span><span class="tl-what">오 페드로우소에서 컴포스텔라 온라인 사전등록, 각자 받은 코드 저장 <a href="#compostela">안내</a></span></li>
+  <li data-until="2027-06-28"><span class="tl-when">06.28</span><span class="tl-what">산티아고에서 캐리어 수령, 컴포스텔라를 아직 못 받았다면 오전에 발급</span></li>
+</ol>
+</section>
+
 <section class="section" aria-labelledby="transport">
 <h2 id="transport">교통편 예약 계획</h2>
 <div class="table-wrap">
@@ -501,12 +561,13 @@
     <li><label class="check"><input type="checkbox" id="c1" name="c1" data-key="c1"> <span>기차 2구간 예매</span></label></li>
     <li><label class="check"><input type="checkbox" id="c2" name="c2" data-key="c2"> <span>버스 왕복 예매 및 연결시간 점검</span></label></li>
     <li><label class="check"><input type="checkbox" id="c3" name="c3" data-key="c3"> <span>Correos 캐리어 발송⁠·⁠보관⁠·⁠월요일 수령 확인</span></label></li>
-    <li><label class="check"><input type="checkbox" id="c4" name="c4" data-key="c4"> <span>순례자 여권 각 1부 확보 계획</span></label></li>
+    <li><label class="check"><input type="checkbox" id="c4" name="c4" data-key="c4"> <span>순례자 여권 각 1부 수령 (완료)</span></label></li>
     <li><label class="check"><input type="checkbox" id="c5" name="c5" data-key="c5"> <span>숙소 결제 카드 및 무료 취소 기한 확인</span></label></li>
     <li><label class="check"><input type="checkbox" id="c6" name="c6" data-key="c6"> <span>장거리 걷기 연습, 신발⁠·⁠양말⁠·⁠배낭 점검</span></label></li>
     <li><label class="check"><input type="checkbox" id="c7" name="c7" data-key="c7"> <span>우비⁠·⁠물집 보호용품⁠·⁠자외선 차단제⁠·⁠물병 준비</span></label></li>
     <li><label class="check"><input type="checkbox" id="c8" name="c8" data-key="c8"> <span>여행자보험, eSIM, 오프라인 지도</span></label></li>
     <li><label class="check"><input type="checkbox" id="c9" name="c9" data-key="c9"> <span>귀국편 시각⁠·⁠터미널 및 공항 셔틀 예약</span></label></li>
+    <li><label class="check"><input type="checkbox" id="c10" name="c10" data-key="c10"> <span>컴포스텔라 온라인 사전등록, 각자 받은 코드 저장 (산티아고 도착 전)</span></label></li>
   </ul>
   <p class="section-note">체크하면 Google 시트에 저장되고 두 사람 화면에 함께 보여요. 처음 한 번만 공유 암호를 입력하면 돼요.</p>
   <noscript><p class="section-note">공용 체크리스트는 JavaScript가 필요합니다.</p></noscript>
@@ -668,8 +729,10 @@
 <div class="prose">
   <p>매일 각자의 크레덴시알에 날짜가 적힌 스탬프를 최소 두 번 받으세요. 출발지⁠·⁠중간 마을⁠·⁠도착지에서 세 번 받는 것을 권장합니다. 사리아 출발일에는 출발지 도장을 반드시 챙기고 마지막 날에도 산티아고 도착 전에 서로 다른 두 지점에서 도장을 확보하는 것을 목표로 합니다.</p>
   <p>위 추천 지점은 순례 경로상의 마을과 성당 주변이며, 성당의 개방 여부 및 실제 스탬프 제공 여부는 보장되지 않습니다. 닫혀 있으면 같은 마을의 숙소, 카페, 순례자 시설 등에서 받으세요. <a href="https://oficinadelperegrino.com/en/ufaq/where-can-i-get-2-stamps-per-day/">공식 스탬프 안내</a></p>
+  <p id="compostela"><strong>컴포스텔라 사전등록.</strong> 산티아고에 도착하기 전, 늦어도 6/26 밤까지 순례자 사무소 웹사이트에서 각자 한 번씩 등록하세요. 이메일로 오는 영문⁠·⁠숫자 코드를 휴대전화에 저장하고, 사무소에서는 이 코드로 입장해 QR 대기표를 받습니다. 대기표 QR로 순서를 확인할 수 있어 근처에서 기다려도 됩니다. 순례자 여권과 여권을 함께 챙기세요. 성수기에는 당일 발급이 보장되지 않아 6/28 오전을 예비로 둡니다. <a href="https://oficinadelperegrino.com/en/sigle-register/">사전등록 (개인)</a> · <a href="https://oficinadelperegrino.com/en/">순례자 사무소</a></p>
   <p>마지막 100km 도보 완주 및 증명서 조건은 순례자 사무소에서 확인합니다. 발 통증이나 부상이 발생하면 무리해서 걷지 말고 이동 수단 및 치료를 우선하세요. 도보 중간 이동은 완주 인증에 영향을 줄 수 있습니다.</p>
   <p>공식 노선을 따라 걷고 숙소 위치에 따른 추가 거리는 별도로 고려하세요. 위 거리 114.2km는 대표 경로 기준 근삿값이며 실제 GPS 기록과 다를 수 있습니다.</p>
+  <p>날짜별 오르막⁠·⁠내리막과 걷는 시간은 <a href="https://www.gronze.com/etapa/sarria/portomarin">Gronze</a> 구간 정보를 바탕으로 한 근삿값이고, 쉬는 시간은 빠져 있습니다. 팔라스 데 레이에서 아르수아까지는 Gronze가 한 구간으로 묶어 두어, 멜리데 앞뒤 두 날은 나눠 계산한 추정치입니다.</p>
 </div>
 </section>
 
@@ -690,10 +753,10 @@
 </main>
 
 <footer class="site-footer">
-  <div class="wrap"><p>2026.11.30 작성. 예약 내역 기반 초안. 개인정보 및 예약번호 미포함. 인터넷 연결 없이 본문 열람 가능, 외부 지도⁠·⁠예약 링크는 연결 필요.</p></div>
+  <div class="wrap"><p>2026.11.30 작성. 예약 내역 기반 초안. 개인정보 및 예약번호 미포함. 한 번 열어 두면 인터넷 연결 없이도 본문 열람 가능(홈 화면에 추가 권장). 체크 저장과 외부 지도⁠·⁠예약 링크는 연결 필요.</p></div>
 </footer>
 
-<script src="./assets/guide.js?v=5" defer></script>
-<script src="./assets/sheet-sync.js?v=2" defer></script>
+<script src="./assets/guide.js?v=6" defer></script>
+<script src="./assets/sheet-sync.js?v=3" defer></script>
 </body>
 </html>

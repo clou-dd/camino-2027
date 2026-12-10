@@ -80,3 +80,83 @@
   measure();
   update();
 })();
+
+/* Today: D-day before the trip, "오늘" during it, and the next to-do in the timeline.
+   Dates use the phone's own clock, so they follow it from Korea to Spain.
+   For testing, add ?today=2027-06-22 to the address. */
+(function () {
+  'use strict';
+  var START = '2027-06-20', END = '2027-07-02';
+  var days = Array.prototype.slice.call(document.querySelectorAll('.day'));
+  var box = document.querySelector('[data-today]');
+  var label = document.querySelector('[data-today-label]');
+  var link = document.querySelector('[data-today-link]');
+  var btn = document.getElementById('today-day');
+  var select = document.getElementById('day-select');
+
+  function iso(d) {
+    return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+  }
+  function toDate(s) { var p = s.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); }
+  function between(a, b) { return Math.round((toDate(b) - toDate(a)) / 864e5); }
+
+  var forced = /[?&]today=(\d{4}-\d{2}-\d{2})/.exec(location.search);
+  var today = forced ? forced[1] : iso(new Date());
+
+  // timeline: highlight the first open item that is not past its date yet
+  var items = Array.prototype.slice.call(document.querySelectorAll('[data-timeline] li'));
+  for (var i = 0; i < items.length; i++) {
+    var li = items[i];
+    if (li.classList.contains('is-done')) continue;
+    if (li.getAttribute('data-until') >= today) { li.classList.add('is-next'); break; }
+  }
+
+  if (!box || !label || !link) return;
+  var todayCard = null;
+  days.forEach(function (d) {
+    var t = d.querySelector('time[datetime]');
+    if (t && t.getAttribute('datetime') === today) todayCard = d;
+  });
+
+  if (today < START) {
+    label.textContent = '출발까지 D-' + between(today, START);
+    link.textContent = '지금 준비할 일 보기';
+    link.setAttribute('href', '#timeline');
+  } else if (todayCard) {
+    var n = days.indexOf(todayCard) + 1;
+    var title = todayCard.querySelector('h3');
+    todayCard.classList.add('is-today');
+    label.textContent = '오늘은 ' + n + '일차';
+    link.textContent = (title ? title.textContent + ', ' : '') + '오늘 일정 보기';
+    link.setAttribute('href', '#' + todayCard.id);
+    if (btn) {
+      btn.hidden = false;
+      btn.addEventListener('click', function () {
+        if (select) {
+          select.selectedIndex = days.indexOf(todayCard);
+          select.dispatchEvent(new Event('change'));
+        } else todayCard.scrollIntoView();
+      });
+    }
+    // opening the guide during the trip lands on today, unless a link points elsewhere
+    if (!location.hash && select) {
+      window.addEventListener('load', function () {
+        select.selectedIndex = days.indexOf(todayCard);
+        select.dispatchEvent(new Event('change'));
+      });
+    }
+  } else if (today > END) {
+    label.textContent = '무사히 다녀왔어요';
+    link.textContent = '';
+  } else {
+    return;
+  }
+  box.hidden = false;
+})();
+
+/* Offline: keep a copy of the guide on the phone (see sw.js). */
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('./sw.js').catch(function () {});
+  });
+}
