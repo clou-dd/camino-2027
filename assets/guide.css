@@ -481,6 +481,32 @@ main { padding-bottom: var(--s9); }
 .book-status.is-booked { border-color: var(--cobalt); background: var(--cobalt); color: var(--on-cobalt); }
 .sun-table td { font-variant-numeric: tabular-nums; }
 
+/* sealed notes */
+.notes-who { margin: 0 0 var(--s4); color: var(--muted); }
+.note-form { display: grid; gap: var(--s4); padding: var(--s5); border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+.note-field { display: grid; gap: var(--s2); }
+.note-field span { font-weight: 600; }
+.note-field select, .note-field textarea, .note-field input {
+  width: 100%; min-height: 44px; padding: var(--s2) var(--s3);
+  border: 1px solid var(--line); border-radius: 6px; background: var(--paper); color: var(--ink); font: inherit;
+}
+.note-field input[type=date] { max-width: 14rem; }
+.note-field textarea { resize: vertical; line-height: 1.6; }
+.note-actions { display: flex; align-items: center; gap: var(--s4); margin: 0; }
+.note-list { border-top: 1px solid var(--line); }
+.note { padding-block: var(--s4); border-bottom: 1px solid var(--line); }
+.note-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s2); margin: 0; }
+.note-day { font-weight: 600; }
+.note-reveal { color: var(--muted); font-size: var(--text-sm); }
+.note-text { margin: var(--s2) 0 0; white-space: pre-wrap; }
+.note-tools { display: flex; gap: var(--s4); margin: var(--s1) 0 0; }
+.note.is-sealed .note-seal {
+  display: inline-block; margin: var(--s2) 0 0; padding: var(--s2) var(--s4);
+  border: 1.5px dashed var(--stamp); border-radius: var(--radius); color: var(--stamp); font-weight: 600;
+}
+.note.is-open .note-reveal { color: var(--cobalt); font-weight: 600; }
+.note-empty { padding-block: var(--s4); color: var(--muted); }
+
 /* phrases */
 .phrases { border-top: 1px solid var(--line); }
 .phrases li { padding-block: var(--s4); border-bottom: 1px solid var(--line); }
@@ -612,7 +638,7 @@ label.pack-name:has(input:checked) span { font-weight: 600; }
   .day.is-today .day-meta::after, .timeline li.is-next .tl-when::after { content: none; }
   .timeline li.is-next { background: none; border-left: 0; margin-inline: 0; padding-inline: 0; }
   .stage-stats, .timeline li { break-inside: avoid; }
-  .pack-toggle, .group-progress { display: none !important; }
+  .pack-toggle, .group-progress, section[aria-labelledby="notes"] { display: none !important; }
   .phrases li { break-inside: avoid; }
   .hero { padding-block: 0 var(--s5); }
   .stages { margin-top: var(--s5); }

@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;700&amp;family=IBM+Plex+Sans+KR:wght@400;600&amp;display=swap">
-  <link rel="stylesheet" href="./assets/guide.css?v=11">
+  <link rel="stylesheet" href="./assets/guide.css?v=12">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -58,6 +58,7 @@
       <a href="#packing">짐 구성</a>
       <a href="#weather">날씨</a>
       <a href="#help">비상⁠·⁠회화</a>
+      <a href="#notes">메모</a>
       <button class="print-link" type="button" data-print>인쇄 / PDF</button>
     </div>
     <div class="date-nav">
@@ -781,6 +782,50 @@
 </ul>
 </section>
 
+<section class="section" aria-labelledby="notes">
+<h2 id="notes">서로에게 쓰는 메모</h2>
+<p class="lede">각자 자기 메모 암호로 들어와서 날짜별로 메모를 남겨요. 메모마다 공개 날짜를 정하면, 그날이 되기 전까지 상대에게는 봉인된 봉투만 보여요. 공개된 메모는 고칠 수 없어요.</p>
+<div class="notes" data-notes data-endpoint="https://script.google.com/macros/s/AKfycbw9mIiUV3BQlZpCCOwxS1-SVQnsuDP_12rXtvnM9DKpjTe1cCNmqceZTdOrZen9fQYx/exec">
+  <form class="sync-code" data-notes-login hidden>
+    <label for="note-code">내 메모 암호</label>
+    <input id="note-code" name="note-code" type="password" autocomplete="off" required>
+    <button class="btn" type="submit">들어가기</button>
+  </form>
+  <p class="sync-status" data-notes-status role="status" aria-live="polite"></p>
+  <div data-notes-app hidden>
+    <p class="notes-who"><span data-notes-who></span> <button class="text-btn" type="button" data-notes-logout>이 기기에서 나가기</button></p>
+    <form class="note-form" data-notes-form>
+      <input type="hidden" name="id">
+      <label class="note-field"><span>어느 날의 메모인가요</span>
+      <select name="day">
+        <option value="trip">여행 전체</option>
+        <option value="d0">06.20 (일) 마드리드에 도착</option>
+        <option value="d1">06.21 (월) 순례의 출발점, 사리아</option>
+        <option value="d2">06.22 (화) 사리아 → 포르토마린</option>
+        <option value="d3">06.23 (수) 포르토마린 → 팔라스 데 레이</option>
+        <option value="d4">06.24 (목) 팔라스 데 레이 → 멜리데</option>
+        <option value="d5">06.25 (금) 멜리데 → 아르수아</option>
+        <option value="d6">06.26 (토) 아르수아 → 오 페드로우소</option>
+        <option value="d7">06.27 (일) 산티아고에 도착하다</option>
+        <option value="d8">06.28 (월) 산티아고에서 쉬어가는 하루</option>
+        <option value="d9">06.29 (화) 세상의 끝, 피스테라</option>
+        <option value="d10">06.30 (수) 마드리드로 돌아오는 날</option>
+        <option value="d11">07.01 (목) 여유롭게 귀국 준비</option>
+        <option value="d12">07.02 (금) 한국에 도착</option>
+      </select></label>
+      <label class="note-field"><span>메모</span><textarea name="text" rows="5" maxlength="2000" required></textarea></label>
+      <label class="note-field"><span>공개 날짜</span><input type="date" name="reveal" value="2027-06-27" max="2028-12-31" required></label>
+      <p class="note-actions"><button class="btn" type="submit">봉인해서 저장</button> <button class="text-btn" type="button" data-notes-cancel hidden>고치기 취소</button></p>
+    </form>
+    <h3 class="steps-title">내가 쓴 메모</h3>
+    <ul class="note-list" data-notes-mine></ul>
+    <h3 class="steps-title" data-notes-partner>상대가 쓴 메모</h3>
+    <ul class="note-list" data-notes-theirs></ul>
+  </div>
+  <noscript><p class="section-note">메모는 JavaScript가 필요합니다.</p></noscript>
+</div>
+</section>
+
 <section class="section" aria-labelledby="remember">
 <h2 id="remember">순례길에서 기억할 것</h2>
 <div class="prose">
@@ -815,5 +860,6 @@
 
 <script src="./assets/guide.js?v=7" defer></script>
 <script src="./assets/sheet-sync.js?v=4" defer></script>
+<script src="./assets/notes.js?v=1" defer></script>
 </body>
 </html>
