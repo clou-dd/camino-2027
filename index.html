@@ -13,8 +13,8 @@
   <meta name="apple-mobile-web-app-title" content="산티아고 2027">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;700&amp;family=IBM+Plex+Sans+KR:wght@400;600&amp;display=swap">
-  <link rel="stylesheet" href="./assets/guide.css?v=14">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&amp;family=Hahmlet:wght@500;700&amp;family=IBM+Plex+Sans+KR:wght@400;600&amp;display=swap">
+  <link rel="stylesheet" href="./assets/guide.css?v=15">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -789,22 +789,24 @@
 </section>
 
 <section class="section" aria-labelledby="notes">
-<h2 id="notes">서로에게 쓰는 메모</h2>
-<p class="lede">각자 자기 메모 암호로 들어와서 날짜별로 메모를 남겨요. 메모마다 공개 날짜를 정하면, 그날이 되기 전까지 상대에게는 봉인된 봉투만 보여요. 공개된 메모는 고칠 수 없어요.</p>
+<h2 id="notes">우리의 메모</h2>
+<p class="lede">생각난 것, 하고 싶은 말, 그날의 기억을 포스트잇처럼 붙여요. 날짜를 고르면 그날 일정 카드에도 함께 붙어요. 체크리스트와 같은 공유 암호로 두 사람만 볼 수 있어요.</p>
 <div class="notes" data-notes data-endpoint="https://script.google.com/macros/s/AKfycbxmfHEoDj72HbPK18DbMfXdh5TFdgXzWW_aT4wKzyTr7qqvrFUygdMAWw-8RthuKDgw/exec">
   <form class="sync-code" data-notes-login hidden>
-    <label for="note-code">내 메모 암호</label>
-    <input id="note-code" name="note-code" type="password" autocomplete="off" required>
-    <button class="btn" type="submit">들어가기</button>
+    <label for="note-code">공유 암호</label>
+    <input id="note-code" name="note-code" type="password" autocomplete="current-password" required>
+    <button class="btn" type="submit">확인</button>
   </form>
-  <p class="sync-status" data-notes-status role="status" aria-live="polite"></p>
-  <div data-notes-app hidden>
-    <p class="notes-who"><span data-notes-who></span> <button class="text-btn" type="button" data-notes-logout>이 기기에서 나가기</button></p>
-    <form class="note-form" data-notes-form>
-      <input type="hidden" name="id">
-      <label class="note-field"><span>어느 날의 메모인가요</span>
-      <select name="day">
-        <option value="trip">여행 전체</option>
+  <form class="note-form" data-notes-form hidden>
+    <input type="hidden" name="id">
+    <fieldset class="note-who">
+      <legend>누가 쓰나요</legend>
+      <label><input type="radio" name="who" value="groom" checked> <span>신랑</span></label>
+      <label><input type="radio" name="who" value="bride"> <span>신부</span></label>
+    </fieldset>
+    <label class="note-field"><span>어느 날</span>
+    <select name="day">
+      <option value="trip">여행 전체</option>
         <option value="d0">06.20 (일) 마드리드에 도착</option>
         <option value="d1">06.21 (월) 순례의 출발점, 사리아</option>
         <option value="d2">06.22 (화) 사리아 → 포르토마린</option>
@@ -818,16 +820,12 @@
         <option value="d10">06.30 (수) 마드리드로 돌아오는 날</option>
         <option value="d11">07.01 (목) 여유롭게 귀국 준비</option>
         <option value="d12">07.02 (금) 한국에 도착</option>
-      </select></label>
-      <label class="note-field"><span>메모</span><textarea name="text" rows="5" maxlength="2000" required></textarea></label>
-      <label class="note-field"><span>공개 날짜</span><input type="date" name="reveal" value="2027-06-27" max="2028-12-31" required></label>
-      <p class="note-actions"><button class="btn" type="submit">봉인해서 저장</button> <button class="text-btn" type="button" data-notes-cancel hidden>고치기 취소</button></p>
-    </form>
-    <h3 class="steps-title">내가 쓴 메모</h3>
-    <ul class="note-list" data-notes-mine></ul>
-    <h3 class="steps-title" data-notes-partner>상대가 쓴 메모</h3>
-    <ul class="note-list" data-notes-theirs></ul>
-  </div>
+    </select></label>
+    <label class="note-field note-field-text"><span>메모</span><textarea name="text" rows="3" maxlength="1000" required placeholder="예: 멜리데 문어집 꼭 가기"></textarea></label>
+    <p class="note-actions"><button class="btn" type="submit">붙이기</button> <button class="text-btn" type="button" data-notes-cancel hidden>고치기 취소</button></p>
+  </form>
+  <p class="sync-status" data-notes-status role="status" aria-live="polite"></p>
+  <ul class="postits" data-notes-wall></ul>
   <noscript><p class="section-note">메모는 JavaScript가 필요합니다.</p></noscript>
 </div>
 </section>
@@ -866,6 +864,6 @@
 
 <script src="./assets/guide.js?v=8" defer></script>
 <script src="./assets/sheet-sync.js?v=7" defer></script>
-<script src="./assets/notes.js?v=2" defer></script>
+<script src="./assets/notes.js?v=3" defer></script>
 </body>
 </html>

@@ -3,14 +3,14 @@
    Files and fonts: saved copy first, refreshed in the background.
    The Google Sheet checklist (script.google.com) always goes to the network.
    When you change a file's ?v= number in index.html, also bump VERSION and the list below. */
-var VERSION = 'camino-2027-v6';
+var VERSION = 'camino-2027-v7';
 var CORE = [
   './',
   './index.html',
-  './assets/guide.css?v=14',
+  './assets/guide.css?v=15',
   './assets/guide.js?v=8',
   './assets/sheet-sync.js?v=7',
-  './assets/notes.js?v=2',
+  './assets/notes.js?v=3',
   './manifest.webmanifest',
   './assets/icons/icon.svg',
   './assets/icons/icon-192.png',
