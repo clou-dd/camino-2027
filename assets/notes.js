@@ -61,7 +61,7 @@
       var del = el('button', 'postit-btn', '떼기'); del.type = 'button';
       del.addEventListener('click', function () {
         if (del.getAttribute('data-sure') !== '1') { del.setAttribute('data-sure', '1'); del.textContent = '정말 뗄까요?'; return; }
-        act({ notes: 'delete', id: n.id }, '메모를 뗐어요.');
+        act({ notes: 'delete', id: n.id }, '메모를 뗐어요.', '메모를 떼는 중…');
       });
       foot.appendChild(edit); foot.appendChild(del);
     }
@@ -101,8 +101,8 @@
 
   var ERR = { wrong_code: '공유 암호가 맞지 않아요.', bad_request: '메모 내용을 확인해 주세요.', not_found: '메모를 찾지 못했어요. 새로고침해 주세요.' };
 
-  function act(payload, done) {
-    say('붙이는 중…');
+  function act(payload, done, busy) {
+    say(busy || '저장하는 중…');
     submit.disabled = true;
     return call(payload).then(function (res) {
       if (!res.ok) {
@@ -138,7 +138,7 @@
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     act({ notes: 'save', id: idField.value || undefined, who: who(), day: daySel.value, text: text.value },
-      idField.value ? '메모를 고쳤어요.' : '메모를 붙였어요.');
+      idField.value ? '메모를 고쳤어요.' : '메모를 붙였어요.', idField.value ? '메모를 고치는 중…' : '메모를 붙이는 중…');
   });
   cancel.addEventListener('click', resetForm);
 
