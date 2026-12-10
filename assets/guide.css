@@ -598,7 +598,7 @@ main { padding-bottom: var(--s9); }
 }
 .postit-day, .postit-foot { font-family: var(--font-body); }
 .postit-day { margin: 0 0 var(--s2); color: var(--muted); font-size: 0.8125rem; font-weight: 600; }
-.postit-text { flex: 1; margin: 0; font-size: 1rem; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; }
+.postit-text { flex: 1; margin: 0; font-size: 1rem; line-height: 1.55; white-space: pre-wrap; word-break: normal; line-break: normal; overflow-wrap: anywhere; }
 .postit-foot { display: flex; align-items: center; gap: var(--s3); margin: var(--s3) 0 0; font-size: var(--text-sm); }
 .postit-who { margin-right: auto; font-weight: 600; }
 .postit-btn { min-height: 32px; padding: 0 var(--s1); border: 0; background: none; color: var(--ink); font: inherit; font-size: var(--text-sm); text-decoration: underline; text-underline-offset: 3px; opacity: .7; cursor: pointer; }
@@ -620,6 +620,7 @@ main { padding-bottom: var(--s9); }
 .f-plain, .postit.f-plain .postit-text, .note-field textarea.f-plain { font-family: var(--font-body); }
 .postit.f-plain .postit-text { font-size: .9375rem; }
 .note-font span { font-weight: 400; font-size: 1.05rem; }
+.note-field textarea { word-break: normal; }
 .note-field textarea:not(.f-pen) { font-size: 1rem; }
 .note-font span.f-pen { font-size: 1.35rem; }
 
