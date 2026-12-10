@@ -140,7 +140,28 @@
     });
   }
 
-  function renderAll() { lists.forEach(render); }
+  function renderAll() { lists.forEach(render); syncLogout(); }
+
+  // "log out" on this device: forget the shared passcode and every saved copy of checks and notes
+  var logoutBtns = Array.prototype.slice.call(document.querySelectorAll('[data-logout]'));
+  function syncLogout() { var has = Boolean(getCode()); logoutBtns.forEach(function (b) { b.hidden = !has; }); }
+  window.caminoSyncLogout = syncLogout;
+  logoutBtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      if (b.getAttribute('data-sure') !== '1') {
+        b.setAttribute('data-sure', '1');
+        b.setAttribute('data-label', b.textContent);
+        b.textContent = '정말 나갈까요? 한 번 더 누르기';
+        setTimeout(function () { b.removeAttribute('data-sure'); b.textContent = b.getAttribute('data-label'); }, 4000);
+        return;
+      }
+      try {
+        Object.keys(localStorage).forEach(function (k) { if (k.indexOf('camino-2027-') === 0) localStorage.removeItem(k); });
+      } catch (_) {}
+      toast('이 기기에서 나왔어요.');
+      setTimeout(function () { location.reload(); }, 700);
+    });
+  });
 
   function pull() {
     if (!ENDPOINT) return;

@@ -403,7 +403,8 @@ main { padding-bottom: var(--s9); }
 .transport tbody th { width: 40%; font-weight: 600; }
 
 /* ---------- shared checklist ---------- */
-#check-progress { margin-bottom: var(--s3); font-weight: 600; }
+#check-progress { font-weight: 600; }
+.check-head { margin: 0 0 var(--s3); }
 .checks { border-top: 1px solid var(--line); }
 .check { display: flex; align-items: center; gap: var(--s3); min-height: 52px; padding-block: var(--s2); border-bottom: 1px solid var(--line); cursor: pointer; }
 .check input { flex: none; width: 20px; height: 20px; margin: 0; accent-color: var(--cobalt); cursor: inherit; }
@@ -696,6 +697,11 @@ label.pack-name:has(input:checked) span { font-weight: 600; }
 
 .site-footer { padding-block: var(--s6); border-top: 1px solid var(--line); color: var(--muted); font-size: var(--text-sm); }
 .site-footer p { margin: 0; }
+.footer-logout { margin-top: var(--s3) !important; }
+.check-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s2) var(--s4); }
+.logout-btn { min-height: 36px; font-size: var(--text-sm); color: var(--muted); }
+.logout-btn[hidden] { display: none; }
+@media print { .logout-btn { display: none !important; } }
 
 /* ---------- small screens ---------- */
 @media (max-width: 760px) {
