@@ -161,23 +161,11 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
   });
 }
 
-/* Packing categories fold away; one button opens or closes them all, and printing opens them. */
+/* Packing categories fold away; printing opens them all. */
 (function () {
   'use strict';
   var groups = Array.prototype.slice.call(document.querySelectorAll('details.pack-group'));
-  var btn = document.querySelector('[data-pack-toggle]');
   if (!groups.length) return;
-  function sync() {
-    if (!btn) return;
-    var allOpen = groups.every(function (g) { return g.open; });
-    btn.textContent = allOpen ? '분류 모두 접기' : '분류 모두 펼치기';
-  }
-  if (btn) btn.addEventListener('click', function () {
-    var open = !groups.every(function (g) { return g.open; });
-    groups.forEach(function (g) { g.open = open; });
-    sync();
-  });
-  groups.forEach(function (g) { g.addEventListener('toggle', sync); });
   var was = null;
   window.addEventListener('beforeprint', function () {
     was = groups.map(function (g) { return g.open; });
@@ -185,7 +173,5 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
   });
   window.addEventListener('afterprint', function () {
     if (was) groups.forEach(function (g, i) { g.open = was[i]; });
-    sync();
   });
-  sync();
 })();

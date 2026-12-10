@@ -52,7 +52,10 @@
     };
     L.state = readJSON(L.cache) || {};
     L.say = function (t, pop) { if (L.status) L.status.textContent = t; if (pop) toast(t); };
-    L.adopt = function (s) { L.state = s || {}; writeJSON(L.cache, L.state); render(L); };
+    L.adopt = function (s) {
+      lists.forEach(function (M) { if (M.name === name) { M.state = s || {}; render(M); } });
+      writeJSON(L.cache, s || {});
+    };
 
     L.boxes.forEach(function (b) {
       b.addEventListener('change', function () {
@@ -100,14 +103,16 @@
     });
     if (L.form) L.form.hidden = !ENDPOINT || Boolean(code);
     groupProgress(L);
-    if (L.name === 'prep') bookingStatus(L);
     if (!L.progress) return;
     if (L.progress.getAttribute('data-sync-progress') === 'people') {
-      var part = function (suffix) {
-        var all = L.boxes.filter(function (b) { return b.getAttribute('data-key').slice(-suffix.length) === suffix; });
-        return all.filter(function (b) { return b.checked; }).length + '/' + all.length;
-      };
-      L.progress.textContent = '챙긴 짐: 신랑 ' + part('-groom') + ', 신부 ' + part('-bride') + ', 공용 ' + part('-shared');
+      ['groom', 'bride', 'shared'].forEach(function (who) {
+        var all = L.boxes.filter(function (b) { return b.getAttribute('data-key').slice(-(who.length + 1)) === '-' + who; });
+        var done = all.filter(function (b) { return b.checked; }).length;
+        var bar = L.progress.querySelector('[data-meter="' + who + '"]');
+        var num = L.progress.querySelector('[data-meter-num="' + who + '"]');
+        if (bar) bar.style.width = (all.length ? done / all.length * 100 : 0) + '%';
+        if (num) num.textContent = done + '/' + all.length;
+      });
     } else {
       L.progress.textContent = '완료 ' + L.boxes.filter(function (b) { return b.checked; }).length + '/' + L.boxes.length;
     }
@@ -131,15 +136,6 @@
       });
       out.textContent = parts.join(', ');
       out.classList.toggle('is-full', full && parts.length > 0);
-    });
-  }
-
-  // transport table badges follow the prep checklist (c1 trains, c2 buses, c9 shuttle)
-  function bookingStatus(L) {
-    Array.prototype.slice.call(document.querySelectorAll('[data-status-key]')).forEach(function (el) {
-      var done = L.state[el.getAttribute('data-status-key')] === true;
-      el.textContent = done ? '예약 완료' : '미예약';
-      el.classList.toggle('is-booked', done);
     });
   }
 
