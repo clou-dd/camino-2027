@@ -24,8 +24,16 @@
   function setCode(v) { try { if (v) localStorage.setItem(CODE_KEY, v); else localStorage.removeItem(CODE_KEY); } catch (_) {} }
   function say(t, pop) { status.textContent = t; if (pop && window.caminoToast) window.caminoToast(t); }
   function who() { var r = form.querySelector('input[name=who]:checked'); return r ? r.value : 'groom'; }
+  function font() { var r = form.querySelector('input[name=font]:checked'); return r ? r.value : 'gowun'; }
+  var textBox = form.querySelector('textarea');
+  function previewFont() { textBox.className = 'f-' + font(); }
 
-  try { var saved = localStorage.getItem(WHO_KEY); if (saved) form.querySelector('input[value=' + saved + ']').checked = true; } catch (_) {}
+  try { var saved = localStorage.getItem(WHO_KEY); if (saved) form.querySelector('input[name=who][value=' + saved + ']').checked = true; } catch (_) {}
+  try { var sf = localStorage.getItem(WHO_KEY + '-font'); if (sf) form.querySelector('input[name=font][value=' + sf + ']').checked = true; } catch (_) {}
+  Array.prototype.forEach.call(form.querySelectorAll('input[name=font]'), function (r) {
+    r.addEventListener('change', function () { previewFont(); try { localStorage.setItem(WHO_KEY + '-font', font()); } catch (_) {} });
+  });
+  previewFont();
   Array.prototype.forEach.call(form.querySelectorAll('input[name=who]'), function (r) {
     r.addEventListener('change', function () { try { localStorage.setItem(WHO_KEY, who()); } catch (_) {} });
   });
@@ -44,7 +52,7 @@
   function tilt(id) { var h = 0; for (var i = 0; i < id.length; i++) h = (h * 31 + id.charCodeAt(i)) | 0; return ((Math.abs(h) % 5) - 2) * 0.8; }
 
   function postit(n, withDay) {
-    var li = el('li', 'postit is-' + n.who);
+    var li = el('li', 'postit is-' + n.who + ' f-' + (n.font || 'gowun'));
     li.style.setProperty('--tilt', tilt(n.id) + 'deg');
     if (withDay) li.appendChild(el('p', 'postit-day', shortDay(n.day)));
     li.appendChild(el('p', 'postit-text', n.text));
@@ -54,7 +62,8 @@
       var edit = el('button', 'postit-btn', '고치기'); edit.type = 'button';
       edit.addEventListener('click', function () {
         idField.value = n.id; daySel.value = n.day; text.value = n.text;
-        var r = form.querySelector('input[value=' + n.who + ']'); if (r) r.checked = true;
+        var r = form.querySelector('input[name=who][value=' + n.who + ']'); if (r) r.checked = true;
+        var f = form.querySelector('input[name=font][value=' + (n.font || 'gowun') + ']'); if (f) f.checked = true; previewFont();
         cancel.hidden = false; submit.textContent = '고친 내용 붙이기';
         form.scrollIntoView({ block: 'center' }); text.focus();
       });
@@ -137,7 +146,7 @@
 
   form.addEventListener('submit', function (e) {
     e.preventDefault();
-    act({ notes: 'save', id: idField.value || undefined, who: who(), day: daySel.value, text: text.value },
+    act({ notes: 'save', id: idField.value || undefined, who: who(), day: daySel.value, text: text.value, font: font() },
       idField.value ? '메모를 고쳤어요.' : '메모를 붙였어요.', idField.value ? '메모를 고치는 중…' : '메모를 붙이는 중…');
   });
   cancel.addEventListener('click', resetForm);

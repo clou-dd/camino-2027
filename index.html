@@ -13,8 +13,8 @@
   <meta name="apple-mobile-web-app-title" content="산티아고 2027">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&amp;family=Hahmlet:wght@500;700&amp;family=IBM+Plex+Sans+KR:wght@400;600&amp;display=swap">
-  <link rel="stylesheet" href="./assets/guide.css?v=16">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&amp;family=Nanum+Pen+Script&amp;family=Poor+Story&amp;family=Gamja+Flower&amp;family=Hahmlet:wght@500;700&amp;family=IBM+Plex+Sans+KR:wght@400;600&amp;display=swap">
+  <link rel="stylesheet" href="./assets/guide.css?v=17">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -824,6 +824,14 @@
         <option value="d11">07.01 (목) 여유롭게 귀국 준비</option>
         <option value="d12">07.02 (금) 한국에 도착</option>
     </select></label>
+    <fieldset class="note-who note-font">
+      <legend>글씨체</legend>
+      <label><input type="radio" name="font" value="gowun" checked> <span class="f-gowun">고운돋움</span></label>
+      <label><input type="radio" name="font" value="pen"> <span class="f-pen">나눔펜</span></label>
+      <label><input type="radio" name="font" value="poor"> <span class="f-poor">푸어스토리</span></label>
+      <label><input type="radio" name="font" value="gamja"> <span class="f-gamja">감자꽃</span></label>
+      <label><input type="radio" name="font" value="plain"> <span class="f-plain">기본</span></label>
+    </fieldset>
     <label class="note-field note-field-text"><span>메모</span><textarea name="text" rows="3" maxlength="1000" required placeholder="예: 멜리데 문어집 꼭 가기"></textarea></label>
     <p class="note-actions"><button class="btn" type="submit">붙이기</button> <button class="text-btn" type="button" data-notes-cancel hidden>고치기 취소</button></p>
   </form>
@@ -867,6 +875,6 @@
 
 <script src="./assets/guide.js?v=9" defer></script>
 <script src="./assets/sheet-sync.js?v=8" defer></script>
-<script src="./assets/notes.js?v=4" defer></script>
+<script src="./assets/notes.js?v=5" defer></script>
 </body>
 </html>
