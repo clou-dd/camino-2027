@@ -312,6 +312,18 @@ main { padding-bottom: var(--s9); }
 .stat-bar::before { content: ""; position: absolute; inset: 0 auto 0 0; width: calc(var(--v) / 520 * 100%); border-radius: 3px; background: var(--cobalt); }
 .stat-bar.is-down::before { background: var(--muted); }
 
+/* Google Maps walking route */
+.map-link { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s4); margin: var(--s4) 0 0; }
+.map-btn {
+  display: inline-flex; align-items: center; gap: var(--s2);
+  min-height: 44px; padding: 0 var(--s4);
+  border: 1.5px solid var(--cobalt); border-radius: var(--radius);
+  color: var(--cobalt); font-weight: 600; text-decoration: none;
+}
+.map-btn:hover { background: var(--cobalt-wash); }
+.map-sub { color: var(--muted); font-size: var(--text-sm); }
+@media print { .map-link { display: none; } }
+
 /* today */
 .day.is-today .day-date { color: var(--cobalt); }
 .day.is-today .day-meta::after {
