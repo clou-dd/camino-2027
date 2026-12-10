@@ -142,25 +142,67 @@
 
   function renderAll() { lists.forEach(render); syncLogout(); }
 
-  // "log out" on this device: forget the shared passcode and every saved copy of checks and notes
-  var logoutBtns = Array.prototype.slice.call(document.querySelectorAll('[data-logout]'));
-  function syncLogout() { var has = Boolean(getCode()); logoutBtns.forEach(function (b) { b.hidden = !has; }); }
+  // one control in the top bar: "암호 입력" opens the passcode row; once saved it becomes "나가기"
+  var authBtn = document.querySelector('[data-auth-toggle]');
+  var authForm = document.querySelector('[data-auth-form]');
+  var authMsg = document.querySelector('[data-auth-msg]');
+  var authLabel = document.querySelector('[data-auth-label]');
+  function setAuthText(t) { if (authLabel) authLabel.textContent = t; else if (authBtn) authBtn.textContent = t; if (authBtn) authBtn.setAttribute('aria-label', t); }
+  function syncLogout() {
+    if (!authBtn) return;
+    authBtn.hidden = !ENDPOINT;
+    setAuthText(getCode() ? '나가기' : '암호 입력');
+    authBtn.classList.toggle('is-in', Boolean(getCode()));
+  }
   window.caminoSyncLogout = syncLogout;
-  logoutBtns.forEach(function (b) {
-    b.addEventListener('click', function () {
-      if (b.getAttribute('data-sure') !== '1') {
-        b.setAttribute('data-sure', '1');
-        b.setAttribute('data-label', b.textContent);
-        b.textContent = '정말 나갈까요? 한 번 더 누르기';
-        setTimeout(function () { b.removeAttribute('data-sure'); b.textContent = b.getAttribute('data-label'); }, 4000);
-        return;
-      }
-      try {
-        Object.keys(localStorage).forEach(function (k) { if (k.indexOf('camino-2027-') === 0) localStorage.removeItem(k); });
-      } catch (_) {}
-      toast('이 기기에서 나왔어요.');
-      setTimeout(function () { location.reload(); }, 700);
+  function forget() {
+    try { Object.keys(localStorage).forEach(function (k) { if (k.indexOf('camino-2027-') === 0) localStorage.removeItem(k); }); } catch (_) {}
+  }
+  var authDialog = document.querySelector('[data-auth-dialog]');
+  var logoutDialog = document.querySelector('[data-logout-dialog]');
+  // opening a dialog must not move the page underneath it
+  function openModal(d) {
+    if (!d) return;
+    var y = window.pageYOffset;
+    if (d.showModal) d.showModal(); else d.setAttribute('open', '');
+    window.scrollTo(0, y);
+  }
+  function closeModal(d) { if (!d) return; if (d.close) d.close(); else d.removeAttribute('open'); }
+  [authDialog, logoutDialog].forEach(function (d) {
+    if (!d) return;
+    // a click on the dimmed backdrop (the dialog itself, outside its box) closes it
+    d.addEventListener('click', function (e) { if (e.target === d) closeModal(d); });
+    Array.prototype.forEach.call(d.querySelectorAll('[data-modal-close]'), function (b) {
+      b.addEventListener('click', function () { closeModal(d); });
     });
+  });
+  if (authBtn) authBtn.addEventListener('click', function () {
+    if (getCode()) { openModal(logoutDialog); return; }
+    authMsg.textContent = '';
+    openModal(authDialog);
+    var input = authForm.querySelector('input'); input.value = ''; input.focus({ preventScroll: true });
+  });
+  var logoutYes = document.querySelector('[data-logout-confirm]');
+  if (logoutYes) logoutYes.addEventListener('click', function () {
+    forget();
+    closeModal(logoutDialog);
+    toast('이 기기에서 나왔어요.');
+    setTimeout(function () { location.reload(); }, 700);
+  });
+  if (authForm) authForm.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var input = authForm.querySelector('input'), tried = input.value.trim();
+    if (!tried) return;
+    authMsg.textContent = '확인하는 중…';
+    post({ list: 'prep', code: tried, check: true })
+      .then(function (res) {
+        if (!res.ok) { authMsg.textContent = '암호가 맞지 않아요.'; input.select(); return; }
+        setCode(tried);
+        closeModal(authDialog);
+        toast('확인했어요. 이제 체크와 메모를 쓸 수 있어요.');
+        setTimeout(function () { location.reload(); }, 700);
+      })
+      .catch(function () { authMsg.textContent = '인터넷 연결을 확인해 주세요.'; });
   });
 
   function pull() {
