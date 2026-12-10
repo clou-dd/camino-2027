@@ -103,6 +103,7 @@
     });
     if (L.form) L.form.hidden = !ENDPOINT || Boolean(code);
     groupProgress(L);
+    try { document.dispatchEvent(new CustomEvent('camino:sync', { detail: L.name })); } catch (_) {}
     if (!L.progress) return;
     if (L.progress.getAttribute('data-sync-progress') === 'people') {
       ['groom', 'bride', 'shared'].forEach(function (who) {

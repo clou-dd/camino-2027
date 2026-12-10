@@ -103,13 +103,24 @@
   var forced = /[?&]today=(\d{4}-\d{2}-\d{2})/.exec(location.search);
   var today = forced ? forced[1] : iso(new Date());
 
-  // timeline: highlight the first open item that is not past its date yet
+  // timeline: checked items are done; unchecked past their date are missed; the first open one is next
   var items = Array.prototype.slice.call(document.querySelectorAll('[data-timeline] li'));
-  for (var i = 0; i < items.length; i++) {
-    var li = items[i];
-    if (li.classList.contains('is-done')) continue;
-    if (li.getAttribute('data-until') >= today) { li.classList.add('is-next'); break; }
+  function markTimeline() {
+    var next = null;
+    items.forEach(function (li) {
+      var box = li.querySelector('input[type=checkbox]');
+      var done = Boolean(box && box.checked);
+      var missed = !done && li.getAttribute('data-until') < today;
+      li.classList.toggle('is-done', done);
+      li.classList.toggle('is-missed', missed);
+      li.classList.remove('is-next');
+      if (!next && !done && !missed) next = li;
+    });
+    if (next) next.classList.add('is-next');
   }
+  markTimeline();
+  document.addEventListener('camino:sync', markTimeline);
+  items.forEach(function (li) { var b = li.querySelector('input'); if (b) b.addEventListener('change', markTimeline); });
 
   if (!box || !label || !link) return;
   var todayCard = null;

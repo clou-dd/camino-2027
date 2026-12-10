@@ -374,7 +374,12 @@ main { padding-bottom: var(--s9); }
   font-size: var(--text-sm);
   font-weight: 600;
 }
+.timeline .tl-check { min-height: 0; padding: 0; border-bottom: 0; align-items: flex-start; }
+.timeline .tl-check input { margin-top: 3px; }
 .timeline li.is-done .tl-what { font-weight: 600; }
+.timeline li.is-done .tl-when::after { content: "완료"; display: block; margin-top: var(--s1); color: var(--cobalt); font-family: var(--font-body); font-size: var(--text-sm); font-weight: 600; }
+.timeline li.is-missed .tl-when { color: var(--stamp); }
+.timeline li.is-missed .tl-when::after { content: "놓침"; display: block; margin-top: var(--s1); color: var(--stamp); font-family: var(--font-body); font-size: var(--text-sm); font-weight: 600; }
 .timeline li.is-next { margin-inline: calc(-1 * var(--s3)); padding-inline: var(--s3); border-left: 4px solid var(--arrow); background: var(--arrow-wash); }
 .timeline li.is-next .tl-when::after { content: "다음 할 일"; display: block; margin-top: var(--s1); font-family: var(--font-body); font-size: var(--text-sm); font-weight: 600; }
 
