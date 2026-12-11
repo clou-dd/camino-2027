@@ -1,0 +1,45 @@
+/* 고정 헤더 레이아웃 (html.layout-appbar): 메뉴가 처음부터 맨 위에 붙어 있음 */
+.brand { display: none; }
+.layout-appbar .guide-nav { position: fixed; top: 0; left: 0; right: 0; box-shadow: 0 1px 0 var(--line), 0 6px 20px rgba(0,0,0,.05); }
+.layout-appbar body { padding-top: 52px; }
+.layout-appbar .brand {
+  display: inline-flex; align-items: center; gap: var(--s2); flex: none; min-height: 44px; padding-right: var(--s4); margin-right: var(--s1);
+  border-right: 1px solid var(--line); color: var(--ink); font-family: var(--font-display); font-weight: 700; text-decoration: none; white-space: nowrap;
+}
+.layout-appbar .brand:hover { color: var(--ink); }
+.brand-mark { width: 22px; height: 22px; border-radius: 6px; background: var(--cobalt); position: relative; flex: none; }
+.brand-mark::after { content: ""; position: absolute; inset: 6px 5px 6px 7px; background: var(--arrow); clip-path: polygon(0 0, 100% 50%, 0 100%, 25% 50%); }
+.brand small { color: var(--muted); font-family: var(--font-body); font-weight: 400; font-size: var(--text-sm); }
+.layout-appbar.date-off .date-nav { display: none !important; }
+
+/* 첫 화면: 제목과 거리를 한 장에 모은 요약 카드 */
+.layout-appbar .hero { padding-block: var(--s7) var(--s6); }
+.layout-appbar .hero-grid { width: calc(100% - 2 * var(--gutter)); max-width: calc(var(--wrap) - 2 * var(--gutter)); grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--s6); padding: var(--s6); border-radius: 18px; background: var(--surface); border: 1px solid var(--line); }
+.layout-appbar .hero h1 { font-size: clamp(1.75rem, 1.2rem + 2vw, 2.75rem); }
+.layout-appbar .hero-dates { margin-top: var(--s3); }
+.layout-appbar .distance-num { font-size: clamp(3rem, 2rem + 4vw, 5rem); }
+.layout-appbar .distance-unit { font-size: 1.75rem; }
+.layout-appbar .distance-label { margin-bottom: var(--s3); }
+.layout-appbar .stages { margin-top: var(--s6); }
+.layout-appbar .route { display: none; }
+
+@media (max-width: 1240px) {
+  .layout-appbar .brand small { display: none; }
+  .layout-appbar .nav-actions .nav-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .layout-appbar .nav-actions .print-link { width: 40px; justify-content: center; padding: 0; }
+  .layout-appbar .tab-list { gap: var(--s4); overflow-x: auto; scrollbar-width: none; -webkit-mask-image: linear-gradient(90deg, #000 88%, transparent); mask-image: linear-gradient(90deg, #000 88%, transparent); padding-right: var(--s5); }
+  .layout-appbar .tab-list::-webkit-scrollbar { display: none; }
+  .layout-appbar .tab-list a { flex: none; }
+}
+@media (max-width: 980px) {
+  .layout-appbar .brand span:not(.brand-mark) { display: none; }
+  .layout-appbar .brand { padding-right: var(--s3); }
+}
+@media (max-width: 760px) {
+  .layout-appbar .hero-grid { grid-template-columns: minmax(0, 1fr); padding: var(--s5); }
+}
+@media print {
+  .layout-appbar .guide-nav { position: static; }
+  .layout-appbar body { padding-top: 0; }
+  .layout-appbar .date-nav { display: none !important; }
+}

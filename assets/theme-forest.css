@@ -98,3 +98,6 @@ body { letter-spacing: 0; }
   .day::after { left: 0; top: calc(var(--s6) + 8px); }
   .day { padding-left: var(--s6); }
 }
+
+/* 고정 헤더: 색 띠 위의 요약 카드는 반투명 */
+.layout-appbar .hero-grid { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.2); }

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" class="layout-appbar">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -15,8 +15,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&amp;family=Nanum+Pen+Script&amp;family=Poor+Story&amp;family=Gamja+Flower&amp;family=Hahmlet:wght@500;700&amp;family=IBM+Plex+Sans+KR:wght@400;600&amp;display=swap">
   <link rel="stylesheet" href="./assets/guide.css?v=27">
-  <link rel="stylesheet" id="theme-forest" href="./assets/theme-forest.css?v=1" disabled>
-  <link rel="stylesheet" id="theme-credencial" href="./assets/theme-credencial.css?v=1" disabled>
+  <link rel="stylesheet" href="./assets/appbar.css?v=1">
+  <link rel="stylesheet" id="theme-forest" href="./assets/theme-forest.css?v=2" disabled>
+  <link rel="stylesheet" id="theme-credencial" href="./assets/theme-credencial.css?v=2" disabled>
   <script>try{var t=localStorage.getItem('camino-2027-theme');if(t){var l=document.getElementById('theme-'+t);if(l)l.disabled=false;}}catch(e){}</script>
   <script>document.documentElement.classList.add('js');</script>
 </head>
@@ -54,6 +55,7 @@
 <nav class="guide-nav" aria-label="여행 가이드 메뉴">
   <div class="wrap">
     <div class="guide-tabs">
+      <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"></span><span>산티아고 2027</span><small>6.20–7.02</small></a>
       <div class="tab-list">
       <a href="#daily" aria-current="location">일정</a>
       <a href="#timeline">할 일</a>
@@ -936,9 +938,10 @@
   </div>
 </dialog>
 
-<script src="./assets/guide.js?v=9" defer></script>
+<script src="./assets/guide.js?v=10" defer></script>
 <script src="./assets/sheet-sync.js?v=12" defer></script>
 <script src="./assets/notes.js?v=6" defer></script>
 <script src="./assets/theme.js?v=1" defer></script>
+<script src="./assets/appbar.js?v=1" defer></script>
 </body>
 </html>

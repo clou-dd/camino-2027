@@ -8,7 +8,7 @@
   var prev = document.getElementById('prev-day');
   var next = document.getElementById('next-day');
   var days = Array.prototype.slice.call(document.querySelectorAll('.day'));
-  var tabs = Array.prototype.slice.call(document.querySelectorAll('.guide-tabs a'));
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab-list a'));
   var printBtn = document.querySelector('[data-print]');
   var current = 0;
   var queued = false;

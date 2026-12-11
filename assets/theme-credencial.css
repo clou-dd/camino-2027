@@ -96,3 +96,6 @@ h1, h2, h3, .day-date, .distance-num, .marker-num, .stat-num, .spec dd, .stage-k
 @media (max-width: 420px) {
   .marker { width: auto; height: auto; border-radius: 14px; transform: rotate(-3deg); flex-direction: row; }
 }
+
+/* 고정 헤더: 색 띠 위의 요약 카드는 반투명 */
+.layout-appbar .hero-grid { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.2); }

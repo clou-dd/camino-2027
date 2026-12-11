@@ -65,6 +65,8 @@ Our Camino de Santiago Honeymoon
 ## 파일 구성
 - `index.html`: 가이드북 본문 전체
 - `assets/guide.css`: 디자인 (까미노 표지 색: 종이, 코발트, 노란 화살표, 도장 빨강)
+- `assets/appbar.css`, `assets/appbar.js`: 맨 위에 고정된 메뉴(로고를 누르면 맨 위로, 날짜 줄은 일정 구간에서만 표시)
+- `assets/theme.js`, `assets/theme-forest.css`, `assets/theme-credencial.css`: 상단 팔레트 버튼으로 고르는 색 테마(이정표 기본, 숲길, 순례자 여권). 고른 테마는 기기마다 저장
 - `assets/guide.js`: 날짜 이동, 오늘 바로가기, 타임라인 상태, 인쇄, 짐 분류 접기
 - `assets/sheet-sync.js`: 체크 저장과 불러오기, 암호 모달, 저장 알림
 - `assets/notes.js`: 포스트잇 메모
