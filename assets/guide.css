@@ -823,3 +823,9 @@ label.pack-name:has(input:checked) span { font-weight: 600; }
 .sw-forest { background: linear-gradient(135deg, #1F3B2D 50%, #5E7D4F 50%); }
 .sw-credencial { background: linear-gradient(135deg, #B3283A 50%, #2B3A78 50%); }
 @media print { .theme-pick { display: none; } }
+@media (max-width: 960px) {
+  .nav-actions .nav-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .nav-actions .print-link { width: 40px; justify-content: center; padding: 0; }
+  .tab-list { overflow-x: auto; scrollbar-width: none; }
+  .tab-list a { flex: none; }
+}
