@@ -1,0 +1,100 @@
+@import url('https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;600&display=swap');
+/*
+  시안 A · 갈리시아 숲길
+  VOICE   조용하고 걷는 리듬이 있는 안내서
+  IDEA    갈리시아 유칼립투스 숲길의 등고선 지도. 일정은 지도 위에 이어진 한 줄의 길.
+  COLOUR  숲 #1F3B2D(주) · 이끼 #5E7D4F(보조) · 이정표 노랑 #F3C319(현재 위치만) · 바탕 흰색
+  TYPE    Gowun Batang(제목, 부드러운 명조) + Noto Sans KR(본문)
+  LAYOUT  첫 화면은 숲색 전폭 띠 위에 제목과 거리, 날짜 칸은 세로 길 선과 이정표 점으로 연결
+*/
+:root {
+  --paper: #FFFFFF;
+  --surface: #FFFFFF;
+  --stone: #EDF1EA;
+  --line: #D9E1D5;
+  --ink: #18241D;
+  --muted: #55645A;
+  --cobalt: #2F5A3F;
+  --cobalt-deep: #1F3B2D;
+  --cobalt-wash: #E2ECDD;
+  --on-cobalt: #FFFFFF;
+  --arrow: #F3C319;
+  --arrow-wash: #FBF0C4;
+  --stamp: #8A3B2E;
+  --suitcase-shell: #BCD0B4;
+  --suitcase-side: #86A37A;
+  --suitcase-inner: #E6EFE2;
+  --shadow-ink: #18241D;
+  --font-display: 'Gowun Batang', 'Nanum Myeongjo', serif;
+  --font-body: 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif;
+  --radius: 14px;
+  --forest: #1F3B2D;
+  --moss: #5E7D4F;
+}
+body { letter-spacing: 0; }
+
+/* 숲 띠 히어로 + 등고선 */
+.hero {
+  position: relative;
+  background:
+    repeating-radial-gradient(ellipse 120% 80% at 85% 110%, transparent 0 34px, rgba(255,255,255,.07) 35px 36px),
+    repeating-radial-gradient(ellipse 90% 70% at 5% -10%, transparent 0 46px, rgba(255,255,255,.05) 47px 48px),
+    var(--forest);
+  color: #F3F6F1;
+  padding-bottom: var(--s8);
+}
+.hero h1 { font-weight: 700; letter-spacing: -0.01em; }
+.hero-lede, .hero-facts dt, .stage-to, .route, .distance-label { color: #C9D6C6; }
+.route-label, .hero-facts dd, .stage-km { color: #FFFFFF; }
+.distance-num, .distance-unit { color: var(--arrow); }
+.hero-facts { border-top-color: rgba(255,255,255,.2); }
+.stages a { color: #FFFFFF; }
+.stages a::before { background: #7FA06F; height: 8px; border-radius: 4px; }
+.stages a:hover::before, .stages a:focus-visible::before { background: var(--arrow); }
+.hero a { color: #FFFFFF; }
+.today-label { background: var(--arrow); color: var(--ink); }
+
+/* 내비 */
+.guide-nav { background: rgba(255,255,255,.96); backdrop-filter: blur(6px); border-top: 0; }
+.guide-tabs a[aria-current] { border-color: var(--moss); color: var(--forest); }
+
+/* 일정: 세로 길 선 */
+.days { position: relative; }
+.day { border-top: 0; position: relative; }
+.day::before {
+  content: ""; position: absolute; left: calc(var(--date-col) + var(--s6) / 2 - 1px); top: 0; bottom: 0;
+  border-left: 2px dashed #B7C8AF;
+}
+.day::after {
+  content: ""; position: absolute; left: calc(var(--date-col) + var(--s6) / 2 - 7px); top: calc(var(--s7) + 10px);
+  width: 14px; height: 14px; border-radius: 50%; background: var(--paper); border: 3px solid var(--moss);
+}
+.day.is-walk::after { background: var(--moss); }
+.day:target::after, .day.is-today::after { background: var(--arrow); border-color: var(--forest); }
+.day-date { color: var(--forest); }
+.schedule, .schedule li { border-color: var(--line); }
+.marker { border-top: 0; border-left: 6px solid var(--moss); border-radius: 6px; background: var(--stone); }
+.marker.is-zero { background: var(--arrow); border-left-color: var(--forest); }
+.stamps li { border: 0; border-radius: 12px; background: var(--stone); }
+.stamp-phase { color: var(--moss); }
+.stat-bar::before { background: var(--moss); }
+
+/* 섹션 제목에 작은 길 표식 */
+.section > h2 { display: flex; align-items: center; gap: var(--s3); color: var(--forest); }
+.section > h2::before { content: ""; flex: none; width: 14px; height: 14px; border-radius: 50%; background: var(--arrow); box-shadow: 0 0 0 4px var(--cobalt-wash); }
+
+/* 체크: 체크된 항목은 숲색으로 또렷하게 */
+.check:has(input:checked), .pack-item:has(label.pack-name input:checked) { background: var(--cobalt-wash); box-shadow: inset 4px 0 0 var(--moss); }
+.pack-who label:has(input:checked) { background: var(--forest); border-color: var(--forest); color: #FFFFFF; }
+
+.keep { background: var(--forest); color: #F3F6F1; }
+.keep h3 { color: var(--arrow); }
+.btn { border-radius: 999px; }
+.site-footer { background: var(--forest); color: #C9D6C6; border-top: 0; }
+.site-footer a { color: #FFFFFF; }
+
+@media (max-width: 760px) {
+  .day::before { left: 6px; }
+  .day::after { left: 0; top: calc(var(--s6) + 8px); }
+  .day { padding-left: var(--s6); }
+}

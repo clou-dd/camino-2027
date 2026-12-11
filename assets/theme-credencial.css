@@ -1,0 +1,98 @@
+@import url('https://fonts.googleapis.com/css2?family=Song+Myung&family=Gothic+A1:wght@400;600&display=swap');
+/*
+  시안 B · 순례자 여권(크레덴시알)
+  VOICE   손에 쥐고 다니는 여권처럼 또박또박, 도장 찍는 재미
+  IDEA    하루하루가 여권의 한 면. 남은 거리는 비스듬히 찍힌 고무 도장.
+  COLOUR  도장 빨강 #B3283A(주) · 도장 남색 잉크 #2B3A78(보조) · 종이 흰색 · 노랑은 쓰지 않음
+  TYPE    Song Myung(제목, 활자 느낌 명조) + Gothic A1(본문)
+  LAYOUT  첫 화면은 빨간 여권 표지 띠, 날짜별 일정은 점선 테두리의 여권 면, 도장은 원형으로 기울임
+*/
+:root {
+  --paper: #FFFFFF;
+  --surface: #FFFFFF;
+  --stone: #F4F1F1;
+  --line: #E4DCDC;
+  --ink: #1C1A1F;
+  --muted: #5E5860;
+  --cobalt: #2B3A78;
+  --cobalt-deep: #1E2A5A;
+  --cobalt-wash: #E7EAF6;
+  --on-cobalt: #FFFFFF;
+  --arrow: #B3283A;
+  --arrow-wash: #F8DDE1;
+  --stamp: #B3283A;
+  --suitcase-shell: #D9DDF0;
+  --suitcase-side: #A9B1D8;
+  --suitcase-inner: #EEF0F8;
+  --shadow-ink: #1C1A1F;
+  --font-display: 'Song Myung', 'Nanum Myeongjo', serif;
+  --font-body: 'Gothic A1', 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif;
+  --radius: 6px;
+  --red: #B3283A;
+}
+h1, h2, h3, .day-date, .distance-num, .marker-num, .stat-num, .spec dd, .stage-km { font-weight: 400; }
+
+/* 여권 표지 */
+.hero { background: var(--red); color: #FFF6F6; padding-bottom: var(--s8); position: relative; overflow: hidden; }
+.hero::after {
+  content: ""; position: absolute; right: -40px; top: -40px; width: 340px; height: 340px; border-radius: 50%;
+  border: 2px solid rgba(255,255,255,.25); box-shadow: inset 0 0 0 14px transparent, inset 0 0 0 16px rgba(255,255,255,.18);
+  pointer-events: none;
+}
+.hero h1 { letter-spacing: 0; }
+.hero-lede, .hero-facts dt, .stage-to, .route, .distance-label { color: #F6CFD4; }
+.route-label, .hero-facts dd, .stage-km, .stages a, .hero a { color: #FFFFFF; }
+.distance-num, .distance-unit { color: #FFFFFF; }
+.hero-facts { border-top: 1px dashed rgba(255,255,255,.4); }
+.stages a::before { background: rgba(255,255,255,.55); height: 6px; }
+.stages a:hover::before, .stages a:focus-visible::before { background: #FFFFFF; }
+.today-label { background: #FFFFFF; color: var(--red); }
+
+.guide-nav { background: #FFFFFF; border-bottom: 2px solid var(--red); border-top: 0; }
+.guide-tabs a[aria-current] { color: var(--red); border-color: var(--red); }
+
+/* 하루 = 여권 한 면 */
+.days { display: grid; gap: var(--s5); padding-top: var(--s4); }
+.day {
+  border: 1.5px dashed #CFC4C6; border-radius: 10px; padding: var(--s6) var(--s6);
+  background: #FFFFFF; position: relative;
+}
+.day-date { color: var(--red); }
+.day-meta { color: var(--muted); }
+.day:target, .day.is-today { border-style: solid; border-color: var(--red); }
+
+/* 남은 거리 = 원형 도장 */
+.marker {
+  border: 3px double var(--cobalt); border-radius: 50%; width: 7.5rem; height: 7.5rem; min-width: 0;
+  display: flex; flex-direction: column; justify-content: center; padding: var(--s2);
+  background: transparent; color: var(--cobalt); transform: rotate(-8deg);
+}
+.marker-text { color: var(--cobalt); font-size: .75rem; line-height: 1.25; }
+.marker.is-zero { background: transparent; border-color: var(--red); color: var(--red); }
+.marker.is-zero .marker-text { color: var(--red); }
+.stamps li { border: 2px solid var(--red); border-radius: 16px; transform: rotate(-1deg); }
+.stamps li:nth-child(even) { transform: rotate(1.2deg); border-color: var(--cobalt); }
+.stamps li:nth-child(even) .stamp-phase { color: var(--cobalt); }
+.stat-bar::before { background: var(--cobalt); }
+
+.section > h2 { border-bottom: 2px solid var(--red); padding-bottom: var(--s3); }
+
+/* 체크: 찍힌 도장처럼 진하게 */
+.check:has(input:checked), .pack-item:has(label.pack-name input:checked) { background: var(--arrow-wash); }
+.check:has(input:checked) span { color: var(--red); }
+.check input:checked, .pack-name input:checked, .pack-who input:checked { border-color: var(--red); background: var(--red); }
+.pack-who label:has(input:checked) { background: var(--red); border-color: var(--red); color: #FFFFFF; }
+
+.keep { background: #FFFFFF; border: 2px solid var(--red); }
+.keep h3 { color: var(--red); }
+.btn { background: var(--red); border-color: var(--red); }
+.btn:hover:not(:disabled) { background: #8E1F2E; border-color: #8E1F2E; }
+.site-footer { border-top: 2px solid var(--red); }
+
+@media (max-width: 760px) {
+  .day { padding: var(--s5) var(--s4); }
+  .hero::after { width: 220px; height: 220px; }
+}
+@media (max-width: 420px) {
+  .marker { width: auto; height: auto; border-radius: 14px; transform: rotate(-3deg); flex-direction: row; }
+}
